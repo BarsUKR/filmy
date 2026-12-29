@@ -1,338 +1,445 @@
 <!DOCTYPE html>
-<html lang="ru"><head><meta charset="utf-8">
-<title>200 лучших фильмов</title>
-<meta name="claude:search" content="Список 200 фильмов с 1991 года карточками для телефона: год, жанр, настроение, короткое описание и рейтинг IMDb. Можно отметить просмотренное, отложить в «Хочу», поставить свою оценку, найти трейлер и получить случайный фильм на вечер. Отметки у каждого зрителя свои и видны на всех его устройствах. Красная кинотеатральная шапка. Топ-200 фильмов, watchlist, что посмотреть.">
+<html lang="uk"><head><meta charset="utf-8">
+<title>200 найкращих фільмів</title>
+<meta name="claude:search" content="Список 200 фильмов с 1991 года карточками или таблицей, на украинском и русском: год, жанр, настроение, длительность, режиссёр, актёры и рейтинг IMDb. Можно отметить просмотренное, отложить в «Хочу», поставить оценку, найти трейлер, получить случайный фильм, поделиться подборкой и перенести отметки. Красная кинотеатральная шапка. Топ-200 фильмов, watchlist, что посмотреть.">
+<meta name="description" content="Фільми з 1991 року, які варто подивитися хоча б раз. Жанри, настрій, трейлери та випадковий фільм на вечір.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="200 найкращих фільмів">
+<meta property="og:description" content="Що варто подивитися хоча б раз у житті. Жанри, настрій, трейлери та випадковий фільм на вечір.">
+<meta property="og:url" content="https://barsukr.github.io/filmy/">
+<meta property="og:image" content="https://barsukr.github.io/filmy/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#b01027">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b01027'/%3E%3Cpath d='M12 9l12 7-12 7z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Golos+Text:wght@400;500;600&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#190b0e);--ink:light-dark(#210d11,#f8ecec);--dim:light-dark(#6d5358,#c0a4a8);--line:light-dark(#ecdcdc,#3b2025);--red:#b01027;--num:light-dark(#b01027,#ff8390);--field:light-dark(#fff,#2a1419)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#190b0e);--ink:light-dark(#210d11,#f8ecec);--dim:light-dark(#6d5358,#c0a4a8);--line:light-dark(#ecdcdc,#3b2025);--red:#b01027;--num:light-dark(#b01027,#ff8390);--field:light-dark(#fff,#2a1419);--soft:light-dark(#fbf1f1,#241216)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Golos Text",system-ui,sans-serif;overflow-x:clip}
 h1,h2,.n,.r{font-family:Oswald,"Arial Narrow",sans-serif;font-weight:600;line-height:1.1;margin:0}
-button,input,select{font:inherit;color:inherit}
-:focus-visible{outline:3px solid #ffb3bc;outline-offset:2px}
-.w{max-width:1240px;margin:auto;padding-inline:16px}
+button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}
+:focus-visible{outline:3px solid #ff9aa6;outline-offset:2px}
+[hidden]{display:none!important}
+.w{max-width:1760px;margin:auto;padding-inline:clamp(16px,3vw,48px)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
-header{background:var(--red);color:#fff;padding-block:22px 14px}
-h1{font-size:clamp(32px,8vw,48px)}
-header p{margin:6px 0 0}
-.bar{height:8px;border-radius:4px;background:#7a0819;margin-top:12px;overflow:hidden}
+header{background:var(--red);color:#fff;padding-block:20px 14px}
+header .w{display:grid;gap:10px 32px;grid-template-columns:minmax(0,1fr)}
+h1{font-size:clamp(32px,4vw,48px)}
+header p{margin:6px 0 0;max-width:68ch}
+.top{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.top button{height:44px;padding:0 14px;border:1px solid #ffffff80;border-radius:8px;background:none;color:#fff;font-size:15px}
+.top button[aria-pressed=true]{background:#fff;color:#a00d23;font-weight:600}
+.bar{height:8px;border-radius:4px;background:#7a0819;margin-top:8px;overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:#fff}
-.f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
-.f input,.f select{width:100%;height:44px;border:0;border-radius:8px;background:var(--field);color:var(--ink);padding:0 12px;font-size:16px}
-.f input,#s,#go{grid-column:1/-1}
-#go{height:52px;border:0;border-radius:8px;background:#fff;color:#a00d23;font-weight:600;font-size:17px;cursor:pointer}
-nav{position:sticky;top:0;z-index:2;background:var(--red)}
-nav .w{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-nav button{height:48px;padding:0;border:0;border-bottom:4px solid transparent;background:none;color:#fff;font-size:15px;cursor:pointer}
-nav button[aria-pressed=true]{border-color:#fff;font-weight:600}
-@media(min-width:800px){.f{grid-template-columns:2fr 1fr 1fr 1fr 1.4fr}.f input,#s,#go{grid-column:auto}#go{height:44px;font-size:16px}}
+@media(min-width:900px){header .w{grid-template-columns:minmax(0,1fr) auto;align-items:start}.st{grid-column:1/-1}.st p{margin:0}}
 </style>
-<header><div class="w"><h1>200 лучших фильмов</h1><p id="cnt" aria-live="polite">С 1991 года и новее</p><div class="bar"><i id="fill"></i></div>
-<div class="f"><input id="q" type="search" placeholder="Название или сюжет" aria-label="Поиск по названию или описанию">
-<select id="g" aria-label="Жанр"><option value="">Все жанры</option><option value="боевик">Боевик</option><option value="биография">Биография</option><option value="военный">Военный</option><option value="вестерн">Вестерн</option><option value="детектив">Детектив</option><option value="драма">Драма</option><option value="комедия">Комедия</option><option value="криминал">Криминал</option><option value="мелодрама">Мелодрама</option><option value="мультфильм|аниме">Мультфильм, аниме</option><option value="приключения">Приключения</option><option value="спорт">Спорт</option><option value="триллер">Триллер</option><option value="ужасы">Ужасы</option><option value="фантастика">Фантастика</option><option value="фэнтези">Фэнтези</option></select>
-<select id="m" aria-label="Настроение"><option value="">Любое настроение</option><option value="l">Лёгкое</option><option value="d">Для двоих</option><option value="s">Всей семьёй</option><option value="v">Вдохновляющее</option><option value="n">Напряжённое</option><option value="x">С неожиданной развязкой</option><option value="e">Эпичное</option><option value="t">Тяжёлое</option></select>
-<select id="s" aria-label="Сортировка"><option value="n">По месту</option><option value="r">По рейтингу IMDb</option><option value="u">По моей оценке</option><option value="y">Сначала новые</option></select>
-<button id="go" type="button">Что посмотреть сегодня</button></div></div></header>
-<nav aria-label="Списки"><div class="w" id="tabs"><button type="button" data-v="all">Все</button><button type="button" data-v="left">Остались</button><button type="button" data-v="want">Хочу</button><button type="button" data-v="seen">Видел</button></div></nav>
+<header><div class="w"><div><h1 data-t="title">200 найкращих фільмів</h1><p data-t="intro">Фільми з 1991 року, які варто подивитися хоча б раз. Число ліворуч — місце у списку, воно суб'єктивне. Число праворуч — оцінка глядачів на IMDb із 10.</p></div>
+<div class="top"><button type="button" data-l="uk">UA</button><button type="button" data-l="ru">RU</button><button type="button" id="sh" data-t="share">Поділитися «Хочу»</button><button type="button" id="mv" data-t="move">Перенести позначки</button></div>
+<div class="st"><p id="cnt" aria-live="polite"></p><div class="bar"><i id="fill"></i></div></div></div></header>
 <style>
-ol{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));column-gap:36px}
-li{display:grid;grid-template-columns:40px minmax(0,1fr) auto;column-gap:8px;padding-block:16px 10px;border-bottom:1px solid var(--line);align-content:start}
+nav{position:sticky;top:calc(-1*var(--fh,0px));z-index:3;background:var(--red)}
+nav .w{display:flex;flex-direction:column}
+.f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding-bottom:6px}
+.f input,.f select,.f button{width:100%;height:44px;border:0;border-radius:8px;background:var(--field);color:var(--ink);padding:0 12px;font-size:16px;text-overflow:ellipsis}
+.f input,.f #s,.f #go{grid-column:1/-1}
+.f #go{background:#fff;color:#a00d23;font-weight:600}
+.f #vw{display:none}
+#tabs{display:flex}
+#tabs button{flex:1 1 auto;height:48px;padding:0 6px;border:0;border-bottom:4px solid transparent;background:none;color:#fff;font-size:15px}
+#tabs button[aria-pressed=true]{border-color:#fff;font-weight:600}
+@media(min-width:900px){nav{top:0}nav .w{flex-flow:row wrap;align-items:center;gap:0 20px;padding-block:8px}#tabs{order:-1}#tabs button{flex:none;padding:0 14px}
+.f{display:flex;flex:1 1 860px;padding:0}.f input{flex:2 1 150px}.f select{flex:1 1 118px;padding:0 8px;font-size:15px}.f button{width:auto;flex:none}.f #vw{display:block}}
+.fr{background:var(--soft);border-bottom:1px solid var(--line);padding-block:12px}.fr .w{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.b1{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:8px;background:var(--field)}.p{background:var(--red)!important;border-color:var(--red)!important;color:#fff!important}
+</style>
+<nav><div class="w"><div class="f" id="fs"><input id="q" type="search" data-p="search" placeholder="Назва, режисер, актор">
+<select id="g" data-a="genre"></select><select id="m" data-a="mood"></select><select id="d" data-a="years"></select><select id="t" data-a="length"></select><select id="s" data-a="sort"></select>
+<button id="vw" type="button">Таблиця</button><button id="go" type="button" data-t="random">Що подивитися сьогодні</button></div>
+<div id="tabs"></div></div></nav>
+<div class="fr" id="fr" hidden><div class="w"><b id="frt"></b><button class="b1 p" id="fra" type="button" data-t="addall">Додати все в «Хочу»</button><button class="b1" id="frx" type="button" data-t="closesel">Закрити добірку</button></div></div>
+<style>
+ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));column-gap:36px}
+li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;grid-template-rows:auto 1fr;column-gap:4px;padding-block:16px 10px;border-bottom:1px solid var(--line)}
 .n{font-size:22px;color:var(--num)}
 h2{font-size:21px;overflow-wrap:break-word}
+.tt{padding:0;border:0;background:none;font:inherit;text-align:start}.tt:hover{color:var(--num);text-decoration:underline;text-underline-offset:4px}
 .r{font-size:24px}
 li p{margin:4px 0 0}.m{color:var(--dim);font-size:14px}
-li div{grid-column:2/4}
-.a{display:flex;flex-wrap:wrap;align-items:center;column-gap:18px;margin-top:4px}
-.a button,.a a{height:44px;padding:0;border:0;background:none;color:var(--dim);font-size:15px;cursor:pointer;display:flex;align-items:center;gap:8px}
-.a a{color:var(--num);text-underline-offset:3px}
-.a button::before{content:"";width:22px;height:22px;border:2px solid var(--dim);border-radius:6px;display:grid;place-items:center;line-height:1}
-.a button[aria-pressed=true]{color:var(--ink)}
-.a button[aria-pressed=true]::before{content:"✓";background:var(--red);border-color:var(--red);color:#fff}
-.a select{height:44px;border:1px solid var(--line);border-radius:8px;background:var(--field);padding:0 8px;font-size:16px}
-dialog{width:min(440px,calc(100% - 32px));border:0;border-radius:14px;padding:22px;background:var(--bg);color:var(--ink)}
+.c{grid-column:2/4;display:flex;flex-direction:column}
+.a{display:flex;flex-wrap:wrap;align-items:center;column-gap:18px;margin-top:auto;padding-top:4px}
+.k,.y{height:44px;padding:0;border:0;background:none;color:var(--dim);font-size:15px;display:flex;align-items:center;gap:8px}
+.y{color:var(--num);text-underline-offset:3px}
+.k::before{content:"";width:22px;height:22px;border:2px solid var(--dim);border-radius:6px;display:grid;place-items:center;line-height:1;flex:none}
+.k[aria-pressed=true]{color:var(--ink)}.k[aria-pressed=true]::before{content:"✓";background:var(--red);border-color:var(--red);color:#fff}
+.e{height:44px;border:1px solid var(--line);border-radius:8px;background:var(--field);padding:0 8px;font-size:16px}
+.v h2,.v .d{opacity:.6}
+table{width:100%;border-collapse:collapse;margin-top:8px}
+th,td{padding:4px 10px;text-align:start;border-bottom:1px solid var(--line)}
+th button{height:44px;padding:0;border:0;background:none;font-weight:600;white-space:nowrap}th{color:var(--dim);font-size:15px;white-space:nowrap}
+td small{display:block;color:var(--dim);font-size:13px}td .n,td .r{font-size:18px}td .tt{font-weight:600;padding-block:6px}
+tbody tr:hover{background:var(--soft)}tr.v .tt{opacity:.6}td .k{gap:0;width:44px;justify-content:center}td .e{height:36px}
+@media(min-width:900px){thead th{position:sticky;top:var(--nh,60px);background:var(--bg);z-index:1}}@media(max-width:1250px){.di{display:none}}
+#no{padding-block:40px;text-align:center}
+footer{color:var(--dim);font-size:14px;padding-block:24px 40px}footer p{max-width:90ch}
+</style>
+<main class="w"><div id="list"></div><p id="no" hidden></p></main>
+<style>
+dialog{width:min(560px,calc(100% - 32px));max-height:calc(100dvh - 32px);border:0;border-radius:14px;padding:24px;background:var(--bg);color:var(--ink)}
 dialog::backdrop{background:#210d11cc}
 dialog h2{font-size:30px}dialog p{margin:8px 0 0}
-.b{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:18px}
-.b>*{min-height:46px;border:1px solid var(--line);border-radius:8px;background:none;color:inherit;display:grid;place-items:center;text-decoration:none;cursor:pointer;text-align:center}
-.b .p{background:var(--red);border-color:var(--red);color:#fff}
-li.v h2,li.v .d{opacity:.6}
-#no{padding-block:40px;text-align:center}
-footer{color:var(--dim);font-size:14px;padding-block:24px 40px}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:16px 0 0}dt{color:var(--dim)}dd{margin:0}
+.b{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.b>*{flex:1 1 150px;min-height:46px;border:1px solid var(--line);border-radius:8px;background:none;color:inherit;display:grid;place-items:center;text-decoration:none;text-align:center;padding:4px 10px}
+.b [aria-pressed=true]{border-color:var(--num);color:var(--num);font-weight:600}
+.b select{display:block;font-size:16px}
+#il{width:100%;height:46px;margin-top:14px;border:1px solid var(--line);border-radius:8px;background:var(--field);padding:0 12px;font-size:16px}
 </style>
-<main class="w"><ol id="list"></ol><p id="no" hidden></p></main>
-<dialog id="dlg" aria-labelledby="dt"><h2 id="dt"></h2><p class="m" id="dm"></p><p id="dd"></p><div class="b"><button id="again" class="p" type="button">Другой фильм</button><a id="dy" target="_blank" rel="noopener">Трейлер</a><button id="dw" type="button">Хочу посмотреть</button><button id="dx" type="button">Закрыть</button></div></dialog>
-<footer class="w"><p id="st" role="status">Отметки хранятся только в этом браузере.</p><p>Порядок и настроения субъективные. Рейтинги IMDb сверены 30 декабря 2026: фильмы из Top 250 по списку от 27 декабря, остальные по страницам IMDb и другим спискам, где дата бывает старше.</p></footer>
+<dialog id="dlg" aria-labelledby="dt"></dialog>
+<dialog id="io" aria-labelledby="it"><h2 id="it"></h2><p id="ip"></p><input id="il" readonly><div class="b"><button id="ic" class="p" type="button"></button><button id="ix" type="button"></button></div></dialog>
+<footer class="w"><p id="st" role="status"></p><p data-t="foot"></p></footer>
 <script>
 {
-const M='vx n t n e e e vd xn t n e ev txn n n sd t t n e t xn x nx n lvd x n t x vd vx e n x xn vd n t tx d l l lx n n s sd n t e e e x s de l ld v lv t xn nt t ld e ld t e e n ne n n v v v lv vt nt ls es sv sv sl sl sd dx ld lx t n v t t xn xt n nd nt t lv t tx t t n nx n t t t n nt xd d t nx d d x x ld n nd x t nt t d nt vd e v n v t t tv tv n t t t n n n n nt x x x xn n xn t n v n x v n l n n n e n nd n l ls t ld nv sl sl l l l l ld d d t sl sl sl sl sl sv s sv sl sv s sv sv s'.split(' ');
-const F=`Побег из Шоушенка|1994|Драма|Невиновный банкир годами не теряет надежду в тюрьме|9,3
-Тёмный рыцарь|2008|Боевик, криминал|Бэтмен против Джокера, который погружает город в хаос|9,1
-Список Шиндлера|1993|Драма, история|Промышленник спасает евреев во время Холокоста|9,0
-Криминальное чтиво|1994|Криминал, чёрная комедия|Переплетённые истории бандитов, боксёра и грабителей|8,8
-Властелин колец: Возвращение короля|2003|Фэнтези|Решающая битва за Средиземье и конец пути Фродо|9,0
-Властелин колец: Братство Кольца|2001|Фэнтези|Хоббит отправляется уничтожить Кольцо Всевластия; начинать с этой части|8,9
-Властелин колец: Две крепости|2002|Фэнтези|Братство распалось, начинается война с Саруманом|8,8
-Форрест Гамп|1994|Драма, мелодрама|Простодушный парень проходит через важнейшие события в истории США|8,8
-Бойцовский клуб|1999|Триллер, драма|Офисный клерк и торговец мылом создают подпольный клуб|8,8
-Зелёная миля|1999|Драма, фэнтези|В блок смертников попадает заключённый с чудесным даром|8,6
-Начало|2010|Фантастика, боевик|Воры проникают в сны, чтобы внедрить человеку идею|8,8
-Матрица|1999|Фантастика, боевик|Хакер узнаёт, что привычный мир — симуляция|8,7
-Интерстеллар|2014|Фантастика, драма|Экипаж ищет новый дом для человечества за червоточиной|8,7
-Семь|1995|Триллер, детектив|Два детектива ловят маньяка, убивающего по смертным грехам|8,6
-Молчание ягнят|1991|Триллер|Стажёрка ФБР просит помощи у каннибала Лектера|8,6
-Леон|1994|Боевик, драма|Наёмный убийца берёт под защиту осиротевшую девочку|8,5
-Унесённые призраками|2001|Аниме, фэнтези|Девочка спасает родителей в мире духов|8,6
-Жизнь прекрасна|1997|Драма, комедия|Отец превращает концлагерь в игру, чтобы уберечь сына|8,6
-Спасти рядового Райана|1998|Военный|Отряд ищет солдата, у которого погибли братья|8,6
-Терминатор 2: Судный день|1991|Фантастика, боевик|Терминатор защищает мальчика от более совершенной машины|8,6
-Гладиатор|2000|Исторический боевик|Преданный полководец становится гладиатором и мстит|8,5
-Пианист|2002|Драма, военный|Музыкант выживает в оккупированной Варшаве|8,5
-Паразиты|2019|Триллер, чёрная комедия|Бедная семья хитростью устраивается работать к богатой|8,5
-Престиж|2006|Триллер, драма|Вражда двух фокусников становится одержимостью|8,5
-Отступники|2006|Криминал, триллер|Полицейский среди мафии и мафиози в полиции ищут друг друга|8,5
-Одержимость|2014|Драма, музыка|Барабанщик сталкивается с жестоким преподавателем|8,5
-1+1|2011|Комедия, драма|Парализованный аристократ нанимает помощника из бедного района|8,5
-Помни|2000|Триллер|Человек без кратковременной памяти ищет убийцу жены|8,4
-Джанго освобождённый|2012|Вестерн|Бывший раб и охотник за головами спасают его жену|8,5
-Город бога|2002|Криминал, драма|Парень взрослеет среди банд в фавелах Рио|8,6
-Подозрительные лица|1995|Криминал, детектив|Пятеро преступников и загадочный Кайзер Созе|8,5
-Умница Уилл Хантинг|1997|Драма|Уборщик-гений разбирается в себе вместе с психологом|8,4
-Игры разума|2001|Биография, драма|Математик Джон Нэш борется с шизофренией|8,2
-Храброе сердце|1995|История, военный|Уильям Уоллес поднимает шотландцев против англичан|8,3
-Бесславные ублюдки|2009|Военный, чёрная комедия|Диверсанты охотятся на нацистов в оккупированной Франции|8,4
-Шестое чувство|1999|Мистика, триллер|Психолог помогает мальчику, который видит мёртвых|8,2
-Остров проклятых|2010|Триллер, детектив|Маршал ищет пропавшую пациентку психбольницы|8,2
-Шоу Трумана|1998|Драма, комедия|Человек не знает, что вся его жизнь — телешоу|8,2
-Старикам тут не место|2007|Криминал, триллер|За нашедшим деньги наркомафии идёт безжалостный убийца|8,2
-Нефть|2007|Драма|Нефтяник богатеет и теряет человечность|8,2
-Олдбой|2003|Триллер|После 15 лет заточения мужчина ищет, кто его запер|8,3
-Вечное сияние чистого разума|2004|Мелодрама, фантастика|Пара стирает друг друга из памяти|8,3
-Большой Лебовски|1998|Комедия, криминал|Лентяя путают с миллионером-однофамильцем|8,1
-Большой куш|2000|Комедия, криминал|Все гоняются за украденным бриллиантом|8,2
-Карты, деньги, два ствола|1998|Комедия, криминал|Друзья проигрались и срочно ищут деньги|8,1
-Бешеные псы|1992|Криминал, триллер|После провального ограбления банда ищет предателя|8,2
-Схватка|1995|Криминал, боевик|Детектив против профессионального грабителя|8,3
-Король Лев|1994|Мультфильм|Львёнок возвращается, чтобы занять место отца|8,5
-ВАЛЛ-И|2008|Мультфильм, фантастика|Робот-мусорщик влюбляется и меняет судьбу людей|8,4
-Безумный Макс: Дорога ярости|2015|Боевик, фантастика|Погоня через пустыню от тирана|8,1
-Оппенгеймер|2023|Биография, драма|Создатель атомной бомбы и цена его открытия|8,2
-Дюна|2021|Фантастика|Наследник дома Атрейдесов попадает на опасную планету|8,0
-Дюна: Часть вторая|2024|Фантастика|Пол объединяется с фременами и мстит за семью|8,4
-Бегущий по лезвию 2049|2017|Фантастика, детектив|Репликант-полицейский раскрывает опасную тайну|8,0
-Прибытие|2016|Фантастика, драма|Лингвист учится понимать язык пришельцев|7,9
-Парк Юрского периода|1993|Приключения, фантастика|Динозавры вырываются на свободу в парке|8,2
-Титаник|1997|Мелодрама, катастрофа|Любовь бедного художника и богатой девушки на лайнере|8,0
-Волк с Уолл-стрит|2013|Биография, комедия|Взлёт и падение брокера-мошенника|8,2
-Поймай меня, если сможешь|2002|Биография, криминал|Агент ФБР гонится за юным аферистом|8,1
-Достучаться до небес|1997|Комедия, драма|Двое смертельно больных сбегают, чтобы увидеть море|7,8
-Зелёная книга|2018|Драма, комедия|Вышибала возит чернокожего пианиста по югу США|8,2
-Джокер|2019|Триллер, драма|Одинокий неудачник превращается в злодея|8,3
-Исчезнувшая|2014|Триллер, детектив|Жена пропала, и все подозревают мужа|8,1
-Пленницы|2013|Триллер, детектив|Отец сам ищет похитителя дочери|8,2
-Реквием по мечте|2000|Драма|Зависимость разрушает жизни четырёх людей|8,3
-Амели|2001|Мелодрама, комедия|Парижанка тайно делает людей счастливее|8,2
-Принцесса Мононоке|1997|Аниме, фэнтези|Война людей и лесных духов|8,3
-День сурка|1993|Комедия, фэнтези|Телеведущий снова и снова проживает один день|8,0
-Американская история Икс|1998|Драма|Бывший скинхед спасает брата от своего пути|8,5
-Мстители: Война бесконечности|2018|Фантастика, боевик|Герои пытаются остановить Таноса|8,4
-Мстители: Финал|2019|Фантастика, боевик|Выжившие пробуют исправить сделанное Таносом|8,4
-Бэтмен: Начало|2005|Боевик|Как Брюс Уэйн стал Бэтменом; смотреть до «Тёмного рыцаря»|8,2
-Тёмный рыцарь: Возрождение легенды|2012|Боевик|Бэтмен возвращается, чтобы остановить Бэйна|8,4
-Убить Билла|2003|Боевик|Невеста мстит бывшим сообщникам|8,2
-V — значит вендетта|2005|Фантастика, триллер|Человек в маске борется с диктатурой|8,1
-Воин|2011|Спорт, драма|Два брата встречаются на турнире по боям|8,1
-Гонка|2013|Спорт, биография|Соперничество Ханта и Лауды в «Формуле-1»|8,1
-Ford против Ferrari|2019|Спорт, биография|Ford строит машину, чтобы победить в Ле-Мане|8,1
-Марсианин|2015|Фантастика|Астронавт выживает один на Марсе|8,0
-По соображениям совести|2016|Военный, биография|Медик без оружия спасает десятки солдат|8,1
-1917|2019|Военный|Два солдата несут приказ через вражескую территорию|8,2
-Пираты Карибского моря: Проклятие Чёрной жемчужины|2003|Приключения|Джек Воробей против проклятых пиратов|8,1
-Аватар|2009|Фантастика|Морпех выбирает между людьми и народом Пандоры|7,9
-Тайна Коко|2017|Мультфильм|Мальчик-музыкант попадает в мир мёртвых|8,4
-Вверх|2009|Мультфильм|Старик улетает в путешествие на доме с шариками|8,3
-История игрушек|1995|Мультфильм|Ковбой Вуди ревнует хозяина к новой игрушке|8,3
-Человек-паук: Через вселенные|2018|Мультфильм, боевик|Подросток знакомится с пауками из других миров|8,4
-Ходячий замок|2004|Аниме, фэнтези|Заколдованная девушка находит приют у волшебника|8,2
-Твоё имя|2016|Аниме, мелодрама|Парень и девушка меняются телами во сне|8,4
-Отель «Гранд Будапешт»|2014|Комедия|Консьержа обвиняют в убийстве богатой гостьи|8,1
-Достать ножи|2019|Детектив, комедия|Сыщик расследует смерть писателя в кругу его семьи|7,9
-Выживший|2015|Драма, приключения|Раненый охотник выживает, чтобы отомстить|8,0
-Социальная сеть|2010|Биография, драма|Создание Facebook и суды между основателями|7,8
-В погоне за счастьем|2006|Биография, драма|Бездомный отец с сыном борется за работу|8,0
-Малышка на миллион|2004|Спорт, драма|Пожилой тренер берётся за упорную боксёршу|8,1
-Хатико: Самый верный друг|2009|Драма|Пёс годами ждёт хозяина на станции|8,1
-Игра|1997|Триллер|Подарок брата превращает жизнь банкира в кошмар|7,7
-Эффект бабочки|2004|Фантастика, триллер|Парень меняет прошлое и каждый раз делает хуже|7,6
-Грань будущего|2014|Фантастика, боевик|Солдат проживает один и тот же бой с пришельцами|7,9
-Топ Ган: Мэверик|2022|Боевик|Лётчик-ас готовит молодых к почти невыполнимому заданию|8,2
-Жизнь других|2006|Драма, триллер|Агент Штази следит за драматургом и начинает ему сочувствовать|8,4
-Красота по-американски|1999|Драма|Отец семейства бунтует против своей идеальной скучной жизни|8,3
-Три идиота|2009|Комедия, драма|Студенты-инженеры учатся жить по-своему, а не по правилам|8,4
-Капернаум|2018|Драма|Мальчик из трущоб Бейрута подаёт в суд на родителей|8,4
-Пожары|2010|Драма, детектив|Близнецы раскрывают страшное прошлое матери|8,3
-Охота|2012|Драма|Воспитателя детского сада ложно обвиняют в страшном преступлении|8,3
-Развод Надера и Симин|2011|Драма|Разлад в семье перерастает в запутанное судебное дело|8,3
-Непрощённый|1992|Вестерн, драма|Постаревший убийца берётся за последнее дело|8,2
-Секреты Лос-Анджелеса|1997|Криминал, детектив|Трое полицейских расследуют бойню и продажность в своих рядах|8,2
-Казино|1995|Криминал, драма|Мафия управляет казино в Лас-Вегасе и губит себя жадностью|8,2
-Бункер|2004|Драма, военный|Последние дни Гитлера в берлинском бункере|8,2
-Лабиринт фавна|2006|Фэнтези, драма|Девочка находит сказочный мир в послевоенной Испании|8,2
-На игле|1996|Драма, чёрная комедия|Парень из Эдинбурга пытается вырваться из героиновой компании|8,1
-Фарго|1996|Криминал, чёрная комедия|Беременная шериф распутывает нелепое похищение|8,1
-Воспоминания об убийстве|2003|Криминал, детектив|Провинциальные полицейские ищут серийного убийцу|8,1
-Тайна в его глазах|2009|Детектив, мелодрама|Следователь возвращается к старому делу и старой любви|8,2
-Любовное настроение|2000|Мелодрама, драма|Соседи понимают, что их супруги изменяют им друг с другом|8,1
-Три билборда на границе Эббинга, Миссури|2017|Драма, криминал|Мать требует от полиции найти убийцу дочери|8,1
-Дикие истории|2014|Чёрная комедия, триллер|Шесть историй о людях, которые потеряли терпение|8,1
-Перед рассветом|1995|Мелодрама|Двое случайных попутчиков проводят ночь в Вене|8,1
-Перед закатом|2004|Мелодрама|Те же двое встречаются в Париже через девять лет|8,1
-Донни Дарко|2001|Фантастика, драма|Подростку является кролик и предсказывает конец света|8,0
-12 обезьян|1995|Фантастика, триллер|Заключённого отправляют в прошлое искать источник эпидемии|8,0
-Пятый элемент|1997|Фантастика, боевик|Таксист спасает мир вместе с загадочной девушкой|7,7
-Город грехов|2005|Криминал, боевик|Чёрно-белый комикс о мрачном городе и его героях|8,0
-Настоящая любовь|1993|Криминал, мелодрама|Влюблённые бегут с чемоданом чужого кокаина|7,9
-Малхолланд Драйв|2001|Триллер, детектив|Начинающая актриса помогает девушке, потерявшей память|8,0
-Магнолия|1999|Драма|Судьбы разных людей переплетаются за один день|8,0
-Чёрный лебедь|2010|Триллер, драма|Балерина сходит с ума, готовясь к главной роли|8,0
-Догвилль|2003|Драма|Жители городка прячут беглянку и показывают своё лицо|8,0
-Она|2013|Мелодрама, фантастика|Одинокий писатель влюбляется в операционную систему|8,0
-Дитя человеческое|2006|Фантастика, триллер|В мире без детей чиновник защищает беременную женщину|7,9
-Большая рыба|2003|Фэнтези, драма|Сын разбирается, что было правдой в небылицах отца|8,0
-Последний самурай|2003|История, боевик|Американский офицер попадает в плен к самураям|7,7
-Изгой|2000|Драма, приключения|Сотрудник почты годами выживает на необитаемом острове|7,8
-Апокалипто|2006|Приключения, боевик|Охотник спасается от жертвоприношения у майя|7,8
-Гран Торино|2008|Драма|Ворчливый ветеран сближается с соседями-иммигрантами|8,1
-12 лет рабства|2013|Драма, биография|Свободного чернокожего музыканта похищают и продают в рабство|8,1
-Отель «Руанда»|2004|Драма, история|Управляющий отелем укрывает людей во время геноцида|8,1
-Во имя отца|1993|Драма, биография|Отца и сына несправедливо осуждают за теракт|8,1
-Комната|2015|Драма|Мать и сын живут взаперти и мечтают о побеге|8,1
-В центре внимания|2015|Драма, биография|Журналисты раскрывают скандал в католической церкви|8,1
-Отец|2020|Драма|Мир глазами человека, который теряет память|8,2
-Таинственная река|2003|Криминал, драма|Убийство сводит вместе троих друзей детства|7,9
-Ненависть|1995|Драма, криминал|Сутки из жизни трёх парней парижской окраины|8,1
-Зодиак|2007|Криминал, детектив|Журналисты и полиция годами ищут неуловимого убийцу|7,7
-Тренировочный день|2001|Криминал, триллер|Новичок проводит день с опасным напарником|7,8
-Стрингер|2014|Триллер, криминал|Оператор готов на всё ради кровавых новостей|7,8
-Драйв|2011|Криминал, драма|Каскадёр подрабатывает водителем у грабителей|7,8
-Американский психопат|2000|Триллер, чёрная комедия|Успешный банкир скрывает тягу к убийствам|7,6
-Машинист|2004|Триллер|Рабочий не спит год и перестаёт верить себе|7,6
-Адвокат дьявола|1997|Триллер, мистика|Молодой адвокат попадает в фирму к зловещему боссу|7,5
-Другие|2001|Ужасы, мистика|Мать с детьми живёт в тёмном доме, где кто-то есть|7,6
-Пила|2004|Ужасы, триллер|Двое просыпаются прикованными в комнате с телом|7,6
-Звонок|2002|Ужасы, мистика|Посмотревшие кассету умирают через семь дней|7,1
-Прочь|2017|Ужасы, триллер|Парень знакомится с пугающей семьёй своей девушки|7,8
-Впусти меня|2008|Ужасы, драма|Одинокий мальчик дружит с девочкой-вампиром|7,8
-Омерзительная восьмёрка|2015|Вестерн, детектив|Восемь подозрительных незнакомцев заперты метелью|7,8
-Гаттака|1997|Фантастика, драма|Человек с «плохими» генами мечтает о космосе|7,8
-Район №9|2009|Фантастика, боевик|Чиновник выселяет пришельцев и сам меняется|7,9
-Человек с Земли|2007|Фантастика, драма|Профессор признаётся друзьям, что ему 14 тысяч лет|7,9
-Всё везде и сразу|2022|Фантастика, комедия|Хозяйка прачечной спасает мультивселенную и свою семью|7,7
-От заката до рассвета|1996|Боевик, ужасы|Братья-грабители попадают в бар с вампирами|7,2
-Страх и ненависть в Лас-Вегасе|1998|Комедия, драма|Безумная поездка журналиста и его адвоката|7,4
-Ворон|1994|Боевик, фэнтези|Музыкант возвращается из мёртвых, чтобы отомстить|7,5
-Без лица|1997|Боевик, фантастика|Агент ФБР и террорист меняются лицами|7,3
-Скала|1996|Боевик|Химик и бывший заключённый проникают в захваченный Алькатрас|7,4
-300 спартанцев|2006|Боевик, история|Царь Леонид с горсткой воинов встречает армию персов|7,6
-Идентификация Борна|2002|Боевик, триллер|Человек без памяти узнаёт, что он опасный агент|7,9
-Казино «Рояль»|2006|Боевик, триллер|Первое задание агента 007 и большая игра в покер|8,0
-Джон Уик|2014|Боевик|Бывший киллер мстит за свою собаку|7,5
-Железный человек|2008|Боевик, фантастика|Изобретатель собирает броню и становится героем|7,9
-Стражи Галактики|2014|Фантастика, комедия|Компания неудачников спасает галактику|8,0
-Логан|2017|Боевик, драма|Постаревший Росомаха защищает девочку-мутанта|8,1
-Одиннадцать друзей Оушена|2001|Криминал, комедия|Команда мошенников грабит три казино сразу|7,7
-Аполлон 13|1995|Драма, история|Экипаж пытается вернуться на Землю после аварии|7,6
-Гарри Поттер и философский камень|2001|Фэнтези, приключения|Сирота узнаёт, что он волшебник, и едет в Хогвартс|7,7
-Джуманджи|1995|Приключения, фэнтези|Настольная игра выпускает джунгли в дом|7,1
-Маска|1994|Комедия, фэнтези|Робкий клерк находит маску и становится неуправляемым|7,0
-Тупой и ещё тупее|1994|Комедия|Два недотёпы везут чемодан через всю страну|7,3
-Мальчишник в Вегасе|2009|Комедия|Друзья ничего не помнят и потеряли жениха|7,7
-Зомби по имени Шон|2004|Комедия, ужасы|Продавец спасает близких от зомби и идёт в паб|7,9
-Реальная любовь|2003|Мелодрама, комедия|Несколько историй любви в Лондоне под Рождество|7,6
-Дневник памяти|2004|Мелодрама|Любовь бедного парня и богатой девушки на всю жизнь|7,8
-Ла-Ла Ленд|2016|Мелодрама, мюзикл|Актриса и джазмен выбирают между любовью и мечтой|8,0
-Мэри и Макс|2009|Мультфильм, драма|Девочка из Австралии переписывается с одиноким ньюйоркцем|8,1
-Шрэк|2001|Мультфильм, комедия|Огр отправляется спасать принцессу|7,8
-В поисках Немо|2003|Мультфильм|Рыба-клоун плывёт через океан за сыном|8,2
-Корпорация монстров|2001|Мультфильм, комедия|В мир монстров попадает маленькая девочка|8,1
-Суперсемейка|2004|Мультфильм, боевик|Семья супергероев возвращается к делу|8,0
-Рататуй|2007|Мультфильм, комедия|Крыс мечтает стать шеф-поваром в Париже|8,1
-Головоломка|2015|Мультфильм|Эмоции девочки пытаются навести порядок в её голове|8,1
-История игрушек: Большой побег|2010|Мультфильм|Хозяин вырос, и игрушки попадают в детский сад|8,3
-Как приручить дракона|2010|Мультфильм, фэнтези|Юный викинг подружился с драконом|8,1
-Ледниковый период|2002|Мультфильм, комедия|Мамонт, ленивец и тигр возвращают ребёнка людям|7,5
-Стальной гигант|1999|Мультфильм, фантастика|Мальчик прячет огромного робота от военных|8,1
-Кошмар перед Рождеством|1993|Мультфильм, фэнтези|Король Хэллоуина решает устроить Рождество|8,0
-Клаус|2019|Мультфильм|Почтальон и угрюмый плотник меняют жизнь мрачного городка|8,2
-Дикий робот|2024|Мультфильм, фантастика|Робот на острове растит осиротевшего гусёнка|8,1
-Человек-паук: Паутина вселенных|2023|Мультфильм, боевик|Майлз спорит с пауками из всех миров о своей судьбе|8,5`.split('\n').map((l,i)=>{const[t,y,g,d,r]=l.split('|');return{n:i+1,id:'f'+(i+1),t,y:+y,g,d,r,k:t+y,m:M[i]}});
-// id фильма = его номер: новые фильмы добавлять только в конец
-const MN={l:'лёгкое',d:'для двоих',s:'всей семьёй',v:'вдохновляющее',n:'напряжённое',x:'неожиданная развязка',e:'эпичное',t:'тяжёлое'};
-const $=i=>document.getElementById(i),norm=s=>s.toLowerCase().replace(/ё/g,'е'),num=f=>parseFloat(f.r.replace(',','.'));
+// id фильма = номер строки: новые фильмы добавлять только в конец
+// ru | год | жанр | описание ru | IMDb | ua | описание ua | English | оригинал | режиссёр | актёры | минуты | настроение
+const F=`Побег из Шоушенка|1994|Драма|Невиновный банкир годами не теряет надежду в тюрьме|9.3|Втеча з Шоушенка|Невинний банкір роками не втрачає надії у в'язниці|The Shawshank Redemption||Frank Darabont|Tim Robbins, Morgan Freeman, Bob Gunton|142|vx
+Тёмный рыцарь|2008|Боевик, криминал|Бэтмен против Джокера, который погружает город в хаос|9.1|Темний лицар|Бетмен проти Джокера, який занурює місто в хаос|The Dark Knight||Christopher Nolan|Christian Bale, Heath Ledger, Aaron Eckhart|152|n
+Список Шиндлера|1993|Драма, история|Промышленник спасает евреев во время Холокоста|9.0|Список Шиндлера|Промисловець рятує євреїв під час Голокосту|Schindler's List||Steven Spielberg|Liam Neeson, Ben Kingsley, Ralph Fiennes|195|t
+Криминальное чтиво|1994|Криминал, чёрная комедия|Переплетённые истории бандитов, боксёра и грабителей|8.8|Кримінальне чтиво|Переплетені історії бандитів, боксера й грабіжників|Pulp Fiction||Quentin Tarantino|John Travolta, Samuel L. Jackson, Uma Thurman|154|n
+Властелин колец: Возвращение короля|2003|Фэнтези|Решающая битва за Средиземье и конец пути Фродо|9.0|Володар перснів: Повернення короля|Вирішальна битва за Середзем'я і кінець шляху Фродо|The Lord of the Rings: The Return of the King||Peter Jackson|Elijah Wood, Ian McKellen, Viggo Mortensen|201|e
+Властелин колец: Братство Кольца|2001|Фэнтези|Хоббит отправляется уничтожить Кольцо Всевластия; начинать с этой части|8.9|Володар перснів: Хранителі персня|Гобіт вирушає знищити Перстень Влади; починати з цієї частини|The Lord of the Rings: The Fellowship of the Ring||Peter Jackson|Elijah Wood, Ian McKellen, Cate Blanchett|178|e
+Властелин колец: Две крепости|2002|Фэнтези|Братство распалось, начинается война с Саруманом|8.8|Володар перснів: Дві вежі|Братство розпалося, починається війна із Саруманом|The Lord of the Rings: The Two Towers||Peter Jackson|Elijah Wood, Ian McKellen, Viggo Mortensen|179|e
+Форрест Гамп|1994|Драма, мелодрама|Простодушный парень проходит через важнейшие события в истории США|8.8|Форрест Гамп|Простодушний хлопець проходить крізь найважливіші події в історії США|Forrest Gump||Robert Zemeckis|Tom Hanks, Robin Wright, Gary Sinise|142|vd
+Бойцовский клуб|1999|Триллер, драма|Офисный клерк и торговец мылом создают подпольный клуб|8.8|Бійцівський клуб|Офісний клерк і торговець милом створюють підпільний клуб|Fight Club||David Fincher|Edward Norton, Brad Pitt, Meat Loaf|139|xn
+Зелёная миля|1999|Драма, фэнтези|В блок смертников попадает заключённый с чудесным даром|8.6|Зелена миля|До блоку смертників потрапляє в'язень із чудесним даром|The Green Mile||Frank Darabont|Tom Hanks, Michael Clarke Duncan, David Morse|189|t
+Начало|2010|Фантастика, боевик|Воры проникают в сны, чтобы внедрить человеку идею|8.8|Початок|Злодії проникають у сни, щоб навіяти людині ідею|Inception||Christopher Nolan|Leonardo DiCaprio, Joseph Gordon-Levitt, Elliot Page|148|n
+Матрица|1999|Фантастика, боевик|Хакер узнаёт, что привычный мир — симуляция|8.7|Матриця|Хакер дізнається, що звичний світ — симуляція|The Matrix||Lana Wachowski, Lilly Wachowski|Keanu Reeves, Laurence Fishburne, Carrie-Anne Moss|136|e
+Интерстеллар|2014|Фантастика, драма|Экипаж ищет новый дом для человечества за червоточиной|8.7|Інтерстеллар|Екіпаж шукає новий дім для людства за червоточиною|Interstellar||Christopher Nolan|Matthew McConaughey, Jessica Chastain, Anne Hathaway|169|ev
+Семь|1995|Триллер, детектив|Два детектива ловят маньяка, убивающего по смертным грехам|8.6|Сім|Два детективи ловлять маніяка, який убиває за смертними гріхами|Se7en||David Fincher|Brad Pitt, Morgan Freeman, Gwyneth Paltrow|127|txn
+Молчание ягнят|1991|Триллер|Стажёрка ФБР просит помощи у каннибала Лектера|8.6|Мовчання ягнят|Стажерка ФБР просить допомоги в канібала Лектера|The Silence of the Lambs||Jonathan Demme|Jodie Foster, Anthony Hopkins, Scott Glenn|118|n
+Леон|1994|Боевик, драма|Наёмный убийца берёт под защиту осиротевшую девочку|8.5|Леон|Найманий убивця бере під захист осиротілу дівчинку|Léon|Léon|Luc Besson|Jean Reno, Natalie Portman, Gary Oldman|110|n
+Унесённые призраками|2001|Аниме, фэнтези|Девочка спасает родителей в мире духов|8.6|Віднесені привидами|Дівчинка рятує батьків у світі духів|Spirited Away|Sen to Chihiro no kamikakushi|Hayao Miyazaki|Rumi Hiiragi, Miyu Irino, Mari Natsuki|125|sd
+Жизнь прекрасна|1997|Драма, комедия|Отец превращает концлагерь в игру, чтобы уберечь сына|8.6|Життя прекрасне|Батько перетворює концтабір на гру, щоб уберегти сина|Life Is Beautiful|La vita è bella|Roberto Benigni|Roberto Benigni, Nicoletta Braschi, Giorgio Cantarini|116|t
+Спасти рядового Райана|1998|Военный|Отряд ищет солдата, у которого погибли братья|8.6|Врятувати рядового Раяна|Загін шукає солдата, у якого загинули брати|Saving Private Ryan||Steven Spielberg|Tom Hanks, Matt Damon, Tom Sizemore|169|t
+Терминатор 2: Судный день|1991|Фантастика, боевик|Терминатор защищает мальчика от более совершенной машины|8.6|Термінатор 2: Судний день|Термінатор захищає хлопчика від досконалішої машини|Terminator 2: Judgment Day||James Cameron|Arnold Schwarzenegger, Linda Hamilton, Robert Patrick|137|n
+Гладиатор|2000|Исторический боевик|Преданный полководец становится гладиатором и мстит|8.5|Гладіатор|Зраджений полководець стає гладіатором і мститься|Gladiator||Ridley Scott|Russell Crowe, Joaquin Phoenix, Connie Nielsen|155|e
+Пианист|2002|Драма, военный|Музыкант выживает в оккупированной Варшаве|8.5|Піаніст|Музикант виживає в окупованій Варшаві|The Pianist||Roman Polanski|Adrien Brody, Thomas Kretschmann, Frank Finlay|150|t
+Паразиты|2019|Триллер, чёрная комедия|Бедная семья хитростью устраивается работать к богатой|8.5|Паразити|Бідна родина хитрощами влаштовується працювати до багатої|Parasite|Gisaengchung|Bong Joon Ho|Song Kang-ho, Lee Sun-kyun, Cho Yeo-jeong|132|xn
+Престиж|2006|Триллер, драма|Вражда двух фокусников становится одержимостью|8.5|Престиж|Ворожнеча двох фокусників стає одержимістю|The Prestige||Christopher Nolan|Hugh Jackman, Christian Bale, Michael Caine|130|x
+Отступники|2006|Криминал, триллер|Полицейский среди мафии и мафиози в полиции ищут друг друга|8.5|Відступники|Поліцейський серед мафії та мафіозі в поліції шукають один одного|The Departed||Martin Scorsese|Leonardo DiCaprio, Matt Damon, Jack Nicholson|151|nx
+Одержимость|2014|Драма, музыка|Барабанщик сталкивается с жестоким преподавателем|8.5|Одержимість|Барабанщик стикається з жорстоким викладачем|Whiplash||Damien Chazelle|Miles Teller, J.K. Simmons, Melissa Benoist|106|n
+1+1|2011|Комедия, драма|Парализованный аристократ нанимает помощника из бедного района|8.5|1+1|Паралізований аристократ наймає помічника з бідного району|The Intouchables|Intouchables|Olivier Nakache, Éric Toledano|François Cluzet, Omar Sy|112|lvd
+Помни|2000|Триллер|Человек без кратковременной памяти ищет убийцу жены|8.4|Пам'ятай|Чоловік без короткочасної пам'яті шукає вбивцю дружини|Memento||Christopher Nolan|Guy Pearce, Carrie-Anne Moss, Joe Pantoliano|113|x
+Джанго освобождённый|2012|Вестерн|Бывший раб и охотник за головами спасают его жену|8.5|Джанго вільний|Колишній раб і мисливець за головами рятують його дружину|Django Unchained||Quentin Tarantino|Jamie Foxx, Christoph Waltz, Leonardo DiCaprio|165|n
+Город бога|2002|Криминал, драма|Парень взрослеет среди банд в фавелах Рио|8.6|Місто Бога|Хлопець дорослішає серед банд у фавелах Ріо|City of God|Cidade de Deus|Fernando Meirelles, Kátia Lund|Alexandre Rodrigues, Leandro Firmino, Phellipe Haagensen|130|t
+Подозрительные лица|1995|Криминал, детектив|Пятеро преступников и загадочный Кайзер Созе|8.5|Звичайні підозрювані|П'ятеро злочинців і загадковий Кайзер Созе|The Usual Suspects||Bryan Singer|Gabriel Byrne, Kevin Spacey, Chazz Palminteri|106|x
+Умница Уилл Хантинг|1997|Драма|Уборщик-гений разбирается в себе вместе с психологом|8.4|Розумник Вілл Гантінг|Прибиральник-геній розбирається в собі разом із психологом|Good Will Hunting||Gus Van Sant|Robin Williams, Matt Damon, Ben Affleck|126|vd
+Игры разума|2001|Биография, драма|Математик Джон Нэш борется с шизофренией|8.2|Ігри розуму|Математик Джон Неш бореться із шизофренією|A Beautiful Mind||Ron Howard|Russell Crowe, Ed Harris, Jennifer Connelly|135|vx
+Храброе сердце|1995|История, военный|Уильям Уоллес поднимает шотландцев против англичан|8.3|Хоробре серце|Вільям Воллес піднімає шотландців проти англійців|Braveheart||Mel Gibson|Mel Gibson, Catherine McCormack, Sophie Marceau|178|e
+Бесславные ублюдки|2009|Военный, чёрная комедия|Диверсанты охотятся на нацистов в оккупированной Франции|8.4|Безславні виродки|Диверсанти полюють на нацистів в окупованій Франції|Inglourious Basterds||Quentin Tarantino|Brad Pitt, Mélanie Laurent, Christoph Waltz|153|n
+Шестое чувство|1999|Мистика, триллер|Психолог помогает мальчику, который видит мёртвых|8.2|Шосте чуття|Психолог допомагає хлопчикові, який бачить мертвих|The Sixth Sense||M. Night Shyamalan|Bruce Willis, Toni Collette, Olivia Williams|107|x
+Остров проклятых|2010|Триллер, детектив|Маршал ищет пропавшую пациентку психбольницы|8.2|Острів проклятих|Маршал шукає зниклу пацієнтку психлікарні|Shutter Island||Martin Scorsese|Leonardo DiCaprio, Mark Ruffalo, Ben Kingsley|138|xn
+Шоу Трумана|1998|Драма, комедия|Человек не знает, что вся его жизнь — телешоу|8.2|Шоу Трумана|Чоловік не знає, що все його життя — телешоу|The Truman Show||Peter Weir|Jim Carrey, Laura Linney, Noah Emmerich|103|vd
+Старикам тут не место|2007|Криминал, триллер|За нашедшим деньги наркомафии идёт безжалостный убийца|8.2|Старим тут не місце|За тим, хто знайшов гроші наркомафії, йде безжальний убивця|No Country for Old Men||Joel Coen, Ethan Coen|Tommy Lee Jones, Javier Bardem, Josh Brolin|122|n
+Нефть|2007|Драма|Нефтяник богатеет и теряет человечность|8.2|Нафта|Нафтовик багатіє і втрачає людяність|There Will Be Blood||Paul Thomas Anderson|Daniel Day-Lewis, Paul Dano, Dillon Freasier|158|t
+Олдбой|2003|Триллер|После 15 лет заточения мужчина ищет, кто его запер|8.3|Олдбой|Після 15 років ув'язнення чоловік шукає, хто його замкнув|Oldboy|Oldeuboi|Park Chan-wook|Choi Min-sik, Yoo Ji-tae, Kang Hye-jung|120|tx
+Вечное сияние чистого разума|2004|Мелодрама, фантастика|Пара стирает друг друга из памяти|8.3|Вічне сяйво чистого розуму|Пара стирає одне одного з пам'яті|Eternal Sunshine of the Spotless Mind||Michel Gondry|Jim Carrey, Kate Winslet, Kirsten Dunst|108|d
+Большой Лебовски|1998|Комедия, криминал|Лентяя путают с миллионером-однофамильцем|8.1|Великий Лебовскі|Ледаря плутають із мільйонером-однофамільцем|The Big Lebowski||Joel Coen, Ethan Coen|Jeff Bridges, John Goodman, Julianne Moore|117|l
+Большой куш|2000|Комедия, криминал|Все гоняются за украденным бриллиантом|8.2|Великий куш|Усі женуться за вкраденим діамантом|Snatch||Guy Ritchie|Jason Statham, Brad Pitt, Vinnie Jones|104|l
+Карты, деньги, два ствола|1998|Комедия, криминал|Друзья проигрались и срочно ищут деньги|8.1|Карти, гроші, два стволи|Друзі програлися і терміново шукають гроші|Lock, Stock and Two Smoking Barrels||Guy Ritchie|Jason Flemyng, Dexter Fletcher, Nick Moran|107|lx
+Бешеные псы|1992|Криминал, триллер|После провального ограбления банда ищет предателя|8.2|Скажені пси|Після провального пограбування банда шукає зрадника|Reservoir Dogs||Quentin Tarantino|Harvey Keitel, Tim Roth, Michael Madsen|99|n
+Схватка|1995|Криминал, боевик|Детектив против профессионального грабителя|8.3|Протистояння|Детектив проти професійного грабіжника|Heat||Michael Mann|Al Pacino, Robert De Niro, Val Kilmer|170|n
+Король Лев|1994|Мультфильм|Львёнок возвращается, чтобы занять место отца|8.5|Король Лев|Левеня повертається, щоб зайняти місце батька|The Lion King||Roger Allers, Rob Minkoff|Jonathan Taylor Thomas, Matthew Broderick, James Earl Jones|88|s
+ВАЛЛ-И|2008|Мультфильм, фантастика|Робот-мусорщик влюбляется и меняет судьбу людей|8.4|ВОЛЛ-І|Робот-сміттяр закохується і змінює долю людей|WALL·E||Andrew Stanton|Ben Burtt, Elissa Knight, Jeff Garlin|98|sd
+Безумный Макс: Дорога ярости|2015|Боевик, фантастика|Погоня через пустыню от тирана|8.1|Шалений Макс: Дорога гніву|Гонитва через пустелю від тирана|Mad Max: Fury Road||George Miller|Tom Hardy, Charlize Theron, Nicholas Hoult|120|n
+Оппенгеймер|2023|Биография, драма|Создатель атомной бомбы и цена его открытия|8.2|Оппенгеймер|Творець атомної бомби та ціна його відкриття|Oppenheimer||Christopher Nolan|Cillian Murphy, Emily Blunt, Robert Downey Jr.|180|t
+Дюна|2021|Фантастика|Наследник дома Атрейдесов попадает на опасную планету|8.0|Дюна|Спадкоємець дому Атрідів потрапляє на небезпечну планету|Dune||Denis Villeneuve|Timothée Chalamet, Rebecca Ferguson, Zendaya|155|e
+Дюна: Часть вторая|2024|Фантастика|Пол объединяется с фременами и мстит за семью|8.4|Дюна: Частина друга|Пол об'єднується з фременами і мститься за родину|Dune: Part Two||Denis Villeneuve|Timothée Chalamet, Zendaya, Rebecca Ferguson|166|e
+Бегущий по лезвию 2049|2017|Фантастика, детектив|Репликант-полицейский раскрывает опасную тайну|8.0|Той, що біжить по лезу 2049|Реплікант-поліцейський розкриває небезпечну таємницю|Blade Runner 2049||Denis Villeneuve|Harrison Ford, Ryan Gosling, Ana de Armas|164|e
+Прибытие|2016|Фантастика, драма|Лингвист учится понимать язык пришельцев|7.9|Прибуття|Лінгвістка вчиться розуміти мову прибульців|Arrival||Denis Villeneuve|Amy Adams, Jeremy Renner, Forest Whitaker|116|x
+Парк Юрского периода|1993|Приключения, фантастика|Динозавры вырываются на свободу в парке|8.2|Парк Юрського періоду|Динозаври вириваються на волю в парку|Jurassic Park||Steven Spielberg|Sam Neill, Laura Dern, Jeff Goldblum|127|s
+Титаник|1997|Мелодрама, катастрофа|Любовь бедного художника и богатой девушки на лайнере|8.0|Титанік|Кохання бідного художника і багатої дівчини на лайнері|Titanic||James Cameron|Kate Winslet, Leonardo DiCaprio, Frances Fisher|194|de
+Волк с Уолл-стрит|2013|Биография, комедия|Взлёт и падение брокера-мошенника|8.2|Вовк з Волл-стріт|Зліт і падіння брокера-шахрая|The Wolf of Wall Street||Martin Scorsese|Leonardo DiCaprio, Jonah Hill, Margot Robbie|180|l
+Поймай меня, если сможешь|2002|Биография, криминал|Агент ФБР гонится за юным аферистом|8.1|Спіймай мене, якщо зможеш|Агент ФБР женеться за юним аферистом|Catch Me If You Can||Steven Spielberg|Leonardo DiCaprio, Tom Hanks, Christopher Walken|141|ld
+Достучаться до небес|1997|Комедия, драма|Двое смертельно больных сбегают, чтобы увидеть море|7.8|Достукатися до небес|Двоє смертельно хворих тікають, щоб побачити море|Knockin' on Heaven's Door||Thomas Jahn|Til Schweiger, Jan Josef Liefers, Thierry van Werveke|87|v
+Зелёная книга|2018|Драма, комедия|Вышибала возит чернокожего пианиста по югу США|8.2|Зелена книга|Викидайло возить чорношкірого піаніста півднем США|Green Book||Peter Farrelly|Viggo Mortensen, Mahershala Ali, Linda Cardellini|130|lv
+Джокер|2019|Триллер, драма|Одинокий неудачник превращается в злодея|8.3|Джокер|Самотній невдаха перетворюється на лиходія|Joker||Todd Phillips|Joaquin Phoenix, Robert De Niro, Zazie Beetz|122|t
+Исчезнувшая|2014|Триллер, детектив|Жена пропала, и все подозревают мужа|8.1|Загублена|Дружина зникла, і всі підозрюють чоловіка|Gone Girl||David Fincher|Ben Affleck, Rosamund Pike, Carrie Coon|149|xn
+Пленницы|2013|Триллер, детектив|Отец сам ищет похитителя дочери|8.2|Полонянки|Батько сам шукає викрадача доньки|Prisoners||Denis Villeneuve|Hugh Jackman, Jake Gyllenhaal, Paul Dano|153|nt
+Реквием по мечте|2000|Драма|Зависимость разрушает жизни четырёх людей|8.3|Реквієм за мрією|Залежність руйнує життя чотирьох людей|Requiem for a Dream||Darren Aronofsky|Ellen Burstyn, Jared Leto, Jennifer Connelly|102|t
+Амели|2001|Мелодрама, комедия|Парижанка тайно делает людей счастливее|8.2|Амелі|Парижанка таємно робить людей щасливішими|Amélie|Le fabuleux destin d'Amélie Poulain|Jean-Pierre Jeunet|Audrey Tautou, Mathieu Kassovitz, Rufus|122|ld
+Принцесса Мононоке|1997|Аниме, фэнтези|Война людей и лесных духов|8.3|Принцеса Мононоке|Війна людей і лісових духів|Princess Mononoke|Mononoke-hime|Hayao Miyazaki|Yōji Matsuda, Yuriko Ishida, Yūko Tanaka|134|e
+День сурка|1993|Комедия, фэнтези|Телеведущий снова и снова проживает один день|8.0|День бабака|Телеведучий знову і знову проживає один день|Groundhog Day||Harold Ramis|Bill Murray, Andie MacDowell, Chris Elliott|101|ld
+Американская история Икс|1998|Драма|Бывший скинхед спасает брата от своего пути|8.5|Американська історія Ікс|Колишній скінхед рятує брата від свого шляху|American History X||Tony Kaye|Edward Norton, Edward Furlong, Beverly D'Angelo|119|t
+Мстители: Война бесконечности|2018|Фантастика, боевик|Герои пытаются остановить Таноса|8.4|Месники: Війна нескінченності|Герої намагаються зупинити Таноса|Avengers: Infinity War||Anthony Russo, Joe Russo|Robert Downey Jr., Chris Hemsworth, Chris Evans|149|e
+Мстители: Финал|2019|Фантастика, боевик|Выжившие пробуют исправить сделанное Таносом|8.4|Месники: Завершення|Ті, хто вижив, пробують виправити зроблене Таносом|Avengers: Endgame||Anthony Russo, Joe Russo|Robert Downey Jr., Chris Evans, Mark Ruffalo|181|e
+Бэтмен: Начало|2005|Боевик|Как Брюс Уэйн стал Бэтменом; смотреть до «Тёмного рыцаря»|8.2|Бетмен: Початок|Як Брюс Вейн став Бетменом; дивитися до «Темного лицаря»|Batman Begins||Christopher Nolan|Christian Bale, Michael Caine, Liam Neeson|140|n
+Тёмный рыцарь: Возрождение легенды|2012|Боевик|Бэтмен возвращается, чтобы остановить Бэйна|8.4|Темний лицар повертається|Бетмен повертається, щоб зупинити Бейна|The Dark Knight Rises||Christopher Nolan|Christian Bale, Michael Caine, Gary Oldman|164|ne
+Убить Билла|2003|Боевик|Невеста мстит бывшим сообщникам|8.2|Убити Білла|Наречена мститься колишнім спільникам|Kill Bill: Vol. 1||Quentin Tarantino|Uma Thurman, Lucy Liu, Vivica A. Fox|111|n
+V — значит вендетта|2005|Фантастика, триллер|Человек в маске борется с диктатурой|8.1|V означає Вендета|Людина в масці бореться з диктатурою|V for Vendetta||James McTeigue|Natalie Portman, Hugo Weaving, Stephen Rea|132|n
+Воин|2011|Спорт, драма|Два брата встречаются на турнире по боям|8.1|Воїн|Два брати зустрічаються на турнірі з боїв|Warrior||Gavin O'Connor|Tom Hardy, Joel Edgerton, Nick Nolte|140|v
+Гонка|2013|Спорт, биография|Соперничество Ханта и Лауды в «Формуле-1»|8.1|Гонка|Суперництво Ганта й Лауди у «Формулі-1»|Rush||Ron Howard|Daniel Brühl, Chris Hemsworth, Olivia Wilde|123|v
+Ford против Ferrari|2019|Спорт, биография|Ford строит машину, чтобы победить в Ле-Мане|8.1|Аутсайдери|Ford будує машину, щоб перемогти в Ле-Мані|Ford v Ferrari||James Mangold|Matt Damon, Christian Bale, Jon Bernthal|152|v
+Марсианин|2015|Фантастика|Астронавт выживает один на Марсе|8.0|Марсіянин|Астронавт виживає сам на Марсі|The Martian||Ridley Scott|Matt Damon, Jessica Chastain, Kristen Wiig|144|lv
+По соображениям совести|2016|Военный, биография|Медик без оружия спасает десятки солдат|8.1|З міркувань совісті|Медик без зброї рятує десятки солдатів|Hacksaw Ridge||Mel Gibson|Andrew Garfield, Sam Worthington, Luke Bracey|139|vt
+1917|2019|Военный|Два солдата несут приказ через вражескую территорию|8.2|1917|Двоє солдатів несуть наказ через ворожу територію|1917||Sam Mendes|Dean-Charles Chapman, George MacKay, Daniel Mays|119|nt
+Пираты Карибского моря: Проклятие Чёрной жемчужины|2003|Приключения|Джек Воробей против проклятых пиратов|8.1|Пірати Карибського моря: Прокляття «Чорної перлини»|Джек Горобець проти проклятих піратів|Pirates of the Caribbean: The Curse of the Black Pearl||Gore Verbinski|Johnny Depp, Geoffrey Rush, Orlando Bloom|143|ls
+Аватар|2009|Фантастика|Морпех выбирает между людьми и народом Пандоры|7.9|Аватар|Морпіх обирає між людьми і народом Пандори|Avatar||James Cameron|Sam Worthington, Zoe Saldana, Sigourney Weaver|162|es
+Тайна Коко|2017|Мультфильм|Мальчик-музыкант попадает в мир мёртвых|8.4|Коко|Хлопчик-музикант потрапляє у світ мертвих|Coco||Lee Unkrich, Adrian Molina|Anthony Gonzalez, Gael García Bernal, Benjamin Bratt|105|sv
+Вверх|2009|Мультфильм|Старик улетает в путешествие на доме с шариками|8.3|Вперед і вгору|Старий вирушає в подорож на будинку з кульками|Up||Pete Docter|Ed Asner, Christopher Plummer, Jordan Nagai|96|sv
+История игрушек|1995|Мультфильм|Ковбой Вуди ревнует хозяина к новой игрушке|8.3|Історія іграшок|Ковбой Вуді ревнує господаря до нової іграшки|Toy Story||John Lasseter|Tom Hanks, Tim Allen, Don Rickles|81|sl
+Человек-паук: Через вселенные|2018|Мультфильм, боевик|Подросток знакомится с пауками из других миров|8.4|Людина-павук: Навколо всесвіту|Підліток знайомиться з павуками з інших світів|Spider-Man: Into the Spider-Verse||Bob Persichetti, Peter Ramsey, Rodney Rothman|Shameik Moore, Jake Johnson, Hailee Steinfeld|117|sl
+Ходячий замок|2004|Аниме, фэнтези|Заколдованная девушка находит приют у волшебника|8.2|Мандрівний замок Хаула|Зачарована дівчина знаходить притулок у чарівника|Howl's Moving Castle|Hauru no ugoku shiro|Hayao Miyazaki|Takuya Kimura, Akihiro Miwa, Tatsuya Gashûin|119|sd
+Твоё имя|2016|Аниме, мелодрама|Парень и девушка меняются телами во сне|8.4|Твоє ім'я|Хлопець і дівчина міняються тілами уві сні|Your Name.|Kimi no na wa.|Makoto Shinkai|Ryunosuke Kamiki, Mone Kamishiraishi|106|dx
+Отель «Гранд Будапешт»|2014|Комедия|Консьержа обвиняют в убийстве богатой гостьи|8.1|Готель «Гранд Будапешт»|Консьєржа звинувачують у вбивстві багатої гості|The Grand Budapest Hotel||Wes Anderson|Ralph Fiennes, Tony Revolori, F. Murray Abraham|99|ld
+Достать ножи|2019|Детектив, комедия|Сыщик расследует смерть писателя в кругу его семьи|7.9|Ножі наголо|Детектив розслідує смерть письменника в колі його родини|Knives Out||Rian Johnson|Daniel Craig, Chris Evans, Ana de Armas|130|lx
+Выживший|2015|Драма, приключения|Раненый охотник выживает, чтобы отомстить|8.0|Легенда Г'ю Гласса|Поранений мисливець виживає, щоб помститися|The Revenant||Alejandro González Iñárritu|Leonardo DiCaprio, Tom Hardy, Will Poulter|156|t
+Социальная сеть|2010|Биография, драма|Создание Facebook и суды между основателями|7.8|Соціальна мережа|Створення Facebook і суди між засновниками|The Social Network||David Fincher|Jesse Eisenberg, Andrew Garfield, Justin Timberlake|120|n
+В погоне за счастьем|2006|Биография, драма|Бездомный отец с сыном борется за работу|8.0|У гонитві за щастям|Бездомний батько із сином бореться за роботу|The Pursuit of Happyness||Gabriele Muccino|Will Smith, Jaden Smith, Thandiwe Newton|117|v
+Малышка на миллион|2004|Спорт, драма|Пожилой тренер берётся за упорную боксёршу|8.1|Крихітка на мільйон|Літній тренер береться за завзяту боксерку|Million Dollar Baby||Clint Eastwood|Clint Eastwood, Hilary Swank, Morgan Freeman|132|t
+Хатико: Самый верный друг|2009|Драма|Пёс годами ждёт хозяина на станции|8.1|Хатіко: Найвірніший друг|Пес роками чекає господаря на станції|Hachi: A Dog's Tale||Lasse Hallström|Richard Gere, Joan Allen, Jason Alexander|93|t
+Игра|1997|Триллер|Подарок брата превращает жизнь банкира в кошмар|7.7|Гра|Подарунок брата перетворює життя банкіра на жах|The Game||David Fincher|Michael Douglas, Sean Penn, Deborah Kara Unger|129|xn
+Эффект бабочки|2004|Фантастика, триллер|Парень меняет прошлое и каждый раз делает хуже|7.6|Ефект метелика|Хлопець змінює минуле і щоразу робить гірше|The Butterfly Effect||Eric Bress, J. Mackye Gruber|Ashton Kutcher, Melora Walters, Amy Smart|113|xt
+Грань будущего|2014|Фантастика, боевик|Солдат проживает один и тот же бой с пришельцами|7.9|На межі майбутнього|Солдат проживає той самий бій із прибульцями|Edge of Tomorrow||Doug Liman|Tom Cruise, Emily Blunt, Brendan Gleeson|113|n
+Топ Ган: Мэверик|2022|Боевик|Лётчик-ас готовит молодых к почти невыполнимому заданию|8.2|Топ Ган: Меверік|Льотчик-ас готує молодих до майже нездійсненного завдання|Top Gun: Maverick||Joseph Kosinski|Tom Cruise, Jennifer Connelly, Miles Teller|130|nd
+Жизнь других|2006|Драма, триллер|Агент Штази следит за драматургом и начинает ему сочувствовать|8.4|Життя інших|Агент Штазі стежить за драматургом і починає йому співчувати|The Lives of Others|Das Leben der Anderen|Florian Henckel von Donnersmarck|Martina Gedeck, Ulrich Mühe, Sebastian Koch|137|nt
+Красота по-американски|1999|Драма|Отец семейства бунтует против своей идеальной скучной жизни|8.3|Краса по-американськи|Батько родини бунтує проти свого ідеального нудного життя|American Beauty||Sam Mendes|Kevin Spacey, Annette Bening, Thora Birch|122|t
+Три идиота|2009|Комедия, драма|Студенты-инженеры учатся жить по-своему, а не по правилам|8.4|Три ідіоти|Студенти-інженери вчаться жити по-своєму, а не за правилами|3 Idiots||Rajkumar Hirani|Aamir Khan, R. Madhavan, Sharman Joshi|170|lv
+Капернаум|2018|Драма|Мальчик из трущоб Бейрута подаёт в суд на родителей|8.4|Капернаум|Хлопчик із нетрів Бейрута подає до суду на батьків|Capernaum|Capharnaüm|Nadine Labaki|Zain Al Rafeea, Yordanos Shiferaw|126|t
+Пожары|2010|Драма, детектив|Близнецы раскрывают страшное прошлое матери|8.3|Пожежі|Близнюки розкривають страшне минуле матері|Incendies|Incendies|Denis Villeneuve|Lubna Azabal, Mélissa Désormeaux-Poulin, Maxim Gaudette|131|tx
+Охота|2012|Драма|Воспитателя детского сада ложно обвиняют в страшном преступлении|8.3|Полювання|Вихователя дитсадка хибно звинувачують у страшному злочині|The Hunt|Jagten|Thomas Vinterberg|Mads Mikkelsen, Alexandra Rapaport, Thomas Bo Larsen|115|t
+Развод Надера и Симин|2011|Драма|Разлад в семье перерастает в запутанное судебное дело|8.3|Розлучення Надера і Сімін|Розлад у родині переростає в заплутану судову справу|A Separation|Jodaeiye Nader az Simin|Asghar Farhadi|Leila Hatami, Payman Maadi, Shahab Hosseini|123|t
+Непрощённый|1992|Вестерн, драма|Постаревший убийца берётся за последнее дело|8.2|Непрощений|Постарілий убивця береться за останню справу|Unforgiven||Clint Eastwood|Clint Eastwood, Gene Hackman, Morgan Freeman|130|n
+Секреты Лос-Анджелеса|1997|Криминал, детектив|Трое полицейских расследуют бойню и продажность в своих рядах|8.2|Таємниці Лос-Анджелеса|Троє поліцейських розслідують різанину і продажність у своїх лавах|L.A. Confidential||Curtis Hanson|Russell Crowe, Guy Pearce, Kevin Spacey|138|nx
+Казино|1995|Криминал, драма|Мафия управляет казино в Лас-Вегасе и губит себя жадностью|8.2|Казино|Мафія керує казино в Лас-Вегасі й губить себе жадібністю|Casino||Martin Scorsese|Robert De Niro, Sharon Stone, Joe Pesci|178|n
+Бункер|2004|Драма, военный|Последние дни Гитлера в берлинском бункере|8.2|Бункер|Останні дні Гітлера в берлінському бункері|Downfall|Der Untergang|Oliver Hirschbiegel|Bruno Ganz, Alexandra Maria Lara, Corinna Harfouch|156|t
+Лабиринт фавна|2006|Фэнтези, драма|Девочка находит сказочный мир в послевоенной Испании|8.2|Лабіринт Фавна|Дівчинка знаходить казковий світ у повоєнній Іспанії|Pan's Labyrinth|El laberinto del fauno|Guillermo del Toro|Ivana Baquero, Maribel Verdú, Sergi López|118|t
+На игле|1996|Драма, чёрная комедия|Парень из Эдинбурга пытается вырваться из героиновой компании|8.1|На голці|Хлопець з Единбурга намагається вирватися з героїнової компанії|Trainspotting||Danny Boyle|Ewan McGregor, Ewen Bremner, Jonny Lee Miller|93|t
+Фарго|1996|Криминал, чёрная комедия|Беременная шериф распутывает нелепое похищение|8.1|Фарго|Вагітна шерифка розплутує безглузде викрадення|Fargo||Joel Coen, Ethan Coen|Frances McDormand, William H. Macy, Steve Buscemi|98|n
+Воспоминания об убийстве|2003|Криминал, детектив|Провинциальные полицейские ищут серийного убийцу|8.1|Спогади про вбивство|Провінційні поліцейські шукають серійного вбивцю|Memories of Murder|Salinui chueok|Bong Joon Ho|Song Kang-ho, Kim Sang-kyung, Kim Roe-ha|131|nt
+Тайна в его глазах|2009|Детектив, мелодрама|Следователь возвращается к старому делу и старой любви|8.2|Таємниця в його очах|Слідчий повертається до старої справи й старого кохання|The Secret in Their Eyes|El secreto de sus ojos|Juan José Campanella|Ricardo Darín, Soledad Villamil, Pablo Rago|129|xd
+Любовное настроение|2000|Мелодрама, драма|Соседи понимают, что их супруги изменяют им друг с другом|8.1|Любовний настрій|Сусіди розуміють, що їхні подружжя зраджують їх одне з одним|In the Mood for Love|Fa yeung nin wah|Wong Kar-wai|Tony Leung, Maggie Cheung|98|d
+Три билборда на границе Эббинга, Миссури|2017|Драма, криминал|Мать требует от полиции найти убийцу дочери|8.1|Три білборди за межами Еббінга, Міссурі|Мати вимагає від поліції знайти вбивцю доньки|Three Billboards Outside Ebbing, Missouri||Martin McDonagh|Frances McDormand, Woody Harrelson, Sam Rockwell|115|t
+Дикие истории|2014|Чёрная комедия, триллер|Шесть историй о людях, которые потеряли терпение|8.1|Дикі історії|Шість історій про людей, які втратили терпець|Wild Tales|Relatos salvajes|Damián Szifron|Darío Grandinetti, María Marull, Ricardo Darín|122|nx
+Перед рассветом|1995|Мелодрама|Двое случайных попутчиков проводят ночь в Вене|8.1|Перед світанком|Двоє випадкових попутників проводять ніч у Відні|Before Sunrise||Richard Linklater|Ethan Hawke, Julie Delpy|101|d
+Перед закатом|2004|Мелодрама|Те же двое встречаются в Париже через девять лет|8.1|Перед заходом сонця|Ті самі двоє зустрічаються в Парижі через дев'ять років|Before Sunset||Richard Linklater|Ethan Hawke, Julie Delpy|80|d
+Донни Дарко|2001|Фантастика, драма|Подростку является кролик и предсказывает конец света|8.0|Донні Дарко|Підліткові ввижається кролик і передрікає кінець світу|Donnie Darko||Richard Kelly|Jake Gyllenhaal, Jena Malone, Patrick Swayze|113|x
+12 обезьян|1995|Фантастика, триллер|Заключённого отправляют в прошлое искать источник эпидемии|8.0|12 мавп|В'язня відправляють у минуле шукати джерело епідемії|Twelve Monkeys||Terry Gilliam|Bruce Willis, Madeleine Stowe, Brad Pitt|129|x
+Пятый элемент|1997|Фантастика, боевик|Таксист спасает мир вместе с загадочной девушкой|7.7|П'ятий елемент|Таксист рятує світ разом із загадковою дівчиною|The Fifth Element||Luc Besson|Bruce Willis, Milla Jovovich, Gary Oldman|126|ld
+Город грехов|2005|Криминал, боевик|Чёрно-белый комикс о мрачном городе и его героях|8.0|Місто гріхів|Чорно-білий комікс про похмуре місто і його героїв|Sin City||Robert Rodriguez, Frank Miller|Bruce Willis, Mickey Rourke, Jessica Alba|124|n
+Настоящая любовь|1993|Криминал, мелодрама|Влюблённые бегут с чемоданом чужого кокаина|7.9|Справжнє кохання|Закохані тікають із валізою чужого кокаїну|True Romance||Tony Scott|Christian Slater, Patricia Arquette, Michael Rapaport|119|nd
+Малхолланд Драйв|2001|Триллер, детектив|Начинающая актриса помогает девушке, потерявшей память|8.0|Малголланд Драйв|Акторка-початківка допомагає дівчині, яка втратила пам'ять|Mulholland Drive||David Lynch|Naomi Watts, Laura Harring, Ann Miller|147|x
+Магнолия|1999|Драма|Судьбы разных людей переплетаются за один день|8.0|Магнолія|Долі різних людей переплітаються за один день|Magnolia||Paul Thomas Anderson|Tom Cruise, Julianne Moore, John C. Reilly|188|t
+Чёрный лебедь|2010|Триллер, драма|Балерина сходит с ума, готовясь к главной роли|8.0|Чорний лебідь|Балерина божеволіє, готуючись до головної ролі|Black Swan||Darren Aronofsky|Natalie Portman, Mila Kunis, Vincent Cassel|108|nt
+Догвилль|2003|Драма|Жители городка прячут беглянку и показывают своё лицо|8.0|Догвіль|Мешканці містечка ховають утікачку і показують своє обличчя|Dogville||Lars von Trier|Nicole Kidman, Paul Bettany, Lauren Bacall|178|t
+Она|2013|Мелодрама, фантастика|Одинокий писатель влюбляется в операционную систему|8.0|Вона|Самотній письменник закохується в операційну систему|Her||Spike Jonze|Joaquin Phoenix, Scarlett Johansson, Rooney Mara|126|d
+Дитя человеческое|2006|Фантастика, триллер|В мире без детей чиновник защищает беременную женщину|7.9|Останній нащадок людства|У світі без дітей чиновник захищає вагітну жінку|Children of Men||Alfonso Cuarón|Clive Owen, Michael Caine, Julianne Moore|109|nt
+Большая рыба|2003|Фэнтези, драма|Сын разбирается, что было правдой в небылицах отца|8.0|Велика риба|Син з'ясовує, що було правдою в небилицях батька|Big Fish||Tim Burton|Ewan McGregor, Albert Finney, Billy Crudup|125|vd
+Последний самурай|2003|История, боевик|Американский офицер попадает в плен к самураям|7.7|Останній самурай|Американський офіцер потрапляє в полон до самураїв|The Last Samurai||Edward Zwick|Tom Cruise, Ken Watanabe, William Atherton|154|e
+Изгой|2000|Драма, приключения|Сотрудник почты годами выживает на необитаемом острове|7.8|Вигнанець|Працівник пошти роками виживає на безлюдному острові|Cast Away||Robert Zemeckis|Tom Hanks, Helen Hunt, Chris Noth|143|v
+Апокалипто|2006|Приключения, боевик|Охотник спасается от жертвоприношения у майя|7.8|Апокаліпто|Мисливець рятується від жертвоприношення в мая|Apocalypto||Mel Gibson|Rudy Youngblood, Raoul Max Trujillo, Gerardo Taracena|139|n
+Гран Торино|2008|Драма|Ворчливый ветеран сближается с соседями-иммигрантами|8.1|Ґран Торіно|Буркотливий ветеран зближується із сусідами-іммігрантами|Gran Torino||Clint Eastwood|Clint Eastwood, Christopher Carley, Bee Vang|116|v
+12 лет рабства|2013|Драма, биография|Свободного чернокожего музыканта похищают и продают в рабство|8.1|12 років рабства|Вільного чорношкірого музиканта викрадають і продають у рабство|12 Years a Slave||Steve McQueen|Chiwetel Ejiofor, Michael Fassbender, Lupita Nyong'o|134|t
+Отель «Руанда»|2004|Драма, история|Управляющий отелем укрывает людей во время геноцида|8.1|Готель «Руанда»|Керівник готелю переховує людей під час геноциду|Hotel Rwanda||Terry George|Don Cheadle, Sophie Okonedo, Nick Nolte|121|t
+Во имя отца|1993|Драма, биография|Отца и сына несправедливо осуждают за теракт|8.1|В ім'я батька|Батька і сина несправедливо засуджують за теракт|In the Name of the Father||Jim Sheridan|Daniel Day-Lewis, Pete Postlethwaite, Emma Thompson|133|tv
+Комната|2015|Драма|Мать и сын живут взаперти и мечтают о побеге|8.1|Кімната|Мати і син живуть під замком і мріють про втечу|Room||Lenny Abrahamson|Brie Larson, Jacob Tremblay, Joan Allen|118|tv
+В центре внимания|2015|Драма, биография|Журналисты раскрывают скандал в католической церкви|8.1|У центрі уваги|Журналісти розкривають скандал у католицькій церкві|Spotlight||Tom McCarthy|Mark Ruffalo, Michael Keaton, Rachel McAdams|129|n
+Отец|2020|Драма|Мир глазами человека, который теряет память|8.2|Батько|Світ очима людини, яка втрачає пам'ять|The Father||Florian Zeller|Anthony Hopkins, Olivia Colman|97|t
+Таинственная река|2003|Криминал, драма|Убийство сводит вместе троих друзей детства|7.9|Таємнича ріка|Вбивство зводить разом трьох друзів дитинства|Mystic River||Clint Eastwood|Sean Penn, Tim Robbins, Kevin Bacon|138|t
+Ненависть|1995|Драма, криминал|Сутки из жизни трёх парней парижской окраины|8.1|Ненависть|Доба з життя трьох хлопців з паризької околиці|La Haine|La haine|Mathieu Kassovitz|Vincent Cassel, Hubert Koundé, Saïd Taghmaoui|98|t
+Зодиак|2007|Криминал, детектив|Журналисты и полиция годами ищут неуловимого убийцу|7.7|Зодіак|Журналісти й поліція роками шукають невловимого вбивцю|Zodiac||David Fincher|Jake Gyllenhaal, Robert Downey Jr., Mark Ruffalo|157|n
+Тренировочный день|2001|Криминал, триллер|Новичок проводит день с опасным напарником|7.8|Тренувальний день|Новачок проводить день із небезпечним напарником|Training Day||Antoine Fuqua|Denzel Washington, Ethan Hawke, Scott Glenn|122|n
+Стрингер|2014|Триллер, криминал|Оператор готов на всё ради кровавых новостей|7.8|Стрінгер|Оператор готовий на все заради кривавих новин|Nightcrawler||Dan Gilroy|Jake Gyllenhaal, Rene Russo, Riz Ahmed|117|n
+Драйв|2011|Криминал, драма|Каскадёр подрабатывает водителем у грабителей|7.8|Драйв|Каскадер підробляє водієм у грабіжників|Drive||Nicolas Winding Refn|Ryan Gosling, Carey Mulligan, Bryan Cranston|100|n
+Американский психопат|2000|Триллер, чёрная комедия|Успешный банкир скрывает тягу к убийствам|7.6|Американський психопат|Успішний банкір приховує потяг до вбивств|American Psycho||Mary Harron|Christian Bale, Willem Dafoe, Jared Leto|101|nt
+Машинист|2004|Триллер|Рабочий не спит год и перестаёт верить себе|7.6|Машиніст|Робітник не спить рік і перестає вірити собі|The Machinist||Brad Anderson|Christian Bale, Jennifer Jason Leigh, Aitana Sánchez-Gijón|101|x
+Адвокат дьявола|1997|Триллер, мистика|Молодой адвокат попадает в фирму к зловещему боссу|7.5|Адвокат диявола|Молодий адвокат потрапляє у фірму до зловісного боса|The Devil's Advocate||Taylor Hackford|Keanu Reeves, Al Pacino, Charlize Theron|144|x
+Другие|2001|Ужасы, мистика|Мать с детьми живёт в тёмном доме, где кто-то есть|7.6|Інші|Мати з дітьми живе в темному будинку, де хтось є|The Others||Alejandro Amenábar|Nicole Kidman, Christopher Eccleston, Alakina Mann|101|x
+Пила|2004|Ужасы, триллер|Двое просыпаются прикованными в комнате с телом|7.6|Пила|Двоє прокидаються прикутими в кімнаті з тілом|Saw||James Wan|Cary Elwes, Danny Glover, Monica Potter|103|xn
+Звонок|2002|Ужасы, мистика|Посмотревшие кассету умирают через семь дней|7.1|Дзвінок|Хто подивився касету, помирає через сім днів|The Ring||Gore Verbinski|Naomi Watts, Martin Henderson, Brian Cox|115|n
+Прочь|2017|Ужасы, триллер|Парень знакомится с пугающей семьёй своей девушки|7.8|Пастка|Хлопець знайомиться з моторошною родиною своєї дівчини|Get Out||Jordan Peele|Daniel Kaluuya, Allison Williams, Bradley Whitford|104|xn
+Впусти меня|2008|Ужасы, драма|Одинокий мальчик дружит с девочкой-вампиром|7.8|Впусти мене|Самотній хлопчик товаришує з дівчинкою-вампіром|Let the Right One In|Låt den rätte komma in|Tomas Alfredson|Kåre Hedebrant, Lina Leandersson, Per Ragnar|114|t
+Омерзительная восьмёрка|2015|Вестерн, детектив|Восемь подозрительных незнакомцев заперты метелью|7.8|Мерзенна вісімка|Вісім підозрілих незнайомців замкнені хуртовиною|The Hateful Eight||Quentin Tarantino|Samuel L. Jackson, Kurt Russell, Jennifer Jason Leigh|168|n
+Гаттака|1997|Фантастика, драма|Человек с «плохими» генами мечтает о космосе|7.8|Гаттака|Людина з «поганими» генами мріє про космос|Gattaca||Andrew Niccol|Ethan Hawke, Uma Thurman, Jude Law|106|v
+Район №9|2009|Фантастика, боевик|Чиновник выселяет пришельцев и сам меняется|7.9|Район №9|Чиновник виселяє прибульців і сам змінюється|District 9||Neill Blomkamp|Sharlto Copley, Jason Cope, Nathalie Boltt|112|n
+Человек с Земли|2007|Фантастика, драма|Профессор признаётся друзьям, что ему 14 тысяч лет|7.9|Людина з Землі|Професор зізнається друзям, що йому 14 тисяч років|The Man from Earth||Richard Schenkman|David Lee Smith, Tony Todd, John Billingsley|87|x
+Всё везде и сразу|2022|Фантастика, комедия|Хозяйка прачечной спасает мультивселенную и свою семью|7.7|Усе завжди і водночас|Власниця пральні рятує мультивсесвіт і свою родину|Everything Everywhere All at Once||Daniel Kwan, Daniel Scheinert|Michelle Yeoh, Ke Huy Quan, Jamie Lee Curtis|139|v
+От заката до рассвета|1996|Боевик, ужасы|Братья-грабители попадают в бар с вампирами|7.2|Від заходу до світанку|Брати-грабіжники потрапляють у бар із вампірами|From Dusk Till Dawn||Robert Rodriguez|George Clooney, Quentin Tarantino, Harvey Keitel|108|n
+Страх и ненависть в Лас-Вегасе|1998|Комедия, драма|Безумная поездка журналиста и его адвоката|7.4|Страх і ненависть у Лас-Вегасі|Божевільна поїздка журналіста і його адвоката|Fear and Loathing in Las Vegas||Terry Gilliam|Johnny Depp, Benicio del Toro, Tobey Maguire|118|l
+Ворон|1994|Боевик, фэнтези|Музыкант возвращается из мёртвых, чтобы отомстить|7.5|Ворон|Музикант повертається з мертвих, щоб помститися|The Crow||Alex Proyas|Brandon Lee, Rochelle Davis, Ernie Hudson|102|n
+Без лица|1997|Боевик, фантастика|Агент ФБР и террорист меняются лицами|7.3|Без обличчя|Агент ФБР і терорист міняються обличчями|Face/Off||John Woo|John Travolta, Nicolas Cage, Joan Allen|138|n
+Скала|1996|Боевик|Химик и бывший заключённый проникают в захваченный Алькатрас|7.4|Скеля|Хімік і колишній в'язень проникають у захоплений Алькатрас|The Rock||Michael Bay|Sean Connery, Nicolas Cage, Ed Harris|136|n
+300 спартанцев|2006|Боевик, история|Царь Леонид с горсткой воинов встречает армию персов|7.6|300 спартанців|Цар Леонід із жменькою воїнів зустрічає армію персів|300||Zack Snyder|Gerard Butler, Lena Headey, Dominic West|117|e
+Идентификация Борна|2002|Боевик, триллер|Человек без памяти узнаёт, что он опасный агент|7.9|Ідентифікація Борна|Людина без пам'яті дізнається, що вона небезпечний агент|The Bourne Identity||Doug Liman|Matt Damon, Franka Potente, Chris Cooper|119|n
+Казино «Рояль»|2006|Боевик, триллер|Первое задание агента 007 и большая игра в покер|8.0|Казино «Рояль»|Перше завдання агента 007 і велика гра в покер|Casino Royale||Martin Campbell|Daniel Craig, Eva Green, Mads Mikkelsen|144|nd
+Джон Уик|2014|Боевик|Бывший киллер мстит за свою собаку|7.5|Джон Вік|Колишній кілер мститься за свого собаку|John Wick||Chad Stahelski|Keanu Reeves, Michael Nyqvist, Alfie Allen|101|n
+Железный человек|2008|Боевик, фантастика|Изобретатель собирает броню и становится героем|7.9|Залізна людина|Винахідник складає броню і стає героєм|Iron Man||Jon Favreau|Robert Downey Jr., Terrence Howard, Jeff Bridges|126|l
+Стражи Галактики|2014|Фантастика, комедия|Компания неудачников спасает галактику|8.0|Вартові Галактики|Компанія невдах рятує галактику|Guardians of the Galaxy||James Gunn|Chris Pratt, Zoe Saldana, Dave Bautista|121|ls
+Логан|2017|Боевик, драма|Постаревший Росомаха защищает девочку-мутанта|8.1|Логан: Росомаха|Постарілий Росомаха захищає дівчинку-мутантку|Logan||James Mangold|Hugh Jackman, Patrick Stewart, Dafne Keen|137|t
+Одиннадцать друзей Оушена|2001|Криминал, комедия|Команда мошенников грабит три казино сразу|7.7|Одинадцять друзів Оушена|Команда шахраїв грабує три казино відразу|Ocean's Eleven||Steven Soderbergh|George Clooney, Brad Pitt, Matt Damon|116|ld
+Аполлон 13|1995|Драма, история|Экипаж пытается вернуться на Землю после аварии|7.6|Аполлон 13|Екіпаж намагається повернутися на Землю після аварії|Apollo 13||Ron Howard|Tom Hanks, Bill Paxton, Kevin Bacon|140|nv
+Гарри Поттер и философский камень|2001|Фэнтези, приключения|Сирота узнаёт, что он волшебник, и едет в Хогвартс|7.7|Гаррі Поттер і філософський камінь|Сирота дізнається, що він чарівник, і їде до Гоґвортсу|Harry Potter and the Philosopher's Stone||Chris Columbus|Daniel Radcliffe, Rupert Grint, Emma Watson|152|sl
+Джуманджи|1995|Приключения, фэнтези|Настольная игра выпускает джунгли в дом|7.1|Джуманджі|Настільна гра випускає джунглі в дім|Jumanji||Joe Johnston|Robin Williams, Kirsten Dunst, Bonnie Hunt|104|sl
+Маска|1994|Комедия, фэнтези|Робкий клерк находит маску и становится неуправляемым|7.0|Маска|Сором'язливий клерк знаходить маску і стає некерованим|The Mask||Chuck Russell|Jim Carrey, Cameron Diaz, Nancy Fish|101|l
+Тупой и ещё тупее|1994|Комедия|Два недотёпы везут чемодан через всю страну|7.3|Тупий і ще тупіший|Двоє недотеп везуть валізу через усю країну|Dumb and Dumber||Bobby Farrelly, Peter Farrelly|Jim Carrey, Jeff Daniels, Lauren Holly|107|l
+Мальчишник в Вегасе|2009|Комедия|Друзья ничего не помнят и потеряли жениха|7.7|Похмілля у Вегасі|Друзі нічого не пам'ятають і загубили нареченого|The Hangover||Todd Phillips|Bradley Cooper, Ed Helms, Zach Galifianakis|100|l
+Зомби по имени Шон|2004|Комедия, ужасы|Продавец спасает близких от зомби и идёт в паб|7.9|Зомбі на ім'я Шон|Продавець рятує близьких від зомбі і йде в паб|Shaun of the Dead||Edgar Wright|Simon Pegg, Nick Frost, Kate Ashfield|99|l
+Реальная любовь|2003|Мелодрама, комедия|Несколько историй любви в Лондоне под Рождество|7.6|Реальна любов|Кілька історій кохання в Лондоні під Різдво|Love Actually||Richard Curtis|Keira Knightley, Heike Makatsch, Emma Thompson|135|ld
+Дневник памяти|2004|Мелодрама|Любовь бедного парня и богатой девушки на всю жизнь|7.8|Щоденник пам'яті|Кохання бідного хлопця і багатої дівчини на все життя|The Notebook||Nick Cassavetes|Rachel McAdams, Ryan Gosling, Gena Rowlands|123|d
+Ла-Ла Ленд|2016|Мелодрама, мюзикл|Актриса и джазмен выбирают между любовью и мечтой|8.0|Ла-Ла Ленд|Акторка і джазмен обирають між коханням і мрією|La La Land||Damien Chazelle|Ryan Gosling, Emma Stone, Rosemarie DeWitt|128|d
+Мэри и Макс|2009|Мультфильм, драма|Девочка из Австралии переписывается с одиноким ньюйоркцем|8.1|Мері та Макс|Дівчинка з Австралії листується із самотнім ньюйоркцем|Mary and Max||Adam Elliot|Toni Collette, Philip Seymour Hoffman, Eric Bana|92|t
+Шрэк|2001|Мультфильм, комедия|Огр отправляется спасать принцессу|7.8|Шрек|Огр вирушає рятувати принцесу|Shrek||Andrew Adamson, Vicky Jenson|Mike Myers, Eddie Murphy, Cameron Diaz|90|sl
+В поисках Немо|2003|Мультфильм|Рыба-клоун плывёт через океан за сыном|8.2|У пошуках Немо|Риба-клоун пливе через океан за сином|Finding Nemo||Andrew Stanton|Albert Brooks, Ellen DeGeneres, Alexander Gould|100|sl
+Корпорация монстров|2001|Мультфильм, комедия|В мир монстров попадает маленькая девочка|8.1|Корпорація монстрів|У світ монстрів потрапляє маленька дівчинка|Monsters, Inc.||Pete Docter|John Goodman, Billy Crystal, Mary Gibbs|92|sl
+Суперсемейка|2004|Мультфильм, боевик|Семья супергероев возвращается к делу|8.0|Суперсімейка|Родина супергероїв повертається до справи|The Incredibles||Brad Bird|Craig T. Nelson, Holly Hunter, Samuel L. Jackson|115|sl
+Рататуй|2007|Мультфильм, комедия|Крыс мечтает стать шеф-поваром в Париже|8.1|Рататуй|Щур мріє стати шеф-кухарем у Парижі|Ratatouille||Brad Bird, Jan Pinkava|Patton Oswalt, Ian Holm, Lou Romano|111|sl
+Головоломка|2015|Мультфильм|Эмоции девочки пытаются навести порядок в её голове|8.1|Думками навиворіт|Емоції дівчинки намагаються навести лад у її голові|Inside Out||Pete Docter|Amy Poehler, Phyllis Smith, Richard Kind|95|sv
+История игрушек: Большой побег|2010|Мультфильм|Хозяин вырос, и игрушки попадают в детский сад|8.3|Історія іграшок 3|Господар виріс, і іграшки потрапляють у дитсадок|Toy Story 3||Lee Unkrich|Tom Hanks, Tim Allen, Ned Beatty|103|s
+Как приручить дракона|2010|Мультфильм, фэнтези|Юный викинг подружился с драконом|8.1|Як приборкати дракона|Юний вікінг подружився з драконом|How to Train Your Dragon||Chris Sanders, Dean DeBlois|Jay Baruchel, Gerard Butler, Craig Ferguson|98|sv
+Ледниковый период|2002|Мультфильм, комедия|Мамонт, ленивец и тигр возвращают ребёнка людям|7.5|Льодовиковий період|Мамонт, лінивець і тигр повертають дитину людям|Ice Age||Chris Wedge|Ray Romano, John Leguizamo, Denis Leary|81|sl
+Стальной гигант|1999|Мультфильм, фантастика|Мальчик прячет огромного робота от военных|8.1|Сталевий гігант|Хлопчик ховає величезного робота від військових|The Iron Giant||Brad Bird|Eli Marienthal, Jennifer Aniston, Vin Diesel|86|sv
+Кошмар перед Рождеством|1993|Мультфильм, фэнтези|Король Хэллоуина решает устроить Рождество|8.0|Жах перед Різдвом|Король Гелловіну вирішує влаштувати Різдво|The Nightmare Before Christmas||Henry Selick|Danny Elfman, Chris Sarandon, Catherine O'Hara|76|s
+Клаус|2019|Мультфильм|Почтальон и угрюмый плотник меняют жизнь мрачного городка|8.2|Клаус|Листоноша і похмурий тесляр змінюють життя понурого містечка|Klaus||Sergio Pablos|Jason Schwartzman, J.K. Simmons, Rashida Jones|96|sv
+Дикий робот|2024|Мультфильм, фантастика|Робот на острове растит осиротевшего гусёнка|8.1|Дикий робот|Робот на острові виховує осиротіле гусеня|The Wild Robot||Chris Sanders|Lupita Nyong'o, Pedro Pascal, Kit Connor|102|sv
+Человек-паук: Паутина вселенных|2023|Мультфильм, боевик|Майлз спорит с пауками из всех миров о своей судьбе|8.5|Людина-павук: Крізь всесвіт|Майлз сперечається з павуками з усіх світів про свою долю|Spider-Man: Across the Spider-Verse||Joaquim Dos Santos, Kemp Powers, Justin K. Thompson|Shameik Moore, Hailee Steinfeld, Brian Tyree Henry|140|s`.split('\n').map((l,i)=>{const[t,y,g,d,r,ut,ud,en,o,di,ca,mi,m]=l.split('|');return{n:i+1,id:'f'+(i+1),ru:{t,d},uk:{t:ut,d:ud},y:+y,g,r:+r,en,o,di,ca,mi:+mi,m,k:t+y}});
+const SITE='https://barsukr.github.io/filmy/';
+const GU={'драма':'драма','криминал':'кримінал','боевик':'бойовик','история':'історія','чёрная комедия':'чорна комедія','комедия':'комедія','фэнтези':'фентезі','мелодрама':'мелодрама','триллер':'трилер','фантастика':'фантастика','детектив':'детектив','аниме':'аніме','военный':'воєнний','исторический боевик':'історичний бойовик','музыка':'музика','вестерн':'вестерн','биография':'біографія','мистика':'містика','мультфильм':'мультфільм','приключения':'пригоди','катастрофа':'катастрофа','спорт':'спорт','ужасы':'жахи','мюзикл':'мюзикл'};
+const T={
+uk:{title:'200 найкращих фільмів',intro:"Фільми з 1991 року, які варто подивитися хоча б раз. Число ліворуч — місце у списку, воно суб'єктивне. Число праворуч — оцінка глядачів на IMDb із 10.",share:'Поділитися «Хочу»',move:'Перенести позначки',search:'Назва, режисер, актор',genre:'Жанр',mood:'Настрій',years:'Роки',length:'Тривалість',sort:'Сортування',random:'Що подивитися сьогодні',addall:'Додати все в «Хочу»',closesel:'Закрити добірку',
+foot:"Порядок і настрій суб'єктивні. Рейтинги IMDb звірено 30 грудня 2026 року: фільми з Top 250 за списком від 27 грудня, решту за сторінками IMDb та іншими списками, де дата буває старішою. Тривалість указано для основної версії фільму.",
+all:'Усі',left:'Лишилися',want:'Хочу',seen:'Бачив',friend:'Від друга',anyg:'Усі жанри',anym:'Настрій',anyy:'Усі роки',anyt:'Тривалість',t100:'До 1 год 40 хв',t120:'До 2 годин',t150:'До 2,5 години',long:'Понад 2,5 години',
+sn:'За місцем',sr:'За рейтингом IMDb',su:'За моєю оцінкою',sy:'Спочатку нові',sd:'Спочатку короткі',st:'За назвою',table:'Таблиця',cards:'Картки',my:'Моя оцінка',of:'із 10',trailer:'Трейлер',again:'Інший фільм',close:'Закрити',
+name:'Назва',year:'Рік',time:'Час',orig:'Оригінал',eng:'Англійською',dir:'Режисер',cast:'У ролях',moodl:'Настрій',place:'Місце у списку',h:'год',min:'хв',
+cnt:(a,c,n)=>`Показано ${a} із ${n}, переглянуто ${c}`,no:'Нічого не знайшлося. Змініть пошук або фільтри.',nw:"Тут з'являться фільми, які ви позначите «Хочу».",ns:"Тут з'являться фільми, які ви позначите «Бачив».",nr:'Відповідних фільмів не лишилося. Змініть фільтри.',
+fr:n=>`Добірка друга: ${n}`,shp:n=>`У добірці фільмів: ${n}. Хто відкриє посилання, побачить ваш список «Хочу».`,sh0:'Спочатку позначте кілька фільмів «Хочу».',mvp:'Відкрийте це посилання на іншому пристрої, і там можна буде додати ваші позначки й оцінки. Не надсилайте його стороннім.',mv0:'Позначок поки немає.',copy:'Копіювати посилання',copied:'Скопійовано',sel:'Виділено, скопіюйте вручну',
+imt:'Додати позначки?',imp:n=>`Посилання містить позначки з іншого пристрою: ${n}. Для цих фільмів вони замінять поточні.`,imy:'Додати',cancel:'Скасувати',
+local:'Позначки зберігаються лише в цьому браузері.',conn:'Підключаю спільне сховище позначок…',sync:'Позначки збережено, вони видимі на всіх ваших пристроях.',fail:'Не вдалося зберегти у спільне сховище. Позначки лишилися в цьому браузері.',late:'Спільне сховище поки не відповідає. Позначки зберігаються в цьому браузері.',
+moods:{l:'легке',d:'для двох',s:'для всієї родини',v:'надихає',n:'напружене',x:"неочікувана розв'язка",e:'епічне',t:'важке'}},
+ru:{title:'200 лучших фильмов',intro:'Фильмы с 1991 года, которые стоит посмотреть хотя бы раз. Число слева — место в списке, оно субъективное. Число справа — оценка зрителей на IMDb из 10.',share:'Поделиться «Хочу»',move:'Перенести отметки',search:'Название, режиссёр, актёр',genre:'Жанр',mood:'Настроение',years:'Годы',length:'Длительность',sort:'Сортировка',random:'Что посмотреть сегодня',addall:'Добавить всё в «Хочу»',closesel:'Закрыть подборку',
+foot:'Порядок и настроения субъективные. Рейтинги IMDb сверены 30 декабря 2026 года: фильмы из Top 250 по списку от 27 декабря, остальные по страницам IMDb и другим спискам, где дата бывает старше. Длительность указана для основной версии фильма.',
+all:'Все',left:'Остались',want:'Хочу',seen:'Видел',friend:'От друга',anyg:'Все жанры',anym:'Настроение',anyy:'Все годы',anyt:'Длительность',t100:'До 1 ч 40 мин',t120:'До 2 часов',t150:'До 2,5 часа',long:'Больше 2,5 часа',
+sn:'По месту',sr:'По рейтингу IMDb',su:'По моей оценке',sy:'Сначала новые',sd:'Сначала короткие',st:'По названию',table:'Таблица',cards:'Карточки',my:'Моя оценка',of:'из 10',trailer:'Трейлер',again:'Другой фильм',close:'Закрыть',
+name:'Название',year:'Год',time:'Время',orig:'Оригинал',eng:'По-английски',dir:'Режиссёр',cast:'В ролях',moodl:'Настроение',place:'Место в списке',h:'ч',min:'мин',
+cnt:(a,c,n)=>`Показано ${a} из ${n}, просмотрено ${c}`,no:'Ничего не нашлось. Измените поиск или фильтры.',nw:'Здесь появятся фильмы, которые вы отметите «Хочу».',ns:'Здесь появятся фильмы, которые вы отметите «Видел».',nr:'Подходящих фильмов не осталось. Измените фильтры.',
+fr:n=>`Подборка друга: ${n}`,shp:n=>`Фильмов в подборке: ${n}. Кто откроет ссылку, увидит ваш список «Хочу».`,sh0:'Сначала отметьте несколько фильмов «Хочу».',mvp:'Откройте эту ссылку на другом устройстве, и там можно будет добавить ваши отметки и оценки. Не отправляйте её посторонним.',mv0:'Отметок пока нет.',copy:'Скопировать ссылку',copied:'Скопировано',sel:'Выделено, скопируйте вручную',
+imt:'Добавить отметки?',imp:n=>`В ссылке отметки с другого устройства: ${n}. Для этих фильмов они заменят текущие.`,imy:'Добавить',cancel:'Отмена',
+local:'Отметки хранятся только в этом браузере.',conn:'Подключаю общее хранилище отметок…',sync:'Отметки сохранены и видны на всех ваших устройствах.',fail:'Не удалось сохранить в общее хранилище. Отметки остались в этом браузере.',late:'Общее хранилище пока не отвечает. Отметки хранятся в этом браузере.',
+moods:{l:'лёгкое',d:'для двоих',s:'всей семьёй',v:'вдохновляющее',n:'напряжённое',x:'неожиданная развязка',e:'эпичное',t:'тяжёлое'}}};
+const $=i=>document.getElementById(i),norm=s=>s.toLowerCase().replace(/ё/g,'е').replace(/['’ʼ]/g,'').normalize('NFD').replace(/[\u0300-\u0305\u0307\u0309-\u036f]/g,'').normalize('NFC');
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+// имена латиницей, а ищут кириллицей: сравниваем согласные (Спилберг = Spielberg)
+const TR={а:'a',б:'b',в:'v',г:'g',ґ:'g',д:'d',е:'e',є:'e',э:'e',ж:'j',з:'z',и:'i',і:'i',ї:'i',й:'i',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'h',ц:'z',ч:'4',ш:'5',щ:'5',ы:'i',ь:'',ъ:'',ю:'u',я:'a'};
+const tr=s=>s.replace(/дж/g,'j').replace(/дз/g,'z').replace(/у(?=[иіоеэ])/g,'v').replace(/кс/g,'x').replace(/[а-яіїєґ]/g,c=>TR[c]??'');
+const sk=s=>s.replace(/sch|sh/g,'5').replace(/ch/g,'4').replace(/ph/g,'f').replace(/ck|[cq]/g,'k').replace(/x/g,'ks').replace(/w/g,'v').replace(/z/g,'s').replace(/[^a-z45]|[aeiouyh]/g,'').replace(/(.)\1+/g,'$1');
+const who=(f,q)=>{if(!/[а-яіїєґ]/.test(q))return false;const t=tr(q),k=sk(t);return t.length>3&&f.p.some(p=>p.includes(t))||k.length>2&&f.p.some(p=>{const w=p.split(/[ -]+/);return w.some((_,i)=>sk(w.slice(i).join('')).startsWith(k)&&sk(w.slice(i).join('')).length-k.length<(q.length>5?2:1))})};
+for(const f of F)f.p=norm(f.di+', '+f.ca).split(', ');
+for(const f of F)f.f=norm([f.ru.t,f.uk.t,f.ru.d,f.uk.d,f.en,f.o,f.di,f.ca].join(' '));
 const old=load('films100-seen',[]);
-let S=load('films100-v2',null),P=new Set(load('films100-wait',[])),view='all',dirty=false,pick=null,col=null,busy=false;
+let S=load('films100-v2',null),P=new Set(load('films100-wait',[])),L=load('films-lang',null),mode=load('films-mode','cards'),view='all',rev=false,dirty=false,cur=null,rnd=false,friend=null,col=null,busy=false,stat='local';
+if(!T[L])L=/^ru/i.test(navigator.language||'')?'ru':'uk';
 if(!S){S={};for(const f of F)if(old.includes(f.k))S[f.id]={seen:true,want:false,rate:0}}
-const st=f=>S[f.id]||{seen:false,want:false,rate:0};
-const yt=f=>'https://www.youtube.com/results?search_query='+encodeURIComponent(f.t+' '+f.y+' трейлер');
-const match=()=>{const q=norm($('q').value.trim()),re=new RegExp($('g').value),m=$('m').value;return F.filter(f=>norm(f.t+' '+f.d).includes(q)&&re.test(f.g.toLowerCase())&&f.m.includes(m))};
-const count=n=>{const c=F.filter(f=>st(f).seen).length;$('cnt').textContent=`Показано ${n}, просмотрено ${c} из ${F.length}`;$('fill').style.width=c/F.length*100+'%'};
-const row=f=>{const x=st(f);return`<li class="${x.seen?'v':''}"><span class="n">${f.n}</span><h2>${f.t}</h2><span class="r" aria-label="Рейтинг ${f.r}">${f.r}</span><div><p class="m">${f.y} · ${f.g}</p><p class="d">${f.d}</p><p class="m">${[...f.m].map(c=>MN[c]).join(', ')}</p><div class="a"><button type="button" id="s${f.n}" data-n="${f.n}" data-a="seen" aria-pressed="${x.seen}" aria-label="Видел: ${f.t}">Видел</button>${x.seen?`<select id="r${f.n}" data-n="${f.n}" aria-label="Моя оценка: ${f.t}"><option value="0">Моя оценка</option>${[10,9,8,7,6,5,4,3,2,1].map(i=>`<option value="${i}"${x.rate===i?' selected':''}>${i} из 10</option>`).join('')}</select>`:`<button type="button" id="w${f.n}" data-n="${f.n}" data-a="want" aria-pressed="${x.want}" aria-label="Хочу посмотреть: ${f.t}">Хочу</button>`}<a href="${yt(f)}" target="_blank" rel="noopener" aria-label="Трейлер: ${f.t}">Трейлер</a></div></div></li>`};
+const wide=matchMedia('(min-width:900px)');
+const st=f=>S[f.id]||{seen:false,want:false,rate:0},num=r=>r.toFixed(1).replace('.',',');
+const gen=f=>L==='ru'?f.g:(s=>s[0].toUpperCase()+s.slice(1))(f.g.toLowerCase().split(', ').map(x=>GU[x]||x).join(', '));
+const dur=n=>`${Math.floor(n/60)} ${T[L].h}${n%60?' '+n%60+' '+T[L].min:''}`.replace(/ /g,'\u00a0');
+const yt=f=>'https://www.youtube.com/results?search_query='+encodeURIComponent(`${f[L].t} ${f.y} трейлер`);
+const mds=f=>[...f.m].map(c=>T[L].moods[c]).join(', ');
+const match=()=>{const q=norm($('q').value.trim()),re=new RegExp($('g').value),m=$('m').value,d=+$('d').value,t=$('t').value;return F.filter(f=>(f.f.includes(q)||who(f,q))&&re.test(f.g.toLowerCase())&&f.m.includes(m)&&(!d||(f.y>=d&&f.y<d+10))&&(!t||(t==='999'?f.mi>150:f.mi<=+t)))};
+const rate=(f,p)=>`<select class="e" id="${p}${f.n}" data-n="${f.n}" aria-label="${T[L].my}: ${f[L].t}"><option value="0">${p==='r'&&mode==='table'&&wide.matches?'–':T[L].my}</option>${[10,9,8,7,6,5,4,3,2,1].map(i=>`<option value="${i}"${st(f).rate===i?' selected':''}>${i}${p==='r'&&mode==='table'&&wide.matches?'':' '+T[L].of}</option>`).join('')}</select>`;
+const tog=(f,a,txt=true)=>`<button class="k" type="button" id="${a[0]}${f.n}" data-n="${f.n}" data-a="${a}" aria-pressed="${st(f)[a]}" aria-label="${T[L][a]}: ${f[L].t}">${txt?T[L][a]:''}</button>`;
+const ttl=f=>`<button class="tt" type="button" id="t${f.n}" data-n="${f.n}" data-a="open">${f[L].t}</button>`;
+const card=f=>{const x=st(f);return`<li class="${x.seen?'v':''}"><span class="n">${f.n}</span><h2>${ttl(f)}</h2><span class="r">${num(f.r)}</span><div class="c"><p class="m">${f.y} · ${gen(f)} · ${dur(f.mi)}</p><p class="d">${f[L].d}</p><p class="m">${mds(f)}</p><div class="a">${tog(f,'seen')}${x.seen?rate(f,'r'):tog(f,'want')}<a class="y" href="${yt(f)}" target="_blank" rel="noopener">${T[L].trailer}</a></div></div></li>`};
+const row=f=>{const x=st(f);return`<tr class="${x.seen?'v':''}"><td><span class="n">${f.n}</span></td><td>${ttl(f)}<small>${f.en}</small></td><td>${f.y}</td><td>${gen(f)}</td><td class="di">${f.di}</td><td>${dur(f.mi)}</td><td><span class="r">${num(f.r)}</span></td><td>${tog(f,'seen',false)}</td><td>${x.seen?'':tog(f,'want',false)}</td><td>${x.seen?rate(f,'r'):''}</td><td><a class="y" href="${yt(f)}" target="_blank" rel="noopener">${T[L].trailer}</a></td></tr>`};
+const SORT={n:(a,b)=>a.n-b.n,r:(a,b)=>b.r-a.r,u:(a,b)=>st(b).rate-st(a).rate,y:(a,b)=>b.y-a.y,d:(a,b)=>a.mi-b.mi,t:(a,b)=>a[L].t.localeCompare(b[L].t,L)};
 const draw=()=>{
  dirty=false;
- const a=match().filter(f=>view==='all'||(view==='left'?!st(f).seen:st(f)[view])),s=$('s').value,fo=document.activeElement?.id;
- if(s==='r')a.sort((x,y)=>num(y)-num(x)||x.n-y.n);
- if(s==='u')a.sort((x,y)=>st(y).rate-st(x).rate||x.n-y.n);
- if(s==='y')a.sort((x,y)=>y.y-x.y||x.n-y.n);
- $('list').innerHTML=a.map(row).join('');
- if(/^[srw]\d+$/.test(fo||''))$(fo)?.focus({preventScroll:true});
- $('no').hidden=a.length>0;
- $('no').textContent=view==='want'?'Здесь появятся фильмы, которые вы отметите «Хочу».':view==='seen'?'Здесь появятся фильмы, которые вы отметите «Видел».':'Ничего не нашлось. Измените поиск, жанр или настроение.';
+ const s=$('s').value,fo=document.activeElement?.id||'',tb=mode==='table'&&wide.matches,k=rev?-1:1;
+ const a=match().filter(f=>view==='all'||(view==='left'?!st(f).seen:view==='friend'?friend?.has(f.n):st(f)[view])).sort((x,y)=>k*SORT[s](x,y)||x.n-y.n);
+ const th=(c,t)=>`<th aria-sort="${s===c?((c==='n'||c==='t'||c==='d')!==rev?'ascending':'descending'):'none'}"><button type="button" id="h-${c}" data-s="${c}">${t}${s===c?((c==='n'||c==='t'||c==='d')!==rev?' ↑':' ↓'):''}</button></th>`;
+ $('list').innerHTML=!a.length?'':tb?`<table><thead><tr>${th('n','№')}${th('t',T[L].name)}${th('y',T[L].year)}<th>${T[L].genre}</th><th class="di">${T[L].dir}</th>${th('d',T[L].time)}${th('r','IMDb')}<th>${T[L].seen}</th><th>${T[L].want}</th>${th('u',T[L].my)}<th></th></tr></thead><tbody>${a.map(row).join('')}</tbody></table>`:`<ol>${a.map(card).join('')}</ol>`;
+ if(/^([srwt]\d+|h-.)$/.test(fo))$(fo)?.focus({preventScroll:true});
+ $('no').hidden=a.length>0;$('no').textContent=view==='want'?T[L].nw:view==='seen'?T[L].ns:T[L].no;
  for(const b of $('tabs').children)b.setAttribute('aria-pressed',b.dataset.v===view);
- count(a.length);
+ const c=F.filter(f=>st(f).seen).length;$('cnt').textContent=T[L].cnt(a.length,c,F.length);$('fill').style.width=c/F.length*100+'%';
 };
-const say=t=>{$('st').textContent=t};
-const LOCAL='Отметки хранятся только в этом браузере.';
+const say=k=>{stat=k;$('st').textContent=T[L][k]};
+const fill=(id,o)=>{const v=$(id).value;$(id).innerHTML=o.map(([a,b])=>`<option value="${a}">${b}</option>`).join('');$(id).value=o.some(x=>x[0]===v)?v:o[0][0]};
+const tabs=()=>{$('tabs').innerHTML=['all','left','want','seen',...(friend?['friend']:[])].map(v=>`<button type="button" data-v="${v}">${T[L][v]}</button>`).join('');$('fr').hidden=!friend;if(friend)$('frt').textContent=T[L].fr(friend.size)};
+const lang=()=>{
+ const t=T[L],G=['боевик','биография','вестерн','военный','детектив','драма','комедия','криминал','мелодрама','мультфильм|аниме','приключения','спорт','триллер','ужасы','фантастика','фэнтези'],up=s=>s[0].toUpperCase()+s.slice(1);
+ document.documentElement.lang=L;document.title=t.title;
+ for(const e of document.querySelectorAll('[data-t]'))e.textContent=t[e.dataset.t];
+ for(const e of document.querySelectorAll('[data-a]'))if(e.matches('.f select'))e.setAttribute('aria-label',t[e.dataset.a]);
+ $('q').placeholder=t.search;$('q').setAttribute('aria-label',t.search);
+ for(const b of document.querySelectorAll('[data-l]'))b.setAttribute('aria-pressed',b.dataset.l===L);
+ fill('g',[['',t.anyg],...G.map(g=>[g,up(g.split('|').map(x=>L==='ru'?x:GU[x]).join(', '))]).sort((a,b)=>a[1].localeCompare(b[1],L))]);
+ fill('m',[['',t.anym],...[...'ldsvnxet'].map(c=>[c,up(t.moods[c])])]);
+ fill('d',[['',t.anyy],['2020','2020–2024'],['2010','2010–2019'],['2000','2000–2009'],['1990','1991–1999']]);
+ fill('t',[['',t.anyt],['100',t.t100],['120',t.t120],['150',t.t150],['999',t.long]]);
+ fill('s',[['n',t.sn],['r',t.sr],['u',t.su],['y',t.sy],['d',t.sd],['t',t.st]]);
+ $('vw').textContent=mode==='table'?t.cards:t.table;tabs();say(stat);size();draw();
+};
+const size=()=>{const n=document.querySelector('nav');n.style.setProperty('--fh',$('fs').offsetHeight+'px');$('list').style.setProperty('--nh',n.offsetHeight+'px')};
 const flush=async()=>{
  if(!col||busy)return;busy=true;
- try{while(P.size){const id=[...P][0],v=JSON.stringify(S[id]);await col.doc(id).set(JSON.parse(v));if(JSON.stringify(S[id])===v)P.delete(id);save('films100-wait',[...P])}say('Отметки сохранены и видны на всех ваших устройствах.')}
- catch(e){say('Не удалось сохранить в общее хранилище. Отметки остались в этом браузере, повторю при следующем изменении.')}
+ try{while(P.size){const id=[...P][0],v=JSON.stringify(S[id]);await col.doc(id).set(JSON.parse(v));if(JSON.stringify(S[id])===v)P.delete(id);save('films100-wait',[...P])}say('sync')}catch(e){say('fail')}
  busy=false;
 };
 const put=(f,c)=>{S[f.id]={...st(f),...c};P.add(f.id);save('films100-v2',S);save('films100-wait',[...P]);flush()};
-const top=()=>{const h=document.querySelector('header').offsetHeight;if(scrollY>h)scrollTo(0,h)};
-for(const[i,e]of[['q','input'],['g','change'],['m','change'],['s','change']])$(i).addEventListener(e,draw);
+const flip=(f,a)=>{const x=st(f);put(f,a==='seen'?{seen:!x.seen,want:false,rate:x.seen?0:x.rate}:{want:!x.want,...(x.seen?{seen:false,rate:0}:{})})};
+const top=()=>{const h=document.querySelector('header').offsetHeight+(wide.matches?0:$('fs').offsetHeight);if(scrollY>h)scrollTo(0,h)};
+const info=()=>{
+ const f=cur,t=T[L];
+ if(!f){$('dlg').innerHTML=`<h2 id="dt">${t.nr}</h2><div class="b"><button type="button" data-a="close">${t.close}</button></div>`;return}
+ const x=st(f),o=f.o||f.en;
+ $('dlg').innerHTML=`<h2 id="dt">${f[L].t}</h2><p class="m">${f.y} · ${gen(f)} · ${dur(f.mi)} · IMDb ${num(f.r)}</p><p>${f[L].d}</p><dl><dt>${t.orig}</dt><dd>${o}</dd>${f.o&&f.o!==f.en?`<dt>${t.eng}</dt><dd>${f.en}</dd>`:''}<dt>${t.dir}</dt><dd>${f.di}</dd><dt>${t.cast}</dt><dd>${f.ca}</dd><dt>${t.moodl}</dt><dd>${mds(f)}</dd><dt>${t.place}</dt><dd>${f.n}</dd></dl>
+<div class="b">${rnd?`<button class="p" type="button" id="xa" data-a="again">${t.again}</button>`:''}<a href="${yt(f)}" target="_blank" rel="noopener">${t.trailer}</a><a href="https://www.imdb.com/find/?q=${encodeURIComponent(f.en+' '+f.y)}" target="_blank" rel="noopener">IMDb</a><button type="button" id="xs" data-a="seen" aria-pressed="${x.seen}">${x.seen?'✓ ':''}${t.seen}</button>${x.seen?rate(f,'x'):`<button type="button" id="xw" data-a="want" aria-pressed="${x.want}">${x.want?'✓ ':''}${t.want}</button>`}<button type="button" data-a="close">${t.close}</button></div>`;
+};
+const roll=()=>{let a=match().filter(f=>!st(f).seen&&(view!=='friend'||friend?.has(f.n))&&(view!=='want'||st(f).want));if(a.length>1)a=a.filter(f=>f!==cur);cur=a[Math.floor(Math.random()*a.length)]||null;info()};
+for(const[i,e]of[['q','input'],['g','change'],['m','change'],['d','change'],['t','change'],['s','change']])$(i).addEventListener(e,()=>{if(i==='s')rev=false;draw();if(i!=='q'||wide.matches)top()});
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){view=b.dataset.v;draw();top()}});
-$('list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const f=F[b.dataset.n-1],x=st(f);put(f,b.dataset.a==='seen'?{seen:!x.seen,want:false,rate:x.seen?0:x.rate}:{want:!x.want});draw()});
+document.querySelector('.top').addEventListener('click',e=>{const l=e.target.dataset?.l;if(l){L=l;save('films-lang',L);lang()}});
+$('vw').addEventListener('click',()=>{mode=mode==='table'?'cards':'table';save('films-mode',mode);lang();top()});
+$('list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.s){const c=b.dataset.s;rev=$('s').value===c&&!rev;$('s').value=c;return draw()}const f=F[b.dataset.n-1];if(b.dataset.a==='open'){cur=f;rnd=false;info();return $('dlg').showModal()}flip(f,b.dataset.a);draw()});
 $('list').addEventListener('change',e=>{if(e.target.matches('select'))put(F[e.target.dataset.n-1],{rate:+e.target.value})});
 $('list').addEventListener('focusout',()=>{if(dirty)setTimeout(draw)});
-const roll=()=>{
- let a=match().filter(f=>!st(f).seen);if(a.length>1)a=a.filter(f=>f!==pick);
- pick=a[Math.floor(Math.random()*a.length)]||null;
- $('dt').textContent=pick?pick.t:'Подходящих фильмов не осталось';
- $('dm').textContent=pick?`${pick.y} · ${pick.g} · IMDb ${pick.r}`:'';
- $('dd').textContent=pick?pick.d:'Измените поиск, жанр или настроение.';
- for(const i of['again','dy','dw'])$(i).hidden=!pick,$(i).style.display=pick?'':'none';
- if(pick){$('dy').href=yt(pick);$('dw').textContent=st(pick).want?'Уже в «Хочу»':'Хочу посмотреть'}
+$('go').addEventListener('click',()=>{rnd=true;roll();$('dlg').showModal()});
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))return $('dlg').close();const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;if(a==='close')return $('dlg').close();if(a==='again'){roll();return $('xa')?.focus()}flip(cur,a);info();draw();$(b.id)?.focus()});
+$('dlg').addEventListener('change',e=>{put(cur,{rate:+e.target.value});draw()});
+// ссылки: #want=1-5-9 подборка для друга, #marks=1v9-2w отметки для своего второго устройства
+let act=null;
+const box=(h,p,link,b,x,fn)=>{$('it').textContent=h;$('ip').textContent=p;$('il').hidden=!link;$('il').value=link||'';$('ic').hidden=!b;$('ic').textContent=b||'';$('ix').textContent=x;act=fn;$('io').showModal()};
+const copy=async()=>{try{await navigator.clipboard.writeText($('il').value);$('ic').textContent=T[L].copied}catch(e){$('il').focus();$('il').select();$('ic').textContent=T[L].sel}};
+$('ic').addEventListener('click',()=>act?.());$('ix').addEventListener('click',()=>$('io').close());
+$('io').addEventListener('click',e=>{if(e.target===$('io'))$('io').close()});
+$('sh').addEventListener('click',()=>{const w=F.filter(f=>st(f).want).map(f=>f.n),t=T[L];w.length?box(t.share,t.shp(w.length),SITE+'#want='+w.join('-'),t.copy,t.close,copy):box(t.share,t.sh0,'','',t.close)});
+$('mv').addEventListener('click',()=>{const w=F.filter(f=>st(f).want||st(f).seen).map(f=>f.n+(st(f).seen?'v'+(st(f).rate||''):'w')),t=T[L];w.length?box(t.move,t.mvp,SITE+'#marks='+w.join('-'),t.copy,t.close,copy):box(t.move,t.mv0,'','',t.close)});
+const clear=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};
+$('frx').addEventListener('click',()=>{friend=null;view='all';clear();tabs();draw()});
+$('fra').addEventListener('click',()=>{for(const n of friend){const f=F[n-1];if(!st(f).seen&&!st(f).want)put(f,{want:true})}friend=null;view='want';clear();tabs();draw();top()});
+const hash=()=>{
+ const m=/^#(want|marks)=([0-9vw-]+)$/.exec(location.hash);if(!m)return;
+ if(m[1]==='want'){const a=m[2].split('-').filter(x=>/^\d{1,3}$/.test(x)).map(Number).filter(n=>F[n-1]);if(a.length){friend=new Set(a);view='friend';tabs();draw()}return}
+ const a=m[2].split('-').map(x=>/^(\d{1,3})(?:(w)|v(10|[1-9])?)$/.exec(x)).filter(x=>x&&F[x[1]-1]);clear();
+ if(a.length)box(T[L].imt,T[L].imp(a.length),'',T[L].imy,T[L].cancel,()=>{for(const x of a)put(F[x[1]-1],{seen:!x[2],want:!!x[2],rate:+(x[3]||0)});$('io').close();draw()});
 };
-$('go').addEventListener('click',()=>{roll();$('dlg').showModal()});
-$('again').addEventListener('click',roll);
-$('dx').addEventListener('click',()=>$('dlg').close());
-$('dw').addEventListener('click',()=>{put(pick,{want:true});$('dw').textContent='Уже в «Хочу»';draw()});
-const hot=window.claude?.hot;
-hot?.snapshot?.(()=>({q:$('q').value,g:$('g').value,m:$('m').value,s:$('s').value,view}));
-const start=d=>{if(d?.s){$('q').value=d.q||'';$('g').value=d.g||'';$('m').value=d.m||'';$('s').value=d.s;view=d.view||'all'}draw()};
-draw();
+addEventListener('hashchange',hash);addEventListener('resize',size);wide.addEventListener('change',()=>{size();draw()});
+addEventListener('storage',e=>{if(e.key==='films100-v2'&&e.newValue&&!col){S=load('films100-v2',S);draw()}});
+const hot=window.claude?.hot,ids=['q','g','m','d','t','s'];
+hot?.snapshot?.(()=>({...Object.fromEntries(ids.map(i=>[i,$(i).value])),view}));
+const start=x=>{if(x?.s){for(const i of ids){$(i).value=x[i]||'';if($(i).selectedIndex===-1)$(i).selectedIndex=0}view=['left','want','seen'].includes(x.view)?x.view:'all'}draw()};
+lang();hash();
 if(hot?.ready)hot.ready(start);else if(hot?.data)start(hot.data);
-(async()=>{
- const use=n=>window.claude?.use?window.claude.use(n):null;
- const [db,user]=await Promise.all([use('db'),use('user')]),id=await user?.id();
- if(!db||!id)return say(LOCAL);
- const c=db.collection('data/users/'+id),late=setTimeout(()=>say('Общее хранилище пока не отвечает. '+LOCAL),10000);
+if(window.claude?.use)(async()=>{
+ say('conn');
+ const [db,user]=await Promise.all([window.claude.use('db'),window.claude.use('user')]),id=await user?.id();
+ if(!db||!id)return say('local');
+ const c=db.collection('data/users/'+id),late=setTimeout(()=>say('late'),10000);
  c.limit(1000).onSnapshot(q=>{
   if(q.metadata.fromCache)return;
   clearTimeout(late);
@@ -342,8 +449,8 @@ if(hot?.ready)hot.ready(start);else if(hot?.data)start(hot.data);
   const same=F.every(f=>JSON.stringify(N[f.id])===JSON.stringify(S[f.id]));
   S=N;save('films100-v2',S);save('films100-wait',[...P]);
   if(!same){if(document.activeElement?.matches('#list select'))dirty=true;else draw()}
-  if(!col){col=c;say('Отметки сохранены и видны на всех ваших устройствах.');flush()}
- },()=>{clearTimeout(late);col=null;say('Связь с общим хранилищем прервалась. '+LOCAL)});
-})().catch(()=>say(LOCAL));
+  if(!col){col=c;say('sync');flush()}
+ },()=>{clearTimeout(late);col=null;say('late')});
+})().catch(()=>say('local'));
 }
 </script></body></html>
