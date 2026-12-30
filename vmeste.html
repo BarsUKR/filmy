@@ -35,9 +35,10 @@ video[controlslist]::-webkit-media-controls-fullscreen-button{display:none}
 #ov{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;padding:16px;background:#0b0710d9}#ov p{margin:0}#ov .p{font-size:20px;min-height:58px;padding:0 34px}
 #st{min-height:24px;font-weight:600}.err{border-color:#ff9dbb;box-shadow:0 0 12px #ff2a6d55}ul{margin:0;padding:0;list-style:none}li{padding:7px 0;border-top:1px solid #ffffff14}li:first-child{border:0}li small{color:var(--dim);display:block;font-size:14px;font-variant-numeric:tabular-nums}
 label{display:flex;flex-wrap:wrap;align-items:center;gap:8px}details{margin-top:16px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:4px}details li{list-style:none}
+h1 a{color:inherit;text-decoration:none;display:block;margin:-.2em -.55em -.28em;padding:.2em .55em .28em;border-radius:11px}@media(hover:hover){h1:has(a:hover){box-shadow:0 0 18px var(--cy),0 0 50px #19d8e6bb,inset 0 0 18px #19d8e6aa}}
 @media(max-width:599px){h1{width:100%;text-align:center}.row>*{flex:1 1 auto}}
 </style></head><body>
-<header><div class="w"><div class="t"><a href="./" id="back"></a><div class="row" style="margin:0;flex-wrap:nowrap"><button type="button" data-l="uk" aria-label="Українська">UA</button><button type="button" data-l="ru" aria-label="Русский">RU</button></div></div><h1 id="h"></h1></div></header>
+<header><div class="w"><div class="t"><a href="./" id="back"></a><div class="row" style="margin:0;flex-wrap:nowrap"><button type="button" data-l="uk" aria-label="Українська">UA</button><button type="button" data-l="ru" aria-label="Русский">RU</button></div></div><h1><a id="h" href="./"></a></h1></div></header>
 <main class="w">
 <p id="st" role="status"></p><p id="er" class="box err" role="alert" hidden></p>
 <div id="fc" class="box" hidden><img id="fp1" alt="" width="80" height="120"><div><b id="ft"></b><p id="fw" class="dim"></p><p id="fx" class="dim" hidden></p><p style="margin:0"><a id="fa" target="_blank" rel="noopener"></a> <a id="fcal" target="_blank" rel="noopener" hidden></a></p></div></div>
@@ -91,7 +92,7 @@ const HA=location.hash.match(/^#k=(kino-[a-z0-9]{16})((?:\.[a-z0-9]+)*)$/)||[],r
 const clean=(x,n)=>String(x??'').replace(/[\u0000-\u001f\u202a-\u202e\u2066-\u2069]/g,' ').trim().slice(0,n);
 // власна назва їде в посиланні лише літерами й цифрами, щоб месенджери його не обрізали
 const enc=x=>{let b=1n;for(const c of new TextEncoder().encode(x))b=b*256n+BigInt(c);return b.toString(36)},dec=x=>{try{let b=0n;for(const c of x)b=b*36n+BigInt(parseInt(c,36));const a=[];while(b>1n){a.unshift(Number(b%256n));b/=256n}return clean(new TextDecoder().decode(new Uint8Array(a)),80)}catch(e){return''}};
-const AU=()=>Math.ceil((Math.floor(Date.now()/6e4)+10)/10)*10;
+const AU=()=>Math.ceil((Math.floor(Date.now()/6e4)+3)/10)*10;
 let FL=null,pl={f:'',t:0,n:'',a:0};for(const x of(HA[2]||'').split('.'))/^[fs]\d{1,3}$/.test(x)?pl.f=x:/^\d{8}$/.test(x)?pl.t=+x:/^n[a-z0-9]{1,600}$/.test(x)&&(pl.n=dec(x.slice(1)));
 if(!room){try{const x=JSON.parse(localStorage.getItem('razom-plan'))||{};if(/^[fs]\d{1,3}$/.test(x.f))pl.f=x.f;pl.n=pl.f?'':clean(x.n,80);let same=false;try{same=sessionStorage.getItem('razom-tab')==='1';sessionStorage.setItem('razom-tab','1')}catch(e){}if(!x.a&&(+x.t>Date.now()/6e4||same&&(x.t===0||+x.t>Date.now()/6e4-720)))pl.t=+x.t;else pl.a=1}catch(e){pl.a=1}const h=location.hash.match(/^#f=([fs]\d{1,3})$/)?.[1];if(h){if(h!==pl.f)pl.a=1;pl.f=h;pl.n='';history.replaceState(null,'',location.pathname+location.search)}if(pl.a)pl.t=AU()}
 const film=()=>FL?.[pl.f],ttl=()=>film()?.[L==='ru'?0:1]||pl.n,when=(ab)=>{if(!pl.t)return'';const d=new Date(pl.t*6e4),o={hour:'2-digit',minute:'2-digit'},c=L==='ru'?'ru-RU':'uk-UA',tm=d.toLocaleTimeString(c,o),q=n=>new Date(Date.now()+n*864e5).toDateString()===d.toDateString();return(!ab&&q(0)?t.tod:!ab&&q(1)?t.tom:d.toLocaleDateString(c,{day:'numeric',month:'long'}))+' '+t.at+' '+tm};
@@ -118,14 +119,14 @@ const seenEnd=()=>{$('rt').hidden=!film()};
 fetch('fl.json').then(x=>x.json()).then(x=>{FL=x;draw()}).catch(()=>{});
 function draw(){t=X[L];fsb();cvDraw();$('fl1').textContent=t.fl;$('fi1').placeholder=t.flp;$('wh1').textContent=t.wh;$('nw').textContent=t.nw;$('nw').title=t.nwt;$('shr').textContent=t.more;$('mob').textContent=t.mob;$('n0').placeholder=t.chn;$('n0').setAttribute('aria-label',t.chn);
  if(!room&&FL)$('fdl').replaceChildren(...Object.values(FL).map(f=>{const o=document.createElement('option');o.value=f[L==='ru'?0:1]+' ('+f[2]+')';return o}));document.documentElement.lang=L;document.title=`${t.h} · ${L==='ru'?'Кино на вечер':'Кіно на вечір'}`;
- for(const k of['back','h','lt','cp','bf','bt','hf','ql','sp','g0','go','fs','nt'])$(k).textContent=t[k];$('back').href=HOME()+(pl.f&&room?'#film='+pl.f:'');
+ for(const k of['back','h','lt','cp','bf','bt','hf','ql','sp','g0','go','fs','nt'])$(k).textContent=t[k];$('h').href=HOME();$('h').title=t.back.slice(2);$('back').href=HOME()+(pl.f&&room?'#film='+pl.f:'');
  const can=!!navigator.mediaDevices?.getDisplayMedia;$('bt').disabled=!can;$('ht').textContent=can?t.ht:t.notab;
  $('nl').replaceChildren(...t.nl.map(x=>{const e=document.createElement('li');e.textContent=x;return e}));
  for(const b of document.querySelectorAll('[data-l]'))b.setAttribute('aria-pressed',b.dataset.l===L),b.style.borderColor=b.dataset.l===L?'var(--cy)':'';
  TOD();
  for(const e of[...$('cl').children])e.remove();$('cl').append(...LOG.map(line));$('cl').scrollTop=1e9;bar();tdraw();say(S);err(E);if(room)btn();else guests()}
 document.querySelector('.t').addEventListener('click',e=>{const l=e.target.dataset?.l;if(l){L=l;try{localStorage.setItem('films-lang',JSON.stringify(l))}catch(x){}draw()}});
-const awake=async()=>{try{if(!wl||wl.released)wl=await navigator.wakeLock.request('screen')}catch(e){}};
+addEventListener('beforeunload',e=>{if(!room&&stream)e.preventDefault()});const awake=async()=>{try{if(!wl||wl.released)wl=await navigator.wakeLock.request('screen')}catch(e){}};
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&(stream||room&&v.srcObject))awake()});
 // звук стерео 192 кбіт/с і швидкий старт відео
 const sdp=s=>{const o=s.match(/a=rtpmap:(\d+) opus/i)?.[1];if(o)s=s.replace(new RegExp(`(a=fmtp:${o} [^\\r\\n]*)`),(m)=>/stereo=1/.test(m)?m:m+';stereo=1;sprop-stereo=1;maxaveragebitrate=192000');return s};
