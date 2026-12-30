@@ -40,9 +40,9 @@ details{display:none;margin-top:4px}summary{min-height:36px;display:flex;align-i
 .bar i{display:block;height:100%;width:0;background:#fff}
 @media(min-width:900px){header .w{grid-template-columns:minmax(0,1fr) auto;align-items:start}.st{grid-column:1/-1}.st p{margin:0}}
 </style>
-<header><div class="w"><div><div id="kd" role="group"><button type="button" data-k="f" aria-pressed="true"><span>Фільми</span><small>400</small></button><button type="button" data-k="s"><span>Серіали</span><small>150</small></button></div><h1 data-t="title">Кіно на вечір</h1><p class="big" data-t="intro">400 фільмів з 1980 року, які варто подивитися хоча б раз. Спочатку легенди, далі за рівнями. Число ліворуч — місце у списку, воно суб'єктивне. Число праворуч — оцінка глядачів на IMDb із 10, вона веде на сторінку фільму там. Натисніть на картку, щоб побачити подробиці.</p><details><summary data-t="how">Як читати список</summary><p data-t="intro"></p><div id="lvs"></div></details></div>
+<header><div class="w"><div><div id="kd" role="group"><button type="button" data-k="f" aria-pressed="true"><span>Фільми</span><small>400</small></button><button type="button" data-k="s"><span>Серіали</span><small>150</small></button></div><h1 data-t="title">Кіно на вечір</h1><p class="big" data-t="intro">400 фільмів з 1980 року, які варто подивитися хоча б раз. Спочатку легенди, далі за рівнями. Число ліворуч — місце у списку, воно суб'єктивне. Число праворуч — оцінка глядачів на IMDb із 10, вона веде на сторінку фільму там. Натисніть на картку, щоб побачити подробиці.</p></div>
 <div class="top"><button type="button" data-l="uk">UA</button><button type="button" data-l="ru">RU</button><button type="button" id="sh"><span data-t="shs">Поділитися</span><span class="big"> «Хочу»</span></button><button type="button" id="mv"><span data-t="mvs">Перенести</span><span class="big" data-t="mv2"> позначки</span></button></div>
-<div class="st"><p id="cnt" aria-live="polite"></p><div class="bar"><i id="fill"></i></div></div></div></header>
+<div class="st"><p id="cnt" aria-live="polite"></p><details><summary data-t="how">Як читати</summary><p data-t="intro"></p><div id="lvs"></div></details><div class="bar"><i id="fill"></i></div></div></div></header>
 <style>
 nav{position:sticky;top:calc(-1*var(--fh,0px));z-index:3;background:var(--red)}
 nav .w{display:flex;flex-direction:column}
@@ -170,6 +170,14 @@ dialog h2{text-shadow:0 0 14px #ff2a6daa,0 0 32px #ff2a6d88}
 #tp{background:#110d14e6;border:2px solid #ff9dbb;box-shadow:0 0 14px #ff2a6d99}
 #un{background:#1f1420;border:1px solid var(--cy);box-shadow:0 0 16px #19d8e666}#un button{color:var(--num)}
 @media(max-width:899px){h1{width:100%;text-align:center}}
+/* телефон: фильмы начинаются выше */
+@media(max-width:899px){header{padding-block:10px 6px}header .w{gap:6px}#kd{margin-bottom:6px}#kd button{min-height:44px;padding-block:4px}h1{font-size:27px;margin:0 0 4px;padding:.16em .5em .22em}
+.top{display:flex;flex-wrap:nowrap}.top button{height:40px;flex:1 1 auto}.st{display:flex;flex-wrap:wrap;align-items:center;gap:0 10px}.st #cnt{flex:1 1 0;margin:0;font-size:14px}.st details{flex:none;margin:0}.st details[open]{flex:1 0 100%;order:1}.st details[open] summary{width:fit-content}.st .bar{flex:1 0 100%;height:4px;margin:0}
+nav{padding-top:8px}.f{padding-bottom:0}#tabs button{height:44px}#lg{padding-top:8px}
+nav:not(:has(.f.on))~main #dc{display:none}h3{padding-top:12px}h3{font-size:0}.f.on{grid-template-columns:minmax(0,4fr) minmax(0,5fr)}.f.on #go{font-size:14px}}
+@media(max-width:345px){.top{gap:4px}.top button{padding:0 6px!important;font-size:13px!important;flex-shrink:1}.f #go{font-size:13px;padding:0 2px}.f #fl{padding:0 6px}}
+/* компьютер: на небольших экранах фильтры в свой ряд, подписи целиком */
+@media(min-width:900px) and (max-width:1700px){.f{display:contents}#tabs{order:-3}.f>*{order:2!important}.f input{order:-2!important;flex:1 1 max(220px,calc(100% - 720px))}.f #vw,.f #go{order:-1!important}nav .w{gap:8px}.f select{flex:1 1 150px;height:42px}.f #rs{flex:none}#tabs button{height:44px}}
 </style>
 <button id="tp" type="button" hidden>↑</button><div id="un" role="status" hidden><span id="ut"></span><button id="ub" type="button"></button></div>
 <footer class="w"><p id="st" role="status"></p><p data-t="foot"></p><p id="tm"><a href="https://www.themoviedb.org/" target="_blank" rel="noopener"><img src="https://www.themoviedb.org/assets/v4/logos/v2/blue_long_2-9665a76b1ae401a510ec1e0ca40ddcb3b0cfe45f1d51b77a308fea0845885648.svg" alt="TMDB" height="16" loading="lazy"></a><span><span data-t="tmdb"></span> <span lang="en">This product uses the TMDB API but is not endorsed or certified by TMDB.</span></span></p><p id="tv" hidden><span data-t="tvm"></span> <a href="https://www.tvmaze.com/" target="_blank" rel="noopener">TVmaze</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</p><p id="im" lang="en">Information courtesy of <a href="https://www.imdb.com/" target="_blank" rel="noopener">IMDb</a>. Used with permission.</p></footer>
@@ -1544,6 +1552,1504 @@ const IC=new Map();
 for(const[A,q]of[[FM,'US US,GB US US NZ,US NZ,US NZ,US US US,DE US US,GB US,AU US,GB US US FR,US JP IT US US US,GB FR,PL,GB,DE KR US,GB US,HK US FR US US BR US US US US US,DE US US US US US KR US US,GB GB,US GB US US US US AU,US US,GB US,CA US,CA US,GB,CA US US US US US DE US US US US US FR JP US US US US US,GB US,GB US GB,US,DE US GB,DE,US US US AU,US GB,US US US US US US US JP JP US,DE US US US US US US,GB US US US US DE US IN LB CA,FR DK,SE IR US US US,FR DE,AT,IT ES,MX GB US,GB KR AR,ES HK,FR US,GB AR,ES US,AT US US US FR US US,FR US US US DK,SE,GB,FR US GB,US US US US US US,DE GB,US GB,ZA,IT IE,GB IE,CA,GB,US US GB,FR US,AU FR US US US US US,CA ES,US US ES,US US US US SE US US ZA,NZ,US US US US US US US US US US,DE GB,US,CZ US US US US US,AU US GB,US US US US US GB,FR GB,US,FR US US AU US US US US US US US US US US US ES US US GB,US GB,US KR BE,DE,CA,FR US GB,US GB,US US US US US US US US,JP US US US,DE US GB,US US US,GB US US US US US US US US US US US,FR US US JP US GB GB US US US US,FR US US US AU,GB US US GB US US US US,GB US,NZ,CZ DK,SE,NL US,GB US US,DE US,DE US GB,US US GB,US US GB,US US US GB,US GB,FR US,DE US US,CZ US,CA US,CN GB,US GB US US,SE AU US US,GB FR,US,GB US GB,US US,FR US US US US,GB ES,US GB US HK US ES FR,CH US IT US US US GB,US,FR GB,US US GB,US,FR GB,FR US US US IN IN US,GB US US GB US MX IN US GB US CN TW,HK,CN,US DE,GB,FR,US JP IE,GB,US US US US US US US US JP HK HK KR US NZ,US US US US US GB,US US US,GB GB,US US,AU,DK GB,US US US US US US,GB US GB,US US US US US US US US US US,GB US,HK US US,IT US US GB,US JP SU US IT,FR WG US US US US US US US JP US,GB JP GB US US DE,IT,FR US US US US JP US US US US US'],[SM,'US US US US,GB US US GB US US US US US US GB GB US US US US US JP JP DE US US US US US US US US US FR,US US US US US US CA,IE GB,US,IT US GB US KR ES US US US GB US JP JP US US US GB,US US US GB US US,GB US US US,AU US US US US US GB SE,DK US US US US GB US US US UA GB US US US GB US US US US US US GB GB GB US US US US US US US US US US CA,US US US JP,PL US JP JP JP JP JP US,FR JP IE,GB US US US US US US US US US GB US US US US US US US FR US US US US US US US GB GB US US US,GB JP JP US']])q.split(' ').forEach((c,i)=>{A[i].c=c.split(',')});
 const CN={US:['США','США'],GB:['Великобритания','Велика Британія'],NZ:['Новая Зеландия','Нова Зеландія'],DE:['Германия','Німеччина'],WG:['ФРГ','ФРН'],AU:['Австралия','Австралія'],FR:['Франция','Франція'],JP:['Япония','Японія'],IT:['Италия','Італія'],PL:['Польша','Польща'],BR:['Бразилия','Бразилія'],KR:['Южная Корея','Південна Корея'],HK:['Гонконг','Гонконг'],SU:['СССР','СРСР'],CA:['Канада','Канада'],IN:['Индия','Індія'],LB:['Ливан','Ліван'],DK:['Дания','Данія'],SE:['Швеция','Швеція'],IR:['Иран','Іран'],AT:['Австрия','Австрія'],ES:['Испания','Іспанія'],MX:['Мексика','Мексика'],AR:['Аргентина','Аргентина'],IE:['Ирландия','Ірландія'],CZ:['Чехия','Чехія'],CH:['Швейцария','Швейцарія'],ZA:['ЮАР','ПАР'],BE:['Бельгия','Бельгія'],NL:['Нидерланды','Нідерланди'],CN:['Китай','Китай'],TW:['Тайвань','Тайвань'],UA:['Украина','Україна']};
 const lnd=(f,n=9)=>f.c.slice(0,n).map(c=>CN[c][L==='ru'?0:1].replace(/ /g,'\u00a0')).join(', ');
+// оригинал | ru | ua; в данных фильмов имена остаются в оригинале
+const NM=new Map(`Aamir Khan|Аамир Хан|Аамір Хан
+Aaron Eckhart|Аарон Экхарт|Аарон Екгарт
+Aaron Korsh|Аарон Корш|Аарон Корш
+Aaron Moten|Аарон Мотен|Аарон Мотен
+Aaron Paul|Аарон Пол|Аарон Пол
+Aaron Taylor-Johnson|Аарон Тейлор-Джонсон|Аарон Тейлор-Джонсон
+Abbie Cornish|Эбби Корниш|Еббі Корніш
+Adam Driver|Адам Драйвер|Адам Драйвер
+Adam Elliot|Адам Эллиот|Адам Елліот
+Adam McKay|Адам Маккей|Адам Маккей
+Adam Scott|Адам Скотт|Адам Скотт
+Adrian Dunbar|Эдриан Данбар|Едріан Данбар
+Adrian Molina|Эдриан Молина|Едріан Моліна
+Adrien Brody|Эдриен Броуди|Едрієн Броді
+Aitana Sánchez-Gijón|Айтана Санчес-Хихон|Айтана Санчес-Хіхон
+Akari Kito|Акари Кито|Акарі Кіто
+Akihiro Miwa|Акихиро Мива|Акіхіро Міва
+Akio Otsuka|Акио Оцука|Акіо Оцука
+Al Pacino|Аль Пачино|Аль Пачіно
+Alakina Mann|Алакина Манн|Алакіна Манн
+Alan Arkin|Алан Аркин|Алан Аркін
+Alan Ball|Алан Болл|Алан Болл
+Alan Mak|Алан Мак|Алан Мак
+Alan Rickman|Алан Рикман|Алан Рікман
+Alan Ritchson|Алан Ричсон|Алан Річсон
+Alan Tudyk|Алан Тьюдик|Алан Тюдик
+Albert Brooks|Альберт Брукс|Альберт Брукс
+Albert Finney|Альберт Финни|Альберт Фінні
+Alec Baldwin|Алек Болдуин|Алек Болдвін
+Alejandro Amenábar|Алехандро Аменабар|Алехандро Аменабар
+Alejandro González Iñárritu|Алехандро Гонсалес Иньярриту|Алехандро Гонсалес Іньярріту
+Aleksey Kravchenko|Алексей Кравченко|Олексій Кравченко
+Alex Borstein|Алекс Борштейн|Алекс Борштейн
+Alex Gansa|Алекс Ганса|Алекс Ганса
+Alex Garland|Алекс Гарленд|Алекс Гарленд
+Alex Hirsch|Алекс Хирш|Алекс Гірш
+Alex Kurtzman|Алекс Куртцман|Алекс Куртцман
+Alex Proyas|Алекс Пройас|Алекс Прояс
+Alex Yee|Алекс Йи|Алекс Йі
+Alexander Gould|Александр Гоулд|Александер Гоулд
+Alexander Payne|Александр Пэйн|Александер Пейн
+Alexandra Maria Lara|Александра Мария Лара|Александра Марія Лара
+Alexandra Rapaport|Александра Рапапорт|Александра Рапапорт
+Alexandre Rodrigues|Алешандре Родригес|Алешандре Родрігес
+Alexis Bledel|Алексис Бледел|Алексіс Бледел
+Alfie Allen|Альфи Аллен|Альфі Аллен
+Alfonso Cuarón|Альфонсо Куарон|Альфонсо Куарон
+Alfred Gough|Альфред Гоф|Альфред Гоф
+Alice Birch|Элис Бирч|Еліс Бірч
+Alice Braga|Алисе Брага|Алісе Брага
+Alicia Vikander|Алисия Викандер|Алісія Вікандер
+Alison Brie|Элисон Бри|Елісон Брі
+Allan Scott|Аллан Скотт|Аллан Скотт
+Allison Williams|Эллисон Уильямс|Еллісон Вільямс
+Alyson Hannigan|Элисон Ханниган|Елісон Ганніган
+Amanda Tapping|Аманда Таппинг|Аманда Таппінг
+Amber Noizumi|Эмбер Ноидзуми|Ембер Ноідзумі
+Amy Acker|Эми Экер|Емі Екер
+Amy Adams|Эми Адамс|Емі Адамс
+Amy Poehler|Эми Полер|Емі Полер
+Amy Sedaris|Эми Седарис|Емі Седаріс
+Amy Sherman-Palladino|Эми Шерман-Палладино|Емі Шерман-Палладіно
+Amy Smart|Эми Смарт|Емі Смарт
+Ana Wagener|Ана Вагенер|Ана Вагенер
+Ana de Armas|Ана де Армас|Ана де Армас
+Andie MacDowell|Энди Макдауэлл|Енді Макдавелл
+Andre Braugher|Андре Брауэр|Андре Брауер
+Andrew Adamson|Эндрю Адамсон|Ендрю Адамсон
+Andrew Davis|Эндрю Дэвис|Ендрю Девіс
+Andrew Garfield|Эндрю Гарфилд|Ендрю Гарфілд
+Andrew Lau|Эндрю Лау|Ендрю Лау
+Andrew Niccol|Эндрю Никкол|Ендрю Ніккол
+Andrew Scott|Эндрю Скотт|Ендрю Скотт
+Andrew Stanton|Эндрю Стэнтон|Ендрю Стентон
+Andy Breckman|Энди Брекман|Енді Брекман
+Andy Lau|Энди Лау|Енді Лау
+Andy Samberg|Энди Сэмберг|Енді Семберг
+Ang Lee|Энг Ли|Анг Лі
+Angela Lansbury|Анджела Лэнсбери|Анджела Ленсбері
+Angelina Jolie|Анджелина Джоли|Анджеліна Джолі
+Angourie Rice|Ангури Райс|Ангурі Райс
+Anil Kapoor|Анил Капур|Аніл Капур
+Ann Dowd|Энн Дауд|Енн Дауд
+Ann Miller|Энн Миллер|Енн Міллер
+Anna Foglietta|Анна Фольетта|Анна Фольєтта
+Anna Friel|Анна Фрил|Анна Фріл
+Anna Gunn|Анна Ганн|Анна Ганн
+Anna Sawai|Анна Саваи|Анна Савай
+Anna Torv|Анна Торв|Анна Торв
+Anne Bancroft|Энн Бэнкрофт|Енн Бенкрофт
+Anne Hathaway|Энн Хэтэуэй|Енн Гетевей
+Annette Bening|Аннетт Бенинг|Аннетт Бенінг
+Annie Potts|Энни Поттс|Енні Поттс
+Ansel Elgort|Энсел Элгорт|Енсел Елгорт
+Anthony Gonzalez|Энтони Гонсалес|Ентоні Гонсалес
+Anthony Hopkins|Энтони Хопкинс|Ентоні Гопкінс
+Anthony Russo|Энтони Руссо|Ентоні Руссо
+Antoine Fuqua|Антуан Фукуа|Антуан Фукуа
+Antony Starr|Энтони Старр|Ентоні Старр
+Anushka Sharma|Анушка Шарма|Анушка Шарма
+Anya Taylor-Joy|Аня Тейлор-Джой|Аня Тейлор-Джой
+Aoi Yūki|Аой Юки|Аой Юкі
+Arnold Schwarzenegger|Арнольд Шварценеггер|Арнольд Шварценеггер
+Art Parkinson|Арт Паркинсон|Арт Паркінсон
+Asa Butterfield|Эйса Баттерфилд|Ейса Баттерфілд
+Asami Imai|Асами Имаи|Асамі Імаї
+Asante Blackk|Асанте Блэк|Асанте Блек
+Asghar Farhadi|Асгар Фархади|Асгар Фархаді
+Ashley Walters|Эшли Уолтерс|Ешлі Волтерс
+Ashton Kutcher|Эштон Кутчер|Ештон Кутчер
+Atsuko Tanaka|Ацуко Танака|Ацуко Танака
+Atsumi Tanezaki|Ацуми Танэдзаки|Ацумі Танедзакі
+Audrey Tautou|Одри Тоту|Одрі Тоту
+Auli'i Cravalho|Аулии Кравальо|Аулії Кравальйо
+Ava DuVernay|Ава Дюверней|Ава Дюверней
+Ayano Shiraishi|Аяно Сираиси|Аяно Шіраїші
+Ayo Edebiri|Айо Эдебири|Айо Едебірі
+Ayush Tandon|Аюш Тандон|Аюш Тандон
+Baran bo Odar|Баран бо Одар|Баран бо Одар
+Barry Cook|Барри Кук|Баррі Кук
+Barry Levinson|Барри Левинсон|Баррі Левінсон
+Barry Sonnenfeld|Барри Зонненфельд|Баррі Зонненфельд
+Bee Vang|Би Ванг|Бі Ванг
+Bella Ramsey|Белла Рамзи|Белла Рамзі
+Ben Affleck|Бен Аффлек|Бен Аффлек
+Ben Burtt|Бен Бёртт|Бен Бертт
+Ben Foster|Бен Фостер|Бен Фостер
+Ben Kingsley|Бен Кингсли|Бен Кінгслі
+Ben Nedivi|Бен Недиви|Бен Недіві
+Ben Stiller|Бен Стиллер|Бен Стіллер
+Benedict Cumberbatch|Бенедикт Камбербэтч|Бенедикт Камбербетч
+Benicio del Toro|Бенисио дель Торо|Бенісіо дель Торо
+Benjamin Bratt|Бенджамин Брэтт|Бенджамін Бретт
+Bennett Miller|Беннетт Миллер|Беннетт Міллер
+Beverly D'Angelo|Беверли Д’Анджело|Беверлі Д’Анджело
+Bill Camp|Билл Кэмп|Білл Кемп
+Bill Dubuque|Билл Дюбюк|Білл Дюб’юк
+Bill Lawrence|Билл Лоуренс|Білл Лоуренс
+Bill Murray|Билл Мюррей|Білл Мюррей
+Bill Nighy|Билл Найи|Білл Наї
+Bill Paxton|Билл Пэкстон|Білл Пакстон
+Bill Prady|Билл Прэди|Білл Преді
+Billy Bob Thornton|Билли Боб Торнтон|Біллі Боб Торнтон
+Billy Crudup|Билли Крудап|Біллі Крудап
+Billy Crystal|Билли Кристал|Біллі Крістал
+Billy West|Билли Уэст|Біллі Вест
+Bob Gunton|Боб Гантон|Боб Гантон
+Bob Hoskins|Боб Хоскинс|Боб Госкінс
+Bob Odenkirk|Боб Оденкерк|Боб Оденкерк
+Bob Persichetti|Боб Персичетти|Боб Персікетті
+Bobby Farrelly|Бобби Фаррелли|Боббі Фарреллі
+Bong Joon Ho|Пон Джун Хо|Пон Джун Хо
+Bonnie Bedelia|Бонни Беделиа|Бонні Беделія
+Bonnie Hunt|Бонни Хант|Бонні Гант
+Boyd Holbrook|Бойд Холбрук|Бойд Голбрук
+Brad Anderson|Брэд Андерсон|Бред Андерсон
+Brad Bird|Брэд Бёрд|Бред Берд
+Brad Ingelsby|Брэд Ингелсби|Бред Інгелсбі
+Brad Pitt|Брэд Питт|Бред Пітт
+Brad Wright|Брэд Райт|Бред Райт
+Bradley Cooper|Брэдли Купер|Бредлі Купер
+Bradley Whitford|Брэдли Уитфорд|Бредлі Вітфорд
+Brandon Lee|Брэндон Ли|Брендон Лі
+Brendan Gleeson|Брендан Глисон|Брендан Глісон
+Brendan Hunt|Брендан Хант|Брендан Гант
+Brent Spiner|Брент Спайнер|Брент Спайнер
+Brett Goldstein|Бретт Голдстин|Бретт Голдстін
+Brian Cox|Брайан Кокс|Браян Кокс
+Brian De Palma|Брайан Де Пальма|Браян Де Пальма
+Brian Dennehy|Брайан Деннехи|Браян Деннегі
+Brian Tyree Henry|Брайан Тайри Генри|Браян Тайрі Генрі
+Bridget Moynahan|Бриджет Мойнэхэн|Бріджет Мойнаган
+Brie Larson|Бри Ларсон|Брі Ларсон
+Brigitte Lin|Бриджит Линь|Бріджит Лінь
+Britt Lower|Бритт Лоуэр|Брітт Лоуер
+Bruce C. McKenna|Брюс К. Маккенна|Брюс К. Маккенна
+Bruce Miller|Брюс Миллер|Брюс Міллер
+Bruce Willis|Брюс Уиллис|Брюс Вілліс
+Bruno Ganz|Бруно Ганц|Бруно Ганц
+Bruno Heller|Бруно Хеллер|Бруно Геллер
+Bryan Cranston|Брайан Крэнстон|Браян Кренстон
+Bryan Fuller|Брайан Фуллер|Браян Фуллер
+Bryan Konietzko|Брайан Кониецко|Браян Конецко
+Bryan Singer|Брайан Сингер|Браян Сінгер
+Burt Reynolds|Бёрт Рейнольдс|Берт Рейнольдс
+Byron Howard|Байрон Ховард|Байрон Говард
+CCH Pounder|Си Си Эйч Паундер|Сі Сі Ейч Паундер
+Caitríona Balfe|Катрина Балф|Катріна Балф
+Cameron Diaz|Кэмерон Диас|Камерон Діас
+Carey Mulligan|Кэри Маллиган|Кері Малліган
+Carl Weathers|Карл Уэзерс|Карл Везерс
+Carla Gugino|Карла Гуджино|Карла Гуджино
+Carlo Bernard|Карло Бернард|Карло Бернард
+Carlos Manuel Vesga|Карлос Мануэль Весга|Карлос Мануель Весга
+Carly Chaikin|Карли Чайкин|Карлі Чайкін
+Carrie Coon|Кэрри Кун|Керрі Кун
+Carrie Fisher|Кэрри Фишер|Керрі Фішер
+Carrie Henn|Кэрри Хенн|Керрі Генн
+Carrie-Anne Moss|Кэрри-Энн Мосс|Керрі-Енн Мосс
+Carter Bays|Картер Бэйз|Картер Бейз
+Cary Elwes|Кэри Элвес|Кері Елвес
+Casey Affleck|Кейси Аффлек|Кейсі Аффлек
+Cate Blanchett|Кейт Бланшетт|Кейт Бланшетт
+Catherine Keener|Кэтрин Кинер|Кетрін Кінер
+Catherine McCormack|Кэтрин Маккормак|Кетрін Маккормак
+Catherine O'Hara|Кэтрин О’Хара|Кетрін О’Гара
+Catherine Zeta-Jones|Кэтрин Зета-Джонс|Кетрін Зета-Джонс
+Cathy Moriarty|Кэти Мориарти|Кеті Моріарті
+Chad Stahelski|Чад Стахелски|Чад Стагелскі
+Charlie Brooker|Чарли Брукер|Чарлі Брукер
+Charlie Cox|Чарли Кокс|Чарлі Кокс
+Charlie Day|Чарли Дэй|Чарлі Дей
+Charlie Hunnam|Чарли Ханнэм|Чарлі Ганнем
+Charlie Sheen|Чарли Шин|Чарлі Шин
+Charlie Tahan|Чарли Тахан|Чарлі Таган
+Charlize Theron|Шарлиз Терон|Шарліз Терон
+Chazz Palminteri|Чезз Палминтери|Чезз Палмінтері
+Chiaki Kobayashi|Тиаки Кобаяси|Чіакі Кобаяші
+Chika Sakamoto|Тика Сакамото|Чіка Сакамото
+Chiwetel Ejiofor|Чиветел Эджиофор|Чиветел Еджіофор
+Chloë Grace Moretz|Хлоя Грейс Морец|Хлоя Грейс Морец
+Cho Yeo-jeong|Чо Ёджон|Чо Йоджон
+Choi Min-sik|Чхве Минсик|Чхве Мінсік
+Chow Yun-fat|Чоу Юньфат|Чоу Юньфат
+Chris Brancato|Крис Бранкато|Кріс Бранкато
+Chris Carter|Крис Картер|Кріс Картер
+Chris Chibnall|Крис Чибнелл|Кріс Чібнелл
+Chris Columbus|Крис Коламбус|Кріс Коламбус
+Chris Cooper|Крис Купер|Кріс Купер
+Chris Elliott|Крис Эллиотт|Кріс Елліотт
+Chris Evans|Крис Эванс|Кріс Еванс
+Chris Hemsworth|Крис Хемсворт|Кріс Гемсворт
+Chris Noth|Крис Нот|Кріс Нот
+Chris O'Donnell|Крис О’Доннелл|Кріс О’Доннелл
+Chris O'Dowd|Крис О’Дауд|Кріс О’Дауд
+Chris Pine|Крис Пайн|Кріс Пайн
+Chris Pratt|Крис Прэтт|Кріс Претт
+Chris Renaud|Крис Рено|Кріс Рено
+Chris Sanders|Крис Сандерс|Кріс Сандерс
+Chris Sarandon|Крис Сарандон|Кріс Сарандон
+Chris Van Dusen|Крис Ван Дьюсен|Кріс Ван Дьюсен
+Chris Wedge|Крис Уэдж|Кріс Ведж
+Chris Williams|Крис Уильямс|Кріс Вільямс
+Christian Bale|Кристиан Бейл|Крістіан Бейл
+Christian Linke|Кристиан Линке|Крістіан Лінке
+Christian Slater|Кристиан Слейтер|Крістіан Слейтер
+Christoph Waltz|Кристоф Вальц|Крістоф Вальц
+Christophe Barratier|Кристоф Барратье|Крістоф Барратьє
+Christopher Carley|Кристофер Карли|Крістофер Карлі
+Christopher Eccleston|Кристофер Экклстон|Крістофер Екклстон
+Christopher Lloyd|Кристофер Ллойд|Крістофер Ллойд
+Christopher McQuarrie|Кристофер Маккуорри|Крістофер Маккуоррі
+Christopher Miller|Кристофер Миллер|Крістофер Міллер
+Christopher Nolan|Кристофер Нолан|Крістофер Нолан
+Christopher Plummer|Кристофер Пламмер|Крістофер Пламмер
+Christopher Storer|Кристофер Сторер|Крістофер Сторер
+Christopher Walken|Кристофер Уокен|Крістофер Вокен
+Chuck Lorre|Чак Лорри|Чак Лоррі
+Chuck Russell|Чак Рассел|Чак Рассел
+Cillian Murphy|Киллиан Мёрфи|Кілліан Мерфі
+Claire Danes|Клэр Дэйнс|Клер Дейнс
+Claire Foy|Клэр Фой|Клер Фой
+Clint Eastwood|Клинт Иствуд|Клінт Іствуд
+Clive Owen|Клайв Оуэн|Клайв Оуен
+Cole Hauser|Коул Хаузер|Коул Гаузер
+Colin Farrell|Колин Фаррелл|Колін Фаррелл
+Colin Firth|Колин Фёрт|Колін Ферт
+Common|Common|Common
+Connie Nielsen|Конни Нильсен|Конні Нільсен
+Corey Feldman|Кори Фельдман|Корі Фельдман
+Corinna Harfouch|Коринна Харфух|Корінна Гарфух
+Cosmo Jarvis|Космо Джарвис|Космо Джарвіс
+Courteney Cox|Кортни Кокс|Кортні Кокс
+Craig Ferguson|Крейг Фергюсон|Крейг Фергюсон
+Craig Mazin|Крэйг Мэйзин|Крейг Мезін
+Craig T. Nelson|Крэйг Нельсон|Крейг Нельсон
+Craig Thomas|Крейг Томас|Крейг Томас
+Cristin Milioti|Кристин Милиоти|Крістін Міліоті
+Curtis Hanson|Кёртис Хэнсон|Кертіс Генсон
+D. B. Weiss|Д. Б. Уайсс|Д. Б. Вайсс
+Da'Vine Joy Randolph|Давайн Джой Рэндольф|Да’Вайн Джой Рендольф
+Dafne Keen|Дафни Кин|Дафні Кін
+Daisy Edgar-Jones|Дейзи Эдгар-Джонс|Дейзі Едгар-Джонс
+Dakota Fanning|Дакота Фэннинг|Дакота Феннінг
+Damian Lewis|Дэмиэн Льюис|Деміен Льюїс
+Damien Chazelle|Дэмьен Шазелл|Дем’єн Шазелл
+Damián Szifron|Дамиан Сифрон|Даміан Сіфрон
+Damon Lindelof|Дэймон Линделоф|Деймон Лінделоф
+Dan Aykroyd|Дэн Эйкройд|Ден Ейкройд
+Dan Castellaneta|Дэн Кастелланета|Ден Кастелланета
+Dan Erickson|Дэн Эриксон|Ден Еріксон
+Dan Fogelman|Дэн Фогельман|Ден Фогельман
+Dan Gilroy|Дэн Гилрой|Ден Гілрой
+Dan Goor|Дэн Гур|Ден Гур
+Dan Harmon|Дэн Хармон|Ден Гармон
+Daniel Brühl|Даниэль Брюль|Даніель Брюль
+Daniel Craig|Дэниел Крэйг|Деніел Крейг
+Daniel Day-Lewis|Дэниел Дэй-Льюис|Деніел Дей-Льюїс
+Daniel Henney|Дэниел Хенни|Деніел Генні
+Daniel Kaluuya|Дэниел Калуя|Деніел Калуя
+Daniel Kwan|Дэниел Кван|Деніел Кван
+Daniel Mays|Дэниел Мейс|Деніел Мейс
+Daniel Radcliffe|Дэниел Рэдклифф|Деніел Редкліфф
+Daniel Scheinert|Дэниел Шайнерт|Деніел Шайнерт
+Daniel Stern|Дэниел Стерн|Деніел Стерн
+Danny Boyle|Дэнни Бойл|Денні Бойл
+Danny DeVito|Дэнни Де Вито|Денні Де Віто
+Danny Elfman|Дэнни Эльфман|Денні Ельфман
+Danny Glover|Дэнни Гловер|Денні Гловер
+Danny Lloyd|Дэнни Ллойд|Денні Ллойд
+Dante Basco|Данте Баско|Данте Баско
+Darren Aronofsky|Даррен Аронофски|Даррен Аронофскі
+Darsheel Safary|Даршил Сафари|Даршил Сафарі
+Daryl Hannah|Дэрил Ханна|Деріл Ганна
+Darío Grandinetti|Дарио Грандинетти|Даріо Грандінетті
+Dave Bautista|Дейв Батиста|Дейв Батіста
+David Benioff|Дэвид Бениофф|Девід Беніофф
+David Carradine|Дэвид Кэррадайн|Девід Керрадайн
+David Chase|Дэвид Чейз|Девід Чейз
+David Crane|Дэвид Крейн|Девід Крейн
+David Duchovny|Дэвид Духовны|Девід Духовни
+David Farr|Дэвид Фарр|Девід Фарр
+David Fincher|Дэвид Финчер|Девід Фінчер
+David Harbour|Дэвид Харбор|Девід Гарбор
+David Lee Smith|Дэвид Ли Смит|Девід Лі Сміт
+David Lynch|Дэвид Линч|Девід Лінч
+David Milch|Дэвид Милч|Девід Мілч
+David Morse|Дэвид Морс|Девід Морс
+David O. Russell|Дэвид О. Расселл|Девід О. Расселл
+David Shore|Дэвид Шор|Девід Шор
+David Simon|Дэвид Саймон|Девід Саймон
+David Strathairn|Дэвид Стрэтэйрн|Девід Стретерн
+David Tennant|Дэвид Теннант|Девід Теннант
+David X. Cohen|Дэвид Коэн|Девід Коен
+David Yates|Дэвид Йейтс|Девід Єйтс
+David Zayas|Дэвид Заяс|Девід Заяс
+Dean DeBlois|Дин Деблуа|Дін Деблуа
+Dean-Charles Chapman|Дин-Чарльз Чэпмен|Дін-Чарльз Чепмен
+Deborah Ann Woll|Дебора Энн Уолл|Дебора Енн Волл
+Deborah Kara Unger|Дебора Кара Ангер|Дебора Кара Ангер
+Dee Wallace|Ди Уоллес|Ді Воллес
+Demi Moore|Деми Мур|Демі Мур
+Denholm Elliott|Денхолм Эллиотт|Денголм Елліотт
+Denis Leary|Денис Лири|Деніс Лірі
+Denis Villeneuve|Дени Вильнёв|Дені Вільньов
+Denise Gough|Дениз Гоф|Деніз Гоф
+Dennis Haysbert|Деннис Хэйсберт|Денніс Гейсберт
+Dennis Hopper|Деннис Хоппер|Денніс Гоппер
+Denzel Washington|Дензел Вашингтон|Дензел Вашингтон
+Dev Patel|Дев Патель|Дев Патель
+Dexter Fletcher|Декстер Флетчер|Декстер Флетчер
+Dexter Sol Ansell|Декстер Сол Анселл|Декстер Сол Анселл
+Diane Kruger|Диана Крюгер|Діана Крюгер
+Diane Morgan|Дайан Морган|Даян Морган
+Dianne Wiest|Дайан Уист|Даян Віст
+Diego Luna|Диего Луна|Дієго Луна
+Dillon Freasier|Диллон Фризиер|Діллон Фрізіер
+Djimon Hounsou|Джимон Хонсу|Джимон Гонсу
+Domhnall Gleeson|Донал Глисон|Донал Глісон
+Dominic Purcell|Доминик Перселл|Домінік Перселл
+Dominic Sessa|Доминик Сесса|Домінік Сесса
+Dominic West|Доминик Уэст|Домінік Вест
+Dominique McElligott|Доминик Макэллиготт|Домінік Макелліготт
+Dominique Tipper|Доминик Типпер|Домінік Тіппер
+Don Cheadle|Дон Чидл|Дон Чідл
+Don Hall|Дон Холл|Дон Голл
+Don Rickles|Дон Риклс|Дон Ріклс
+Donald Faison|Дональд Фэйсон|Дональд Фейсон
+Donald Glover|Дональд Гловер|Дональд Гловер
+Donna Murphy|Донна Мёрфи|Донна Мерфі
+Donnie Wahlberg|Донни Уолберг|Донні Волберг
+Donnie Yen|Донни Йен|Донні Єн
+Doug Liman|Даг Лайман|Даг Лайман
+Doug Miro|Даг Миро|Даг Міро
+Drew Barrymore|Дрю Бэрримор|Дрю Беррімор
+Drew Goddard|Дрю Годдард|Дрю Годдард
+Duncan Jones|Данкан Джонс|Данкан Джонс
+Dustin Hoffman|Дастин Хоффман|Дастін Гоффман
+Dwayne Johnson|Дуэйн Джонсон|Двейн Джонсон
+Ebon Moss-Bachrach|Эбон Мосс-Бакрак|Ебон Мосс-Бакрак
+Ed Asner|Эд Аснер|Ед Аснер
+Ed Harris|Эд Харрис|Ед Гарріс
+Ed Helms|Эд Хелмс|Ед Гелмс
+Ed O'Neill|Эд О’Нил|Ед О’Ніл
+Ed Skrein|Эд Скрейн|Ед Скрейн
+Eddie Murphy|Эдди Мёрфи|Едді Мерфі
+Eddie Redmayne|Эдди Редмэйн|Едді Редмейн
+Edgar Wright|Эдгар Райт|Едгар Райт
+Edie Falco|Эди Фалко|Еді Фалко
+Edward Furlong|Эдвард Фёрлонг|Едвард Ферлонг
+Edward James Olmos|Эдвард Джеймс Олмос|Едвард Джеймс Олмос
+Edward Norton|Эдвард Нортон|Едвард Нортон
+Edward Zwick|Эдвард Цвик|Едвард Цвік
+Elem Klimov|Элем Климов|Елем Климов
+Eli Marienthal|Эли Мариентал|Елі Маріентал
+Elijah Wood|Элайджа Вуд|Елайджа Вуд
+Elisabeth Moss|Элизабет Мосс|Елізабет Мосс
+Elissa Knight|Элисса Найт|Елісса Найт
+Eliza Scanlen|Элиза Сканлен|Еліза Сканлен
+Elizabeth Banks|Элизабет Бэнкс|Елізабет Бенкс
+Elizabeth Berridge|Элизабет Берридж|Елізабет Беррідж
+Elizabeth McGovern|Элизабет Макговерн|Елізабет Макговерн
+Ella Purnell|Элла Пёрнелл|Елла Пернелл
+Ellar Coltrane|Эллар Колтрейн|Еллар Колтрейн
+Ellen Burstyn|Эллен Бёрстин|Еллен Берстін
+Ellen DeGeneres|Эллен Дедженерес|Еллен Дедженерес
+Elliot Page|Эллиот Пейдж|Елліот Пейдж
+Elpidia Carrillo|Эльпидия Каррильо|Ельпідія Каррільйо
+Emile Ardolino|Эмиль Ардолино|Еміль Ардоліно
+Emile Hirsch|Эмиль Хирш|Еміль Гірш
+Emilia Clarke|Эмилия Кларк|Емілія Кларк
+Emily Blunt|Эмили Блант|Емілі Блант
+Emily Watson|Эмили Уотсон|Емілі Вотсон
+Emma D'Arcy|Эмма Д’Арси|Емма Д’Арсі
+Emma Myers|Эмма Майерс|Емма Маєрс
+Emma Stone|Эмма Стоун|Емма Стоун
+Emma Thompson|Эмма Томпсон|Емма Томпсон
+Emma Watson|Эмма Уотсон|Емма Вотсон
+Emmy Rossum|Эмми Россум|Еммі Россум
+Eric Bana|Эрик Бана|Ерік Бана
+Eric Bress|Эрик Бресс|Ерік Бресс
+Eric Kripke|Эрик Крипке|Ерік Кріпке
+Ernie Hudson|Эрни Хадсон|Ерні Гадсон
+Ethan Coen|Итан Коэн|Ітан Коен
+Ethan Hawke|Итан Хоук|Ітан Гоук
+Eva Green|Ева Грин|Ева Грін
+Evan Rachel Wood|Эван Рэйчел Вуд|Еван Рейчел Вуд
+Evangeline Lilly|Эванджелин Лилли|Еванджелін Ліллі
+Ewan McGregor|Юэн Макгрегор|Юен Макгрегор
+Ewen Bremner|Юэн Бремнер|Юен Бремнер
+Ezra Miller|Эзра Миллер|Езра Міллер
+F. Murray Abraham|Ф. Мюррей Абрахам|Ф. Мюррей Абрагам
+Famke Janssen|Фамке Янссен|Фамке Янссен
+Fatima Sana Shaikh|Фатима Сана Шейх|Фатіма Сана Шейх
+Felicity Jones|Фелисити Джонс|Фелісіті Джонс
+Fernando Meirelles|Фернанду Мейреллиш|Фернанду Мейрелліш
+Fionn Whitehead|Финн Уайтхед|Фінн Вайтгед
+Florian Henckel von Donnersmarck|Флориан Хенкель фон Доннерсмарк|Флоріан Генкель фон Доннерсмарк
+Florian Zeller|Флориан Зеллер|Флоріан Зеллер
+Forest Whitaker|Форест Уитакер|Форест Вітакер
+Frances Conroy|Фрэнсис Конрой|Френсіс Конрой
+Frances Fisher|Фрэнсис Фишер|Френсіс Фішер
+Frances McDormand|Фрэнсис Макдорманд|Френсіс Макдорманд
+Francis Lawrence|Фрэнсис Лоуренс|Френсіс Лоуренс
+Frank Darabont|Фрэнк Дарабонт|Френк Дарабонт
+Frank Finlay|Фрэнк Финлей|Френк Фінлей
+Frank Miller|Фрэнк Миллер|Френк Міллер
+Franka Potente|Франка Потенте|Франка Потенте
+Frankie Muniz|Фрэнки Мунис|Френкі Муніс
+François Berléand|Франсуа Берлеан|Франсуа Берлеан
+François Cluzet|Франсуа Клюзе|Франсуа Клюзе
+Freida Pinto|Фрида Пинто|Фріда Пінто
+Gabriel Byrne|Гэбриел Бирн|Гебріел Бірн
+Gabriel Luna|Габриэль Луна|Габріель Луна
+Gabriel Macht|Гэбриел Махт|Гебріел Махт
+Gabriele Muccino|Габриэле Муччино|Габріеле Муччіно
+Gael García Bernal|Гаэль Гарсиа Берналь|Гаель Гарсія Берналь
+Garry Marshall|Гарри Маршалл|Гаррі Маршалл
+Garth Davis|Гарт Дэвис|Гарт Девіс
+Gary Busey|Гэри Бьюзи|Гері Б’юзі
+Gary Lewis|Гэри Льюис|Гері Льюїс
+Gary Oldman|Гэри Олдмен|Гері Олдмен
+Gary Sinise|Гэри Синиз|Гері Сініз
+Gary Trousdale|Гэри Труздейл|Гері Труздейл
+Gavin O'Connor|Гэвин О’Коннор|Гевін О’Коннор
+Geena Davis|Джина Дэвис|Джина Девіс
+Gena Rowlands|Джина Роулендс|Джина Роулендс
+Gene Hackman|Джин Хэкмен|Джин Гекмен
+Gene Roddenberry|Джин Родденберри|Джин Родденберрі
+Geneva Robertson-Dworet|Женева Робертсон-Дуорет|Женева Робертсон-Дворет
+Geoffrey Rush|Джеффри Раш|Джеффрі Раш
+George Clooney|Джордж Клуни|Джордж Клуні
+George Kay|Джордж Кэй|Джордж Кей
+George MacKay|Джордж Маккэй|Джордж Маккей
+George Miller|Джордж Миллер|Джордж Міллер
+George R. R. Martin|Джордж Р. Р. Мартин|Джордж Р. Р. Мартін
+George Takei|Джордж Такеи|Джордж Такеї
+Gerard Butler|Джерард Батлер|Джерард Батлер
+Gerardo Taracena|Херардо Тарасена|Херардо Тарасена
+Giancarlo Esposito|Джанкарло Эспозито|Джанкарло Еспозіто
+Gillian Anderson|Джиллиан Андерсон|Джилліан Андерсон
+Gina Torres|Джина Торрес|Джина Торрес
+Ginnifer Goodwin|Джиннифер Гудвин|Джинніфер Гудвін
+Giorgio Cantarini|Джорджо Кантарини|Джорджо Кантаріні
+Giuseppe Battiston|Джузеппе Баттистон|Джузеппе Баттістон
+Giuseppe Tornatore|Джузеппе Торнаторе|Джузеппе Торнаторе
+Glenn Ficarra|Гленн Фикарра|Гленн Фікарра
+Glenn Howerton|Гленн Хоуэртон|Гленн Говертон
+Gong Yoo|Кон Ю|Кон Ю
+Gore Verbinski|Гор Вербински|Гор Вербінскі
+Goro Naya|Горо Ная|Горо Ная
+Goro Taniguchi|Горо Танигути|Горо Танігучі
+Goya Toledo|Гойя Толедо|Гойя Толедо
+Graham Greene|Грэм Грин|Грем Грін
+Graham Linehan|Грэм Лайнхэн|Грем Лайнхен
+Graham Wagner|Грэм Вагнер|Грем Вагнер
+Graham Yost|Грэм Йост|Грем Йост
+Greg Daniels|Грег Дэниелс|Грег Деніелс
+Greg Kinnear|Грег Киннир|Грег Кіннір
+Gregory Hoblit|Грегори Хоблит|Грегорі Гобліт
+Guillermo del Toro|Гильермо дель Торо|Гільєрмо дель Торо
+Gus Van Sant|Гас Ван Сент|Гас Ван Сент
+Gustaf Skarsgård|Густаф Скарсгард|Густаф Скарсгард
+Guy Pearce|Гай Пирс|Гай Пірс
+Guy Ritchie|Гай Ричи|Гай Річі
+Gwilym Lee|Гвилим Ли|Гвілім Лі
+Gwyneth Paltrow|Гвинет Пэлтроу|Гвінет Пелтроу
+Gérard Jugnot|Жерар Жюньо|Жерар Жуньо
+Ha Jung-woo|Ха Чону|Ха Джону
+Hailee Steinfeld|Хейли Стайнфелд|Гейлі Стайнфелд
+Hajime Isayama|Хадзимэ Исаяма|Хаджіме Ісаяма
+Hannah Waddingham|Ханна Уэддингем|Ганна Веддінгем
+Hans Rosenfeldt|Ханс Русенфельдт|Ганс Русенфельдт
+Harold Ramis|Гарольд Рамис|Гарольд Реміс
+Harrison Ford|Харрисон Форд|Гаррісон Форд
+Harvey Keitel|Харви Кейтель|Гарві Кейтель
+Hawk Ostby|Хоук Остби|Гоук Остбі
+Hayao Miyazaki|Хаяо Миядзаки|Хаяо Міядзакі
+Hayden Schlossberg|Хейден Шлоссберг|Гейден Шлоссберг
+Heath Ledger|Хит Леджер|Гіт Леджер
+Heike Makatsch|Хайке Макач|Гайке Макач
+Helen Hunt|Хелен Хант|Гелен Гант
+Helen McCrory|Хелен Маккрори|Гелен Маккрорі
+Helena Bonham Carter|Хелена Бонем Картер|Гелена Бонем Картер
+Henry Cavill|Генри Кавилл|Генрі Кавілл
+Henry Selick|Генри Селик|Генрі Селік
+Henry Thomas|Генри Томас|Генрі Томас
+Herbert Grönemeyer|Герберт Грёнемайер|Герберт Гренемаєр
+Hidenobu Kiuchi|Хидэнобу Киути|Хіденобу Кіучі
+Hilary Swank|Хилари Суонк|Гіларі Свонк
+Hiro Shimono|Хиро Симоно|Хіро Шімоно
+Hiromu Arakawa|Хирому Аракава|Хірому Аракава
+Hiroshi Hamasaki|Хироси Хамасаки|Хіроші Хамасакі
+Hiroyuki Imaishi|Хироюки Имаиси|Хіроюкі Імаїші
+Hiroyuki Sanada|Хироюки Санада|Хіроюкі Санада
+Holly Hunter|Холли Хантер|Голлі Гантер
+Holt McCallany|Холт Маккэллани|Голт Маккеллані
+Howard Gordon|Говард Гордон|Говард Гордон
+Hubert Koundé|Юбер Кунде|Юбер Кунде
+Hugh Bonneville|Хью Бонневиль|Г’ю Бонневіль
+Hugh Dancy|Хью Дэнси|Г’ю Денсі
+Hugh Jackman|Хью Джекман|Г’ю Джекман
+Hugh Laurie|Хью Лори|Г’ю Лорі
+Hugo Weaving|Хьюго Уивинг|Г’юго Вівінг
+Hwang Dong-hyuk|Хван Дон Хёк|Хван Дон Хьок
+Iain Armitage|Иэн Армитидж|Ієн Армітедж
+Ian Cardoni|Иэн Кардони|Ієн Кардоні
+Ian Holm|Иэн Холм|Ієн Голм
+Ian McKellen|Иэн Маккеллен|Ієн Маккеллен
+Ian McShane|Иэн Макшейн|Ієн Макшейн
+Ichiro Okouchi|Итиро Окоти|Ічіро Окочі
+Idris Elba|Идрис Эльба|Ідріс Ельба
+Imelda Staunton|Имельда Стонтон|Імельда Стонтон
+Ira Parker|Айра Паркер|Айра Паркер
+Irrfan Khan|Ирфан Хан|Ірфан Хан
+Irvin Kershner|Ирвин Кершнер|Ірвін Кершнер
+Isabel May|Изабель Мэй|Ізабель Мей
+Isabella Rossellini|Изабелла Росселлини|Ізабелла Росселліні
+Isao Takahata|Исао Такахата|Ісао Такахата
+Ivan Reitman|Айван Райтман|Айван Райтман
+Ivana Baquero|Ивана Бакеро|Івана Бакеро
+J. J. Abrams|Джей Джей Абрамс|Джей Джей Абрамс
+J. K. Simmons|Джей Кей Симмонс|Джей Кей Сіммонс
+J. Mackye Gruber|Дж. Макки Грубер|Дж. Маккі Грубер
+J.J. Abrams|Джей Джей Абрамс|Джей Джей Абрамс
+J.K. Simmons|Джей Кей Симмонс|Джей Кей Сіммонс
+Jack Black|Джек Блэк|Джек Блек
+Jack Lowden|Джек Лауден|Джек Лауден
+Jack McBrayer|Джек Макбрайер|Джек Макбраєр
+Jack Nicholson|Джек Николсон|Джек Ніколсон
+Jack Quaid|Джек Куэйд|Джек Квейд
+Jack Scanlon|Джек Скэнлон|Джек Скенлон
+Jack Thorne|Джек Торн|Джек Торн
+Jaco Van Dormael|Жако Ван Дормаль|Жако Ван Дормаль
+Jacob Tremblay|Джейкоб Трамбле|Джейкоб Трамбле
+Jaden Smith|Джейден Смит|Джейден Сміт
+Jake Gyllenhaal|Джейк Джилленхол|Джейк Джилленгол
+Jake Johnson|Джейк Джонсон|Джейк Джонсон
+James Badge Dale|Джеймс Бэдж Дейл|Джеймс Бедж Дейл
+James Caan|Джеймс Каан|Джеймс Каан
+James Cameron|Джеймс Кэмерон|Джеймс Кемерон
+James Earl Jones|Джеймс Эрл Джонс|Джеймс Ерл Джонс
+James Gandolfini|Джеймс Гандольфини|Джеймс Гандольфіні
+James Gunn|Джеймс Ганн|Джеймс Ганн
+James L. Brooks|Джеймс Л. Брукс|Джеймс Л. Брукс
+James Mangold|Джеймс Мэнголд|Джеймс Менголд
+James Manos Jr.|Джеймс Манос|Джеймс Манос
+James Marsh|Джеймс Марш|Джеймс Марш
+James McAvoy|Джеймс Макэвой|Джеймс Макевой
+James McTeigue|Джеймс Мактиг|Джеймс Мактіг
+James Norton|Джеймс Нортон|Джеймс Нортон
+James Rebhorn|Джеймс Ребхорн|Джеймс Ребгорн
+James Wan|Джеймс Ван|Джеймс Ван
+James Woods|Джеймс Вудс|Джеймс Вудс
+Jamie Bell|Джейми Белл|Джеймі Белл
+Jamie Foxx|Джейми Фокс|Джеймі Фокс
+Jamie Lee Curtis|Джейми Ли Кёртис|Джеймі Лі Кертіс
+Jan Josef Liefers|Ян Йозеф Лиферс|Ян Йозеф Ліферс
+Jan Pinkava|Ян Пинкава|Ян Пінкава
+Jane Kaczmarek|Джейн Качмарек|Джейн Качмарек
+Janelle Monáe|Жанель Монэ|Жанель Моне
+Jantje Friese|Янтье Фризе|Янтьє Фрізе
+Jared Harris|Джаред Харрис|Джаред Гарріс
+Jared Leto|Джаред Лето|Джаред Лето
+Jared Padalecki|Джаред Падалеки|Джаред Падалекі
+Jason Alexander|Джейсон Александер|Джейсон Александер
+Jason Bateman|Джейсон Бейтман|Джейсон Бейтман
+Jason Cope|Джейсон Коуп|Джейсон Коуп
+Jason Flemyng|Джейсон Флеминг|Джейсон Флемінг
+Jason Isaacs|Джейсон Айзекс|Джейсон Айзекс
+Jason Ritter|Джейсон Риттер|Джейсон Ріттер
+Jason Robards|Джейсон Робардс|Джейсон Робардс
+Jason Schwartzman|Джейсон Шварцман|Джейсон Шварцман
+Jason Segel|Джейсон Сигел|Джейсон Сігел
+Jason Statham|Джейсон Стейтем|Джейсон Стейтем
+Jason Sudeikis|Джейсон Судейкис|Джейсон Судейкіс
+Javier Bardem|Хавьер Бардем|Хав’єр Бардем
+Jay Baruchel|Джей Барушель|Джей Барушель
+Jean Reno|Жан Рено|Жан Рено
+Jean Smart|Джин Смарт|Джин Смарт
+Jean-Baptiste Maunier|Жан-Батист Монье|Жан-Батіст Моньє
+Jean-Jacques Annaud|Жан-Жак Анно|Жан-Жак Анно
+Jean-Marc Vallée|Жан-Марк Валле|Жан-Марк Валле
+Jean-Pierre Jeunet|Жан-Пьер Жёне|Жан-П’єр Жене
+Jed Mercurio|Джед Меркурио|Джед Меркуріо
+Jeff Bridges|Джефф Бриджес|Джефф Бріджес
+Jeff Daniels|Джефф Дэниелс|Джефф Деніелс
+Jeff Garlin|Джефф Гарлин|Джефф Гарлін
+Jeff Goldblum|Джефф Голдблюм|Джефф Голдблюм
+Jeffrey Wright|Джеффри Райт|Джеффрі Райт
+Jemaine Clement|Джемейн Клемент|Джемейн Клемент
+Jena Malone|Джена Мэлоун|Джена Мелоун
+Jenna Ortega|Дженна Ортега|Дженна Ортега
+Jennifer Aniston|Дженнифер Энистон|Дженніфер Еністон
+Jennifer Carpenter|Дженнифер Карпентер|Дженніфер Карпентер
+Jennifer Connelly|Дженнифер Коннелли|Дженніфер Коннеллі
+Jennifer Coolidge|Дженнифер Кулидж|Дженніфер Кулідж
+Jennifer Garner|Дженнифер Гарнер|Дженніфер Гарнер
+Jennifer Grey|Дженнифер Грей|Дженніфер Грей
+Jennifer Jason Leigh|Дженнифер Джейсон Ли|Дженніфер Джейсон Лі
+Jennifer Lawrence|Дженнифер Лоуренс|Дженніфер Лоуренс
+Jennifer Saunders|Дженнифер Сондерс|Дженніфер Сондерс
+Jensen Ackles|Дженсен Эклс|Дженсен Еклс
+Jeremy Allen White|Джереми Аллен Уайт|Джеремі Аллен Вайт
+Jeremy Irons|Джереми Айронс|Джеремі Айронс
+Jeremy Renner|Джереми Реннер|Джеремі Реннер
+Jeremy Strong|Джереми Стронг|Джеремі Стронг
+Jerry Orbach|Джерри Орбак|Джеррі Орбак
+Jerry Seinfeld|Джерри Сайнфелд|Джеррі Сайнфелд
+Jerry Zucker|Джерри Цукер|Джеррі Цукер
+Jesse Armstrong|Джесси Армстронг|Джессі Армстронг
+Jesse Eisenberg|Джесси Айзенберг|Джессі Айзенберг
+Jessica Alba|Джессика Альба|Джессіка Альба
+Jessica Biel|Джессика Бил|Джессіка Біл
+Jessica Chastain|Джессика Честейн|Джессіка Честейн
+Jessica Gunning|Джессика Ганнинг|Джессіка Ганнінг
+Jessica Walter|Джессика Уолтер|Джессіка Волтер
+Jet Li|Джет Ли|Джет Лі
+Jharrel Jerome|Джаррел Джером|Джаррел Джером
+Jim Broadbent|Джим Бродбент|Джим Бродбент
+Jim Carrey|Джим Керри|Джим Керрі
+Jim Caviezel|Джим Кэвизел|Джим Кевізел
+Jim Parsons|Джим Парсонс|Джим Парсонс
+Jim Sheridan|Джим Шеридан|Джим Шерідан
+Joan Allen|Джоан Аллен|Джоан Аллен
+Joan Cusack|Джоан Кьюсак|Джоан К’юсак
+Joanna Cassidy|Джоанна Кэссиди|Джоанна Кессіді
+Joaquim Dos Santos|Жоаким Дос Сантос|Жоакім Дос Сантос
+Joaquin Phoenix|Хоакин Феникс|Хоакін Фенікс
+Jodie Foster|Джоди Фостер|Джоді Фостер
+Jodie Whittaker|Джоди Уиттакер|Джоді Віттакер
+Joe Johnston|Джо Джонстон|Джо Джонстон
+Joe Pantoliano|Джо Пантолиано|Джо Пантоліано
+Joe Penhall|Джо Пенхолл|Джо Пенголл
+Joe Pesci|Джо Пеши|Джо Пеші
+Joe Russo|Джо Руссо|Джо Руссо
+Joe Wright|Джо Райт|Джо Райт
+Joel Coen|Джоэл Коэн|Джоел Коен
+Joel Edgerton|Джоэл Эдгертон|Джоел Еджертон
+Joel Kinnaman|Юэль Киннаман|Юель Кіннаман
+Joel McHale|Джоэл Макхейл|Джоел Макгейл
+Joel Surnow|Джоэл Сурноу|Джоел Сурноу
+Joelle Carter|Джоэль Картер|Джоель Картер
+John Billingsley|Джон Биллингсли|Джон Біллінгслі
+John C. McGinley|Джон К. Макгинли|Джон К. Макгінлі
+John C. Reilly|Джон К. Райли|Джон К. Райлі
+John Carpenter|Джон Карпентер|Джон Карпентер
+John Cusack|Джон Кьюсак|Джон К’юсак
+John DiMaggio|Джон Ди Маджо|Джон Ді Маджо
+John Goodman|Джон Гудмен|Джон Гудмен
+John Hoffman|Джон Хоффман|Джон Гоффман
+John Hurt|Джон Хёрт|Джон Герт
+John Krasinski|Джон Красински|Джон Красінскі
+John Lasseter|Джон Лассетер|Джон Лассетер
+John Leguizamo|Джон Легуизамо|Джон Легуізамо
+John Linson|Джон Линсон|Джон Лінсон
+John Malkovich|Джон Малкович|Джон Малкович
+John McTiernan|Джон Мактирнан|Джон Мактірнан
+John Milius|Джон Милиус|Джон Міліус
+John Musker|Джон Маскер|Джон Маскер
+John Noble|Джон Ноубл|Джон Нобл
+John Requa|Джон Рекуа|Джон Рекуа
+John Slattery|Джон Слэттери|Джон Слеттері
+John Stevenson|Джон Стивенсон|Джон Стівенсон
+John Travolta|Джон Траволта|Джон Траволта
+John Turturro|Джон Туртурро|Джон Туртурро
+John Wells|Джон Уэллс|Джон Веллс
+John Woo|Джон Ву|Джон Ву
+Johnny Depp|Джонни Депп|Джонні Депп
+Johnny Flynn|Джонни Флинн|Джонні Флінн
+Johnny Galecki|Джонни Галэки|Джонні Галекі
+Jon Bernthal|Джон Бернтал|Джон Бернтал
+Jon Favreau|Джон Фавро|Джон Фавро
+Jon Hamm|Джон Хэмм|Джон Гемм
+Jon Hurwitz|Джон Гурвиц|Джон Гурвіц
+Jon Seda|Джон Седа|Джон Седа
+Jon Watts|Джон Уоттс|Джон Воттс
+Jonah Hill|Джона Хилл|Джона Гілл
+Jonathan Bailey|Джонатан Бейли|Джонатан Бейлі
+Jonathan Banks|Джонатан Бэнкс|Джонатан Бенкс
+Jonathan Dayton|Джонатан Дэйтон|Джонатан Дейтон
+Jonathan Demme|Джонатан Демме|Джонатан Демме
+Jonathan Frakes|Джонатан Фрейкс|Джонатан Фрейкс
+Jonathan Glassner|Джонатан Гласснер|Джонатан Гласснер
+Jonathan Groff|Джонатан Грофф|Джонатан Грофф
+Jonathan Nolan|Джонатан Нолан|Джонатан Нолан
+Jonathan Pryce|Джонатан Прайс|Джонатан Прайс
+Jonathan Taylor Thomas|Джонатан Тейлор Томас|Джонатан Тейлор Томас
+Jonny Lee Miller|Джонни Ли Миллер|Джонні Лі Міллер
+Jordan Nagai|Джордан Нагай|Джордан Нагай
+Jordan Peele|Джордан Пил|Джордан Піл
+Jose Coronado|Хосе Коронадо|Хосе Коронадо
+Joseph Gordon-Levitt|Джозеф Гордон-Левитт|Джозеф Гордон-Левітт
+Joseph Kosinski|Джозеф Косински|Джозеф Косінскі
+Joseph Mazzello|Джозеф Маццелло|Джозеф Маццелло
+Josh Brolin|Джош Бролин|Джош Бролін
+Josh Hartnett|Джош Хартнетт|Джош Гартнетт
+Josh Heald|Джош Хилд|Джош Гілд
+Josh Radnor|Джош Рэднор|Джош Реднор
+Joshua Jackson|Джошуа Джексон|Джошуа Джексон
+Joss Whedon|Джосс Уидон|Джосс Відон
+Juan José Campanella|Хуан Хосе Кампанелья|Хуан Хосе Кампанелья
+Jude Law|Джуд Лоу|Джуд Лоу
+Judi Dench|Джуди Денч|Джуді Денч
+Julia Garner|Джулия Гарнер|Джулія Гарнер
+Julia Louis-Dreyfus|Джулия Луи-Дрейфус|Джулія Луї-Дрейфус
+Julia Roberts|Джулия Робертс|Джулія Робертс
+Julia Stiles|Джулия Стайлз|Джулія Стайлз
+Julian Fellowes|Джулиан Феллоуз|Джуліан Феллоуз
+Julianne Moore|Джулианна Мур|Джуліанна Мур
+Julianne Nicholson|Джулианна Николсон|Джуліанна Ніколсон
+Julie Delpy|Жюли Дельпи|Жулі Дельпі
+Julie Kavner|Джули Кавнер|Джулі Кавнер
+Julie Walters|Джули Уолтерс|Джулі Волтерс
+Juliette Lewis|Джульетт Льюис|Джульєтт Льюїс
+Jun Fukuyama|Дзюн Фукуяма|Джюн Фукуяма
+Jung Yu-mi|Чон Юми|Чон Юмі
+Junko Iwao|Дзюнко Ивао|Джюнко Івао
+Juno Temple|Джуно Темпл|Джуно Темпл
+Justin K. Thompson|Джастин Томпсон|Джастін Томпсон
+Justin Marks|Джастин Маркс|Джастін Маркс
+Justin Roiland|Джастин Ройланд|Джастін Ройланд
+Justin Timberlake|Джастин Тимберлейк|Джастін Тімберлейк
+Jürgen Prochnow|Юрген Прохнов|Юрген Прохнов
+Kaitlyn Dever|Кейтлин Дивер|Кейтлін Дівер
+Kaito Ishikawa|Кайто Исикава|Кайто Ішікава
+Kaley Cuoco|Кейли Куоко|Кейлі Куоко
+Kana Hanazawa|Кана Ханадзава|Кана Ханадзава
+Kana Ichinose|Кана Итиносэ|Кана Ічіносе
+Kanehito Yamada|Канэхито Ямада|Канехіто Ямада
+Kang Hye-jung|Кан Хеджон|Кан Хеджон
+Kappei Yamaguchi|Каппэй Ямагути|Каппей Ямагучі
+Karen Allen|Карен Аллен|Карен Аллен
+Karl Urban|Карл Урбан|Карл Урбан
+Karolina Wydra|Каролина Выдра|Кароліна Видра
+Kate Ashfield|Кейт Эшфилд|Кейт Ешфілд
+Kate Winslet|Кейт Уинслет|Кейт Вінслет
+Katee Sackhoff|Кэти Сакхофф|Кеті Сакгофф
+Katey Sagal|Кэти Сагал|Кеті Сагал
+Katherine Helmond|Кэтрин Хелмонд|Кетрін Гелмонд
+Katherine LaNasa|Кэтрин Ланаса|Кетрін Ланаса
+Katherine Parkinson|Кэтрин Паркинсон|Кетрін Паркінсон
+Katheryn Winnick|Кэтрин Винник|Кетрін Винник
+Kathy Bates|Кэти Бейтс|Кеті Бейтс
+Katsuhiro Otomo|Кацухиро Отомо|Кацухіро Отомо
+Kayvan Novak|Кайван Новак|Кайван Новак
+Kazunari Ninomiya|Кадзунари Ниномия|Кадзунарі Ніномія
+Ke Huy Quan|Ке Хюи Куан|Ке Гюї Куан
+Keanu Reeves|Киану Ривз|Кіану Рівз
+Keira Knightley|Кира Найтли|Кіра Найтлі
+Keith David|Кит Дэвид|Кіт Девід
+Kelly Macdonald|Келли Макдональд|Келлі Макдональд
+Kelly Reilly|Келли Райлли|Келлі Райллі
+Kemp Powers|Кемп Пауэрс|Кемп Паверс
+Ken Watanabe|Кэн Ватанабэ|Кен Ватанабе
+Kenneth Lonergan|Кеннет Лонерган|Кеннет Лонерган
+Kensho Ono|Кэнсё Оно|Кеншьо Оно
+Kevin Alejandro|Кевин Алехандро|Кевін Алехандро
+Kevin Bacon|Кевин Бейкон|Кевін Бейкон
+Kevin Costner|Кевин Костнер|Кевін Костнер
+Kevin McKidd|Кевин Маккидд|Кевін Маккідд
+Kevin Spacey|Кевин Спейси|Кевін Спейсі
+Kiefer Sutherland|Кифер Сазерленд|Кіфер Сазерленд
+Kim Bodnia|Ким Бодния|Кім Бодніа
+Kim Min-hee|Ким Минхи|Кім Мінхі
+Kim Roe-ha|Ким Рвеха|Кім Рвеха
+Kim Sang-kyung|Ким Санггён|Кім Санггьон
+Kim Su-an|Ким Суан|Кім Суан
+Kim Tae-ri|Ким Тхэри|Кім Тхері
+Kirk Wise|Кирк Уайз|Кірк Вайз
+Kirsten Dunst|Кирстен Данст|Кірстен Данст
+Kit Connor|Кит Коннор|Кіт Коннор
+Kit Harington|Кит Харингтон|Кіт Герінгтон
+Klaus Wennemann|Клаус Веннеманн|Клаус Веннеманн
+Koichi Yamadera|Коити Ямадэра|Коїчі Ямадера
+Koyoharu Gotouge|Коёхару Готогэ|Койохару Готоге
+Kristen Schaal|Кристен Шаал|Крістен Шаал
+Kristen Wiig|Кристен Уиг|Крістен Віг
+Kristin Scott Thomas|Кристин Скотт Томас|Крістін Скотт Томас
+Krys Marshall|Крис Маршалл|Кріс Маршалл
+Kurt Russell|Курт Рассел|Курт Рассел
+Kurt Sutter|Курт Саттер|Курт Саттер
+Kurt Wimmer|Курт Уиммер|Курт Віммер
+Kyle Chandler|Кайл Чендлер|Кайл Чендлер
+Kyle MacLachlan|Кайл Маклахлен|Кайл Маклаклен
+Kátia Lund|Катя Лунд|Катя Лунд
+Kåre Hedebrant|Коре Хедебрант|Коре Гедебрант
+Lana Wachowski|Лана Вачовски|Лана Вачовскі
+Lance Reddick|Лэнс Реддик|Ленс Реддік
+Larry David|Ларри Дэвид|Ларрі Девід
+Lars von Trier|Ларс фон Триер|Ларс фон Трієр
+Lasse Hallström|Лассе Халльстрём|Лассе Гальстрем
+Laura Dern|Лора Дерн|Лора Дерн
+Laura Harring|Лаура Хэрринг|Лаура Геррінг
+Laura Linney|Лора Линни|Лора Лінні
+Lauren Bacall|Лорен Бэколл|Лорен Беколл
+Lauren Graham|Лорен Грэм|Лорен Грем
+Lauren Holly|Лорен Холли|Лорен Голлі
+Lauren LeFranc|Лорен Лефранк|Лорен Лефранк
+Laurence Fishburne|Лоренс Фишбёрн|Лоренс Фішберн
+Lea Thompson|Лиа Томпсон|Ліа Томпсон
+Leandro Firmino|Леандру Фирмину|Леандру Фірміну
+Lee Byung-hun|Ли Бёнхон|Лі Бьонхон
+Lee Jung-jae|Ли Джонджэ|Лі Джондже
+Lee Sun-kyun|Ли Сонгюн|Лі Сонгюн
+Lee Unkrich|Ли Анкрич|Лі Анкрич
+Leila Hatami|Лейла Хатами|Лейла Хатамі
+Lena Headey|Лина Хиди|Ліна Гіді
+Lenny Abrahamson|Ленни Абрахамсон|Ленні Абрагамсон
+Leonardo DiCaprio|Леонардо Ди Каприо|Леонардо Ді Капріо
+Liam Neeson|Лиам Нисон|Ліам Нісон
+Lili Taylor|Лили Тейлор|Лілі Тейлор
+Lilly Wachowski|Лилли Вачовски|Ліллі Вачовскі
+Lily James|Лили Джеймс|Лілі Джеймс
+Lina Leandersson|Лина Леандерссон|Ліна Леандерссон
+Linda Cardellini|Линда Карделлини|Лінда Карделліні
+Linda Fiorentino|Линда Фиорентино|Лінда Фіорентіно
+Linda Hamilton|Линда Хэмилтон|Лінда Гамільтон
+Linda Larkin|Линда Ларкин|Лінда Ларкін
+Linwood Boomer|Линвуд Бумер|Лінвуд Бумер
+Lisa Joy|Лиза Джой|Ліза Джой
+Lisa McGee|Лиза Макги|Ліза Макгі
+Lisa Vicari|Лиза Викари|Ліза Вікарі
+Logan Lerman|Логан Лерман|Логан Лерман
+Lorraine Bracco|Лоррейн Бракко|Лоррейн Бракко
+Lou Romano|Лу Романо|Лу Романо
+Louis Hofmann|Луис Хофманн|Луїс Гофманн
+Louis Leterrier|Луи Летерье|Луї Летер’є
+Lubna Azabal|Любна Азабаль|Любна Азабаль
+Luc Besson|Люк Бессон|Люк Бессон
+Lucy Boynton|Люси Бойнтон|Люсі Бойнтон
+Lucy Liu|Люси Лью|Люсі Лью
+Ludivine Sagnier|Людивин Санье|Людівін Саньє
+Luke Bracey|Люк Брейси|Люк Брейсі
+Lupita Nyong'o|Лупита Нионго|Лупіта Ніонго
+Lynn Hung|Линн Хунг|Лінн Хунг
+M. Night Shyamalan|М. Найт Шьямалан|М. Найт Ш’ямалан
+Macaulay Culkin|Маколей Калкин|Маколей Калкін
+Madeleine Stowe|Мадлен Стоу|Меделін Стоу
+Mads Mikkelsen|Мадс Миккельсен|Мадс Міккельсен
+Mae Whitman|Мэй Уитман|Мей Вітман
+Maggie Cheung|Мэгги Чун|Меггі Чун
+Maggie Grace|Мэгги Грейс|Меггі Грейс
+Maggie Smith|Мэгги Смит|Меггі Сміт
+Magnus Millang|Магнус Милланг|Магнус Мілланг
+Mahershala Ali|Махершала Али|Магершала Алі
+Makoto Furukawa|Макото Фурукава|Макото Фурукава
+Makoto Shinkai|Макото Синкай|Макото Шінкай
+Makoto Yukimura|Макото Юкимура|Макото Юкімура
+Mamiko Noto|Мамико Ното|Маміко Ното
+Mamoru Miyano|Мамору Мияно|Мамору Міяно
+Mamoru Oshii|Мамору Осии|Мамору Осії
+Mandy Moore|Мэнди Мур|Менді Мур
+Mandy Patinkin|Мэнди Патинкин|Менді Патінкін
+Marc Anthony|Марк Энтони|Марк Ентоні
+Marc Webb|Марк Уэбб|Марк Вебб
+Marcia Gay Harden|Марша Гей Харден|Марша Гей Гарден
+Marco Giallini|Марко Джаллини|Марко Джалліні
+Marco Leonardi|Марко Леонарди|Марко Леонарді
+Margot Robbie|Марго Робби|Марго Роббі
+Mari Natsuki|Мари Нацуки|Марі Нацукі
+Maria Sten|Мария Стен|Марія Стен
+Maribel Verdú|Марибель Верду|Марібель Верду
+Marina Inoue|Марина Иноуэ|Маріна Іноуе
+Mario Casas|Марио Касас|Маріо Касас
+Marion Cotillard|Марион Котийяр|Маріон Котіяр
+Marisa Tomei|Мариса Томей|Маріса Томей
+Mariya Ise|Мария Исэ|Марія Ісе
+Mark Fergus|Марк Фергус|Марк Фергус
+Mark Frost|Марк Фрост|Марк Фрост
+Mark Gatiss|Марк Гэтисс|Марк Гетісс
+Mark Hamill|Марк Хэмилл|Марк Гемілл
+Mark Herman|Марк Херман|Марк Герман
+Mark Osborne|Марк Осборн|Марк Осборн
+Mark Ruffalo|Марк Руффало|Марк Руффало
+Mark Rylance|Марк Райлэнс|Марк Райленс
+Mark Wahlberg|Марк Уолберг|Марк Волберг
+Mark Williams|Марк Уильямс|Марк Вільямс
+Marta Kauffman|Марта Кауффман|Марта Кауффман
+Marti Noxon|Марти Ноксон|Марті Ноксон
+Martin Brest|Мартин Брест|Мартін Брест
+Martin Campbell|Мартин Кэмпбелл|Мартін Кемпбелл
+Martin Compston|Мартин Компстон|Мартін Компстон
+Martin Freeman|Мартин Фримен|Мартін Фріман
+Martin Henderson|Мартин Хендерсон|Мартін Гендерсон
+Martin McDonagh|Мартин Макдона|Мартін Макдона
+Martin Scorsese|Мартин Скорсезе|Мартін Скорсезе
+Martin Short|Мартин Шорт|Мартін Шорт
+Martina Gedeck|Мартина Гедек|Мартіна Гедек
+Mary Gibbs|Мэри Гиббс|Мері Гіббс
+Mary Harron|Мэри Хэррон|Мері Геррон
+Mary Lynn Rajskub|Мэри Линн Райскаб|Мері Лінн Райскаб
+Mary McDonnell|Мэри Макдоннелл|Мері Макдоннелл
+María Marull|Мария Марулл|Марія Марулл
+Masi Oka|Маси Ока|Масі Ока
+Mathieu Kassovitz|Матьё Кассовиц|Матьє Кассовіц
+Matt Berry|Мэтт Берри|Метт Беррі
+Matt Damon|Мэтт Деймон|Метт Деймон
+Matt Duffer|Мэтт Даффер|Метт Даффер
+Matt Groening|Мэтт Грейнинг|Метт Грейнінг
+Matt Smith|Мэтт Смит|Метт Сміт
+Matt Stone|Мэтт Стоун|Метт Стоун
+Matt Wolpert|Мэтт Уолперт|Метт Волперт
+Matthew Broderick|Мэттью Бродерик|Меттью Бродерік
+Matthew Fox|Мэттью Фокс|Меттью Фокс
+Matthew Goode|Мэттью Гуд|Меттью Гуд
+Matthew Macfadyen|Мэттью Макфэдьен|Меттью Макфедьєн
+Matthew McConaughey|Мэттью Макконахи|Меттью Макконагі
+Matthew Modine|Мэттью Модайн|Меттью Модайн
+Matthew Perry|Мэттью Перри|Меттью Перрі
+Matthew Vaughn|Мэттью Вон|Меттью Вон
+Matthew Weiner|Мэттью Вайнер|Меттью Вайнер
+Max Martini|Макс Мартини|Макс Мартіні
+Maxim Gaudette|Максим Годетт|Максим Годетт
+Maya Erskine|Майя Эрскин|Майя Ерскін
+Meat Loaf|Мит Лоуф|Міт Лоуф
+Meghan Markle|Меган Маркл|Меган Маркл
+Megumi Han|Мэгуми Хан|Мегумі Хан
+Megumi Hayashibara|Мэгуми Хаясибара|Мегумі Хаяшібара
+Mel Gibson|Мел Гибсон|Мел Гібсон
+Melissa Benoist|Мелисса Бенойст|Мелісса Бенойст
+Melissa McCarthy|Мелисса Маккарти|Мелісса Маккарті
+Melora Walters|Мелора Уолтерс|Мелора Волтерс
+Merritt Wever|Мерритт Уивер|Мерріт Вівер
+Meryl Streep|Мерил Стрип|Меріл Стріп
+Michael Bay|Майкл Бэй|Майкл Бей
+Michael Biehn|Майкл Бин|Майкл Бін
+Michael C. Hall|Майкл Си Холл|Майкл Сі Голл
+Michael Caine|Майкл Кейн|Майкл Кейн
+Michael Chiklis|Майкл Чиклис|Майкл Чикліс
+Michael Clarke Duncan|Майкл Кларк Дункан|Майкл Кларк Данкан
+Michael Dante DiMartino|Майкл Данте Димартино|Майкл Данте Дімартіно
+Michael Douglas|Майкл Дуглас|Майкл Дуглас
+Michael Emerson|Майкл Эмерсон|Майкл Емерсон
+Michael Fassbender|Майкл Фассбендер|Майкл Фассбендер
+Michael Green|Майкл Грин|Майкл Грін
+Michael Hirst|Майкл Хёрст|Майкл Герст
+Michael J. Fox|Майкл Джей Фокс|Майкл Джей Фокс
+Michael Keaton|Майкл Китон|Майкл Кітон
+Michael Madsen|Майкл Мэдсен|Майкл Медсен
+Michael Mann|Майкл Манн|Майкл Манн
+Michael Nyqvist|Микаэль Нюквист|Мікаель Нюквіст
+Michael Ontkean|Майкл Онткин|Майкл Онткін
+Michael Rapaport|Майкл Рапапорт|Майкл Рапапорт
+Michael Schur|Майкл Шур|Майкл Шур
+Michael Shanks|Майкл Шэнкс|Майкл Шенкс
+Michael Shannon|Майкл Шеннон|Майкл Шеннон
+Michael Spierig|Майкл Спириг|Майкл Спіріг
+Michel Gondry|Мишель Гондри|Мішель Гондрі
+Michelle Dockery|Мишель Докери|Мішель Докері
+Michelle Monaghan|Мишель Монаган|Мішель Монаган
+Michelle Pfeiffer|Мишель Пфайффер|Мішель Пфайффер
+Michelle Williams|Мишель Уильямс|Мішель Вільямс
+Michelle Yeoh|Мишель Йео|Мішель Єо
+Michiel Huisman|Михиль Хёйсман|Міхіл Гейсман
+Mickey Rourke|Микки Рурк|Міккі Рурк
+Mike Flanagan|Майк Флэнаган|Майк Фленаган
+Mike Myers|Майк Майерс|Майк Маєрс
+Mike Newell|Майк Ньюэлл|Майк Ньюелл
+Mike White|Майк Уайт|Майк Вайт
+Mila Kunis|Мила Кунис|Міла Куніс
+Miles Millar|Майлз Миллар|Майлз Міллар
+Miles Teller|Майлз Теллер|Майлз Теллер
+Milla Jovovich|Милла Йовович|Мілла Йовович
+Millie Bobby Brown|Милли Бобби Браун|Міллі Боббі Браун
+Milo Ventimiglia|Майло Вентимилья|Майло Вентімілья
+Miloš Forman|Милош Форман|Мілош Форман
+Ming-Na Wen|Минг-На Вен|Мінг-На Вен
+Misha Collins|Миша Коллинз|Міша Коллінз
+Mitch Pileggi|Митч Пиледжи|Мітч Піледжі
+Mitchell Hurwitz|Митчелл Хурвиц|Мітчелл Гурвіц
+Mitsuo Iwata|Мицуо Ивата|Міцуо Івата
+Miyu Irino|Мию Ирино|Мію Іріно
+Miyuki Sawashiro|Миюки Савасиро|Міюкі Савашіро
+Molly Parker|Молли Паркер|Моллі Паркер
+Mone Kamishiraishi|Монэ Камисираиси|Моне Камішіраїші
+Monica Potter|Моника Поттер|Моніка Поттер
+Morena Baccarin|Морена Баккарин|Морена Баккарін
+Morgan Freeman|Морган Фримен|Морган Фрімен
+Morten Tyldum|Мортен Тильдум|Мортен Тільдум
+Murray Bartlett|Мюррей Бартлетт|Мюррей Бартлетт
+Mélanie Laurent|Мелани Лоран|Мелані Лоран
+Mélissa Désormeaux-Poulin|Мелисса Дезормо-Пулен|Мелісса Дезормо-Пулен
+Nadine Labaki|Надин Лабаки|Надін Лабакі
+Nancy Cartwright|Нэнси Картрайт|Ненсі Картрайт
+Nancy Fish|Нэнси Фиш|Ненсі Фіш
+Naoki Urasawa|Наоки Урасава|Наокі Урасава
+Naoko Yamada|Наоко Ямада|Наоко Ямада
+Naomi Watts|Наоми Уоттс|Наомі Воттс
+Naomie Harris|Наоми Харрис|Наомі Гарріс
+Naoya Uchida|Наоя Утида|Наоя Учіда
+Natalie Portman|Натали Портман|Наталі Портман
+Natasia Demetriou|Натасия Деметриу|Натасія Деметріу
+Nathalie Boltt|Натали Болтт|Наталі Болтт
+Nathan Fillion|Нейтан Филлион|Нейтан Філліон
+Nathan Greno|Нейтан Грено|Нейтан Грено
+Natsuki Hanae|Нацуки Ханаэ|Нацукі Ханае
+Nava Mau|Нава Мау|Нава Мау
+Ncuti Gatwa|Шути Гатва|Шуті Гатва
+Ned Beatty|Нед Битти|Нед Бітті
+Neil Burger|Нил Бёргер|Ніл Бергер
+Neil Druckmann|Нил Дракманн|Ніл Дракманн
+Neil Patrick Harris|Нил Патрик Харрис|Ніл Патрік Гарріс
+Neill Blomkamp|Нил Бломкамп|Ніл Бломкамп
+Nic Pizzolatto|Ник Пиццолатто|Нік Піццолатто
+Nicholas Brendon|Николас Брендон|Ніколас Брендон
+Nicholas Hoult|Николас Холт|Ніколас Голт
+Nick Cassavetes|Ник Кассаветис|Нік Кассаветіс
+Nick Frost|Ник Фрост|Нік Фрост
+Nick Moran|Ник Моран|Нік Моран
+Nick Nolte|Ник Нолти|Нік Нолті
+Nick Offerman|Ник Офферман|Нік Офферман
+Nick Santora|Ник Сантора|Нік Сантора
+Nicola Coughlan|Никола Коклан|Нікола Коглан
+Nicolas Cage|Николас Кейдж|Ніколас Кейдж
+Nicolas Winding Refn|Николас Виндинг Рефн|Ніколас Віндінг Рефн
+Nicole Kidman|Николь Кидман|Ніколь Кідман
+Nicoletta Braschi|Николетта Браски|Ніколетта Браскі
+Niecy Nash|Ниси Нэш|Нісі Неш
+Nitesh Tiwari|Нитеш Тивари|Нітеш Тіварі
+Noah Baumbach|Ноа Баумбах|Ноа Баумбах
+Noah Emmerich|Ноа Эммерих|Ноа Еммеріх
+Noah Hawley|Ноа Хоули|Ноа Гоулі
+Noah Taylor|Ноа Тейлор|Ноа Тейлор
+Noah Wyle|Ноа Уайли|Ноа Вайлі
+Noriko Hidaka|Норико Хидака|Норіко Хідака
+Nozomu Sasaki|Нодзому Сасаки|Нодзому Сасакі
+ONE|ONE|ONE
+Octavia Spencer|Октавия Спенсер|Октавія Спенсер
+Olga Mironova|Ольга Миронова|Ольга Миронова
+Oliver Hirschbiegel|Оливер Хиршбигель|Олівер Гіршбігель
+Oliver Masucci|Оливер Мазуччи|Олівер Мазуччі
+Oliver Stone|Оливер Стоун|Олівер Стоун
+Olivia Colman|Оливия Колман|Олівія Колман
+Olivia Cooke|Оливия Кук|Олівія Кук
+Olivia Wilde|Оливия Уайлд|Олівія Вайлд
+Olivia Williams|Оливия Уильямс|Олівія Вільямс
+Olivier Nakache|Оливье Накаш|Олів’є Накаш
+Omar Epps|Омар Эппс|Омар Еппс
+Omar Sy|Омар Си|Омар Сі
+Oriol Paulo|Ориол Пауло|Оріол Пауло
+Orlando Bloom|Орландо Блум|Орландо Блум
+Oscar Isaac|Оскар Айзек|Оскар Айзек
+Owen Cooper|Оуэн Купер|Оуен Купер
+Owen Wilson|Оуэн Уилсон|Оуен Вілсон
+Pablo Rago|Пабло Раго|Пабло Раго
+Paige O'Hara|Пейдж О’Хара|Пейдж О’Гара
+Paolo Genovese|Паоло Дженовезе|Паоло Дженовезе
+Park Chan-wook|Пак Чхан Ук|Пак Чхан Ук
+Patricia Arquette|Патриция Аркетт|Патриція Аркетт
+Patricia Clarkson|Патрисия Кларксон|Патрисія Кларксон
+Patrick Ball|Патрик Болл|Патрік Болл
+Patrick J. Adams|Патрик Джей Адамс|Патрік Джей Адамс
+Patrick Stewart|Патрик Стюарт|Патрік Стюарт
+Patrick Swayze|Патрик Суэйзи|Патрік Свейзі
+Patrick Wilson|Патрик Уилсон|Патрік Вілсон
+Patton Oswalt|Пэттон Освальт|Паттон Освальт
+Paul Abbott|Пол Эбботт|Пол Ебботт
+Paul Anderson|Пол Андерсон|Пол Андерсон
+Paul Bettany|Пол Беттани|Пол Беттані
+Paul Dano|Пол Дано|Пол Дано
+Paul Freeman|Пол Фриман|Пол Фріман
+Paul Giamatti|Пол Джаматти|Пол Джаматті
+Paul Greengrass|Пол Гринграсс|Пол Грінграсс
+Paul McGuigan|Пол Макгиган|Пол Макгіган
+Paul Mescal|Пол Мескал|Пол Мескал
+Paul Newman|Пол Ньюман|Пол Ньюман
+Paul Scheuring|Пол Шойринг|Пол Шерінг
+Paul Thomas Anderson|Пол Томас Андерсон|Пол Томас Андерсон
+Paul Verhoeven|Пол Верховен|Пол Верговен
+Payman Maadi|Пейман Моаади|Пейман Моааді
+Pedro Alonso|Педро Алонсо|Педро Алонсо
+Pedro Pascal|Педро Паскаль|Педро Паскаль
+Penelope Ann Miller|Пенелопа Энн Миллер|Пенелопа Енн Міллер
+Penny Marshall|Пенни Маршалл|Пенні Маршалл
+Per Ragnar|Пер Рагнар|Пер Рагнар
+Pete Docter|Пит Доктер|Піт Доктер
+Pete Postlethwaite|Пит Постлетуэйт|Піт Постлетвейт
+Peter Claffey|Питер Клэффи|Пітер Клеффі
+Peter Dinklage|Питер Динклэйдж|Пітер Дінклейдж
+Peter Farrelly|Питер Фаррелли|Пітер Фарреллі
+Peter Gould|Питер Гулд|Пітер Гулд
+Peter Jackson|Питер Джексон|Пітер Джексон
+Peter Krause|Питер Краузе|Пітер Краузе
+Peter Morgan|Питер Морган|Пітер Морган
+Peter Ramsey|Питер Рэмси|Пітер Ремсі
+Peter Spierig|Питер Спириг|Пітер Спіріг
+Peter Weir|Питер Уир|Пітер Вір
+Phellipe Haagensen|Феллипе Хаагенсен|Фелліпе Гаагенсен
+Phil Lord|Фил Лорд|Філ Лорд
+Philip Seymour Hoffman|Филип Сеймур Хоффман|Філіп Сеймур Гоффман
+Philippe Noiret|Филипп Нуаре|Філіпп Нуаре
+Phoebe Waller-Bridge|Фиби Уоллер-Бридж|Фібі Воллер-Брідж
+Phyllis Smith|Филлис Смит|Філліс Сміт
+Pierre Coffin|Пьер Коффин|П’єр Коффен
+Pierre Morel|Пьер Морель|П’єр Морель
+Polly Walker|Полли Уокер|Поллі Вокер
+Quentin Tarantino|Квентин Тарантино|Квентін Тарантіно
+R. Lee Ermey|Р. Ли Эрмей|Р. Лі Ермей
+R. Madhavan|Р. Мадхаван|Р. Мадхаван
+R. Scott Gemmill|Р. Скотт Геммилл|Р. Скотт Гемміл
+Rachel Brosnahan|Рэйчел Броснахэн|Рейчел Броснаган
+Rachel Kondo|Рэйчел Кондо|Рейчел Кондо
+Rachel McAdams|Рэйчел Макадамс|Рейчел Макадамс
+Rachel Ticotin|Рэйчел Тикотин|Рейчел Тікотін
+Rachel Weisz|Рэйчел Вайс|Рейчел Вайс
+Rafał Jaki|Рафал Яки|Рафал Які
+Rainn Wilson|Рэйн Уилсон|Рейн Вілсон
+Rajkumar Hirani|Раджкумар Хирани|Раджкумар Хірані
+Ralph Fiennes|Рэйф Файнс|Рейф Файнс
+Ralph Macchio|Ральф Маччио|Ральф Маччіо
+Rami Malek|Рами Малек|Рамі Малек
+Raoul Max Trujillo|Рауль Макс Трухильо|Рауль Макс Трухільйо
+Raphael Bob-Waksberg|Рафаэль Боб-Ваксберг|Рафаель Боб-Ваксберг
+Rashida Jones|Рашида Джонс|Рашида Джонс
+Ray Liotta|Рэй Лиотта|Рей Ліотта
+Ray Romano|Рэй Романо|Рей Романо
+Ray Stevenson|Рэй Стивенсон|Рей Стівенсон
+Rebecca Ferguson|Ребекка Фергюсон|Ребекка Фергюсон
+Regina King|Реджина Кинг|Реджина Кінг
+Rene Russo|Рене Руссо|Рене Руссо
+Renée Zellweger|Рене Зеллвегер|Рене Зеллвегер
+Rhea Seehorn|Рэй Сихорн|Рей Сігорн
+Rhenzy Feliz|Рензи Фелиз|Рензі Феліс
+Rian Johnson|Райан Джонсон|Раян Джонсон
+Rica Matsumoto|Рика Мацумото|Ріка Мацумото
+Ricardo Darín|Рикардо Дарин|Рікардо Дарін
+Rich Moore|Рич Мур|Річ Мур
+Richard Armitage|Ричард Армитидж|Річард Армітедж
+Richard Ayoade|Ричард Айоади|Річард Айоаді
+Richard Crenna|Ричард Кренна|Річард Кренна
+Richard Curtis|Ричард Кёртис|Річард Кертіс
+Richard Dean Anderson|Ричард Дин Андерсон|Річард Дін Андерсон
+Richard Donner|Ричард Доннер|Річард Доннер
+Richard Farnsworth|Ричард Фарнсуорт|Річард Фарнсворт
+Richard Gadd|Ричард Гэдд|Річард Гедд
+Richard Gere|Ричард Гир|Річард Гір
+Richard Kelly|Ричард Келли|Річард Келлі
+Richard Kind|Ричард Кайнд|Річард Кайнд
+Richard Linklater|Ричард Линклейтер|Річард Лінклейтер
+Richard Price|Ричард Прайс|Річард Прайс
+Richard Schenkman|Ричард Шенкман|Річард Шенкман
+Ricky Gervais|Рики Джервейс|Рікі Джервейс
+Ridley Scott|Ридли Скотт|Рідлі Скотт
+Rie Kugimiya|Риэ Кугимия|Ріе Кугімія
+River Phoenix|Ривер Феникс|Рівер Фенікс
+Riz Ahmed|Риз Ахмед|Різ Ахмед
+Rob McElhenney|Роб Макэлхенни|Роб Макелгенні
+Rob Minkoff|Роб Минкофф|Роб Мінкофф
+Rob Reiner|Роб Райнер|Роб Райнер
+Robby Benson|Робби Бенсон|Роббі Бенсон
+Robert Cochran|Роберт Кокран|Роберт Кокран
+Robert De Niro|Роберт Де Ниро|Роберт Де Ніро
+Robert Downey Jr.|Роберт Дауни-младший|Роберт Дауні-молодший
+Robert Kirkman|Роберт Киркман|Роберт Кіркман
+Robert Knepper|Роберт Неппер|Роберт Неппер
+Robert Patrick|Роберт Патрик|Роберт Патрік
+Robert Rodriguez|Роберт Родригес|Роберт Родрігес
+Robert Sean Leonard|Роберт Шон Леонард|Роберт Шон Леонард
+Robert Zemeckis|Роберт Земекис|Роберт Земекіс
+Roberto Benigni|Роберто Бениньи|Роберто Беніньї
+Roberto Orci|Роберто Орси|Роберто Орсі
+Robin Tunney|Робин Танни|Робін Танні
+Robin Williams|Робин Уильямс|Робін Вільямс
+Robin Wright|Робин Райт|Робін Райт
+Rochelle Davis|Рошель Дэвис|Рошель Девіс
+Rodney Rothman|Родни Ротман|Родні Ротман
+Roger Allers|Роджер Аллерс|Роджер Аллерс
+Roman Griffin Davis|Роман Гриффин Дэвис|Роман Гріффін Девіс
+Roman Polanski|Роман Полански|Роман Поланський
+Romi Park|Роми Пак|Ромі Пак
+Ron Clements|Рон Клементс|Рон Клементс
+Ron Howard|Рон Ховард|Рон Говард
+Ron Livingston|Рон Ливингстон|Рон Лівінгстон
+Ron Perlman|Рон Перлман|Рон Перлман
+Ronald D. Moore|Рональд Д. Мур|Рональд Д. Мур
+Rooney Mara|Руни Мара|Руні Мара
+Rosamund Pike|Розамунд Пайк|Розамунд Пайк
+Rosario Dawson|Розарио Доусон|Розаріо Доусон
+Rosemarie DeWitt|Розмари Деуитт|Розмарі Девітт
+Ross Duffer|Росс Даффер|Росс Даффер
+Ruben Fleischer|Рубен Флейшер|Рубен Флейшер
+Rudy Youngblood|Руди Янгблад|Руді Янгблад
+Rufus|Рюфюс|Рюфюс
+Rumi Hiiragi|Руми Хиираги|Румі Хіїрагі
+Rupert Grint|Руперт Гринт|Руперт Грінт
+Russell Brand|Рассел Брэнд|Рассел Бренд
+Russell Crowe|Рассел Кроу|Рассел Кроу
+Russell T Davies|Расселл Ти Дэвис|Расселл Ті Девіс
+Rutger Hauer|Рутгер Хауэр|Рутгер Гауер
+Ruth Gemmell|Рут Геммелл|Рут Геммелл
+Ryan Condal|Райан Кондал|Раян Кондал
+Ryan Gosling|Райан Гослинг|Раян Гослінг
+Ryan Potter|Райан Поттер|Раян Поттер
+Ryan Reynolds|Райан Рейнольдс|Раян Рейнольдс
+Ryunosuke Kamiki|Рюноскэ Камики|Рюноске Камікі
+Sakshi Tanwar|Сакши Танвар|Сакші Танвар
+Sally Rooney|Салли Руни|Саллі Руні
+Sally Wainwright|Салли Уэйнрайт|Саллі Вейнрайт
+Salvatore Cascio|Сальваторе Кашо|Сальваторе Кашо
+Sam Elliott|Сэм Эллиотт|Сем Елліотт
+Sam Esmail|Сэм Эсмейл|Сем Есмейл
+Sam Heughan|Сэм Хьюэн|Сем Г’юен
+Sam Mendes|Сэм Мендес|Сем Мендес
+Sam Neill|Сэм Нилл|Сем Нілл
+Sam Rockwell|Сэм Рокуэлл|Сем Роквелл
+Sam Worthington|Сэм Уортингтон|Сем Вортінгтон
+Samantha Morton|Саманта Мортон|Саманта Мортон
+Samuel L. Jackson|Сэмюэл Л. Джексон|Семюел Л. Джексон
+Sandra Bullock|Сандра Буллок|Сандра Буллок
+Sandra Hüller|Сандра Хюллер|Сандра Гюллер
+Sandra Oh|Сандра О|Сандра О
+Sanjay Dutt|Санджай Датт|Санджай Датт
+Saoirse Ronan|Сирша Ронан|Сірша Ронан
+Saoirse-Monica Jackson|Сирша-Моника Джексон|Сірша-Моніка Джексон
+Saori Hayami|Саори Хаями|Саорі Хаямі
+Sarah Chalke|Сара Чок|Сара Чок
+Sarah Jane Morris|Сара Джейн Моррис|Сара Джейн Морріс
+Sarah Lancashire|Сара Ланкашир|Сара Ланкашир
+Sarah Michelle Gellar|Сара Мишель Геллар|Сара Мішель Геллар
+Sarah Polley|Сара Полли|Сара Поллі
+Sarah Silverman|Сара Сильверман|Сара Сільверман
+Sarah Snook|Сара Снук|Сара Снук
+Satoshi Kon|Сатоси Кон|Сатоші Кон
+Saïd Taghmaoui|Саид Тагмауи|Саїд Тагмауї
+Scarlett Johansson|Скарлетт Йоханссон|Скарлетт Йоганссон
+Scott Adsit|Скотт Эдсит|Скотт Едсіт
+Scott Frank|Скотт Фрэнк|Скотт Френк
+Scott Glenn|Скотт Гленн|Скотт Гленн
+Scott Weinger|Скотт Вагнер|Скотт Вагнер
+Sean Connery|Шон Коннери|Шон Коннері
+Sean Penn|Шон Пенн|Шон Пенн
+Sean Young|Шон Янг|Шон Янг
+Sebastian Koch|Себастьян Кох|Себастьян Кох
+Sela Ward|Сила Уорд|Села Ворд
+Selena Gomez|Селена Гомес|Селена Гомес
+Sergi López|Сержи Лопес|Сержі Лопес
+Sergio Leone|Серджо Леоне|Серджо Леоне
+Sergio Pablos|Серхио Паблос|Серхіо Паблос
+Shahab Hosseini|Шахаб Хоссейни|Шахаб Хоссейні
+Shameik Moore|Шамеик Мур|Шамеїк Мур
+Shane Black|Шейн Блэк|Шейн Блек
+Sharlto Copley|Шарлто Копли|Шарлто Коплі
+Sharman Joshi|Шарман Джоши|Шарман Джоші
+Sharon Stone|Шэрон Стоун|Шерон Стоун
+Shawn Ryan|Шон Райан|Шон Раян
+Shelley Duvall|Шелли Дюваль|Шеллі Дюваль
+Sheryl Lee|Шерил Ли|Шеріл Лі
+Shinichiro Miki|Синъитиро Мики|Шінічіро Мікі
+Shinichiro Watanabe|Синъитиро Ватанабэ|Шінічіро Ватанабе
+Sian Clifford|Шан Клиффорд|Шан Кліффорд
+Sigourney Weaver|Сигурни Уивер|Сігурні Вівер
+Simon Baker|Саймон Бейкер|Саймон Бейкер
+Simon Pegg|Саймон Пегг|Саймон Пегг
+Simon Yam|Саймон Ям|Саймон Ям
+Siobhan Finneran|Шивон Финнеран|Шивон Фіннеран
+Siobhan McSweeney|Шивон Максуини|Шивон Максвіні
+Sofia Coppola|София Коппола|Софія Коппола
+Sofia Helin|София Хелин|Софія Гелін
+Sofía Vergara|София Вергара|Софія Вергара
+Soledad Villamil|Соледад Вильямиль|Соледад Вільяміль
+Song Kang-ho|Сон Канхо|Сон Канхо
+Sonja Sohn|Соня Сон|Соня Сон
+Sophie Marceau|Софи Марсо|Софі Марсо
+Sophie Okonedo|Софи Оконедо|Софі Оконедо
+Spike Jonze|Спайк Джонз|Спайк Джонз
+Spike Lee|Спайк Ли|Спайк Лі
+Stanley Kubrick|Стэнли Кубрик|Стенлі Кубрик
+Stellan Skarsgård|Стеллан Скарсгард|Стеллан Скарсгард
+Stephen Chbosky|Стивен Чбоски|Стівен Чбоскі
+Stephen Daldry|Стивен Долдри|Стівен Долдрі
+Stephen Graham|Стивен Грэм|Стівен Грем
+Stephen Rea|Стивен Ри|Стівен Рі
+Sterling K. Brown|Стерлинг К. Браун|Стерлінг К. Браун
+Steve Buscemi|Стив Бушеми|Стів Бушемі
+Steve Carell|Стив Карелл|Стів Карелл
+Steve Martin|Стив Мартин|Стів Мартін
+Steve McQueen|Стив Маккуин|Стів Макквін
+Steven Bauer|Стивен Бауэр|Стівен Бауер
+Steven Knight|Стивен Найт|Стівен Найт
+Steven Levitan|Стивен Левитан|Стівен Левітан
+Steven Moffat|Стивен Моффат|Стівен Моффат
+Steven Molaro|Стивен Моларо|Стівен Моларо
+Steven Soderbergh|Стивен Содерберг|Стівен Содерберг
+Steven Spielberg|Стивен Спилберг|Стівен Спілберг
+Steven Strait|Стивен Стрейт|Стівен Стрейт
+Steven Yeun|Стивен Ян|Стівен Ян
+Steven Zaillian|Стивен Заиллян|Стівен Заіллян
+Sumi Shimamoto|Суми Симамото|Сумі Шімамото
+Suraj Sharma|Сурадж Шарма|Сурадж Шарма
+Susannah Grant|Сюзанна Грант|Сюзанна Грант
+Sylvester Stallone|Сильвестр Сталлоне|Сильвестр Сталлоне
+Taika Waititi|Тайка Вайтити|Тайка Вайтіті
+Takahiro Sakurai|Такахиро Сакураи|Такахіро Сакурай
+Takeshi Kaneshiro|Такэси Канэсиро|Такеші Канешіро
+Takeshi Obata|Такэси Обата|Такеші Обата
+Takuya Kimura|Такуя Кимура|Такуя Кімура
+Takuya Sato|Такуя Сато|Такуя Сато
+Taraji P. Henson|Тараджи П. Хенсон|Тараджі П. Генсон
+Taron Egerton|Тэрон Эджертон|Терон Еджертон
+Tate Taylor|Тейт Тейлор|Тейт Тейлор
+Tatsuya Gashûin|Тацуя Гасюин|Тацуя Гашюїн
+Taye Diggs|Тэй Диггз|Тей Діггз
+Taylor Hackford|Тейлор Хэкфорд|Тейлор Гекфорд
+Taylor Sheridan|Тейлор Шеридан|Тейлор Шерідан
+Ted Kotcheff|Тед Котчефф|Тед Котчефф
+Ted Levine|Тед Левин|Тед Левін
+Terence Winter|Теренс Уинтер|Теренс Вінтер
+Teri Hatcher|Тери Хэтчер|Тері Гетчер
+Terrence Howard|Терренс Ховард|Терренс Говард
+Terry Crews|Терри Крюс|Террі Крюс
+Terry George|Терри Джордж|Террі Джордж
+Terry Gilliam|Терри Гиллиам|Террі Гілліам
+Terry O'Quinn|Терри О’Куинн|Террі О’Квінн
+Thandiwe Newton|Тэнди Ньютон|Тенді Ньютон
+Theodore Melfi|Теодор Мелфи|Теодор Мелфі
+Thierry van Werveke|Тьерри ван Вервеке|Тьєррі ван Вервеке
+Thomas Bo Larsen|Томас Бо Ларсен|Томас Бо Ларсен
+Thomas Brodie-Sangster|Томас Броди-Сангстер|Томас Броді-Сангстер
+Thomas Jahn|Томас Ян|Томас Ян
+Thomas Kretschmann|Томас Кречман|Томас Кречманн
+Thomas Vinterberg|Томас Винтерберг|Томас Вінтерберг
+Thomasin McKenzie|Томасин Маккензи|Томасін Маккензі
+Thora Birch|Тора Бёрч|Тора Берч
+Thure Lindhardt|Туре Линдхардт|Туре Ліндгардт
+Til Schweiger|Тиль Швайгер|Тіль Швайгер
+Tilda Swinton|Тильда Суинтон|Тільда Свінтон
+Tim Allen|Тим Аллен|Тім Аллен
+Tim Burton|Тим Бёртон|Тім Бертон
+Tim Kang|Тим Канг|Тім Канг
+Tim McGraw|Тим Макгро|Тім Макгро
+Tim Miller|Тим Миллер|Тім Міллер
+Tim Robbins|Тим Роббинс|Тім Роббінс
+Tim Roth|Тим Рот|Тім Рот
+Timothy Olyphant|Тимоти Олифант|Тімоті Оліфант
+Timothée Chalamet|Тимоти Шаламе|Тімоті Шаламе
+Tina Fey|Тина Фей|Тіна Фей
+Tisca Chopra|Тиска Чопра|Тіска Чопра
+Tobey Maguire|Тоби Магуайр|Тобі Магвайр
+Tobias Menzies|Тобайас Мензис|Тобаяс Мензіс
+Todd Phillips|Тодд Филлипс|Тодд Філліпс
+Tom Basden|Том Басден|Том Басден
+Tom Berenger|Том Беренджер|Том Беренджер
+Tom Cruise|Том Круз|Том Круз
+Tom Hanks|Том Хэнкс|Том Генкс
+Tom Hardy|Том Харди|Том Гарді
+Tom Hiddleston|Том Хиддлстон|Том Гіддлстон
+Tom Holland|Том Холланд|Том Голланд
+Tom Hooper|Том Хупер|Том Гупер
+Tom Hulce|Том Халс|Том Галс
+Tom McCarthy|Том Маккарти|Том Маккарті
+Tom Sizemore|Том Сайзмор|Том Сайзмор
+Tomas Alfredson|Томас Альфредсон|Томас Альфредсон
+Tommy Lee Jones|Томми Ли Джонс|Томмі Лі Джонс
+Toni Collette|Тони Коллетт|Тоні Коллетт
+Tony Bancroft|Тони Бэнкрофт|Тоні Бенкрофт
+Tony Gilroy|Тони Гилрой|Тоні Гілрой
+Tony Kaye|Тони Кэй|Тоні Кей
+Tony Leung|Тони Люн Чу Вай|Тоні Люн Чу Вай
+Tony Revolori|Тони Револори|Тоні Револорі
+Tony Scott|Тони Скотт|Тоні Скотт
+Tony Shalhoub|Тони Шалуб|Тоні Шалуб
+Tony Todd|Тони Тодд|Тоні Тодд
+Travis Fimmel|Трэвис Фиммел|Тревіс Фіммел
+Travis Knight|Трэвис Найт|Тревіс Найт
+Traylor Howard|Трейлор Ховард|Трейлор Говард
+Trey Parker|Трей Паркер|Трей Паркер
+Tsugumi Ohba|Цугуми Оба|Цугумі Оба
+Tsukasa Abe|Цукаса Абэ|Цукаса Абе
+Tsutomu Tatsumi|Цутому Тацуми|Цутому Тацумі
+Tsuyoshi Ihara|Цуёси Ихара|Цуйоші Іхара
+Ty Burrell|Тай Баррелл|Тай Баррелл
+Ulrich Mühe|Ульрих Мюэ|Ульріх Мюе
+Uma Thurman|Ума Турман|Ума Турман
+Unsho Ishizuka|Унсё Исидзука|Уншьо Ішідзука
+Val Kilmer|Вэл Килмер|Вел Кілмер
+Valeria Golino|Валерия Голино|Валерія Голіно
+Valerie Faris|Валери Фэрис|Валері Феріс
+Vanessa Bauche|Ванесса Бауче|Ванесса Бауче
+Vera Farmiga|Вера Фармига|Віра Фарміга
+Vicky Jenson|Вики Дженсон|Вікі Дженсон
+Vicky McClure|Вики Макклюр|Вікі Макклюр
+Victoria Pedretti|Виктория Педретти|Вікторія Педретті
+Viggo Mortensen|Вигго Мортенсен|Вігго Мортенсен
+Vin Diesel|Вин Дизель|Він Дізель
+Vince Gilligan|Винс Гиллиган|Вінс Гілліган
+Vincent Cassel|Венсан Кассель|Венсан Кассель
+Vincent D'Onofrio|Винсент Д’Онофрио|Вінсент Д’Онофріо
+Ving Rhames|Винг Рэймс|Вінг Реймс
+Vinnie Jones|Винни Джонс|Вінні Джонс
+Viola Davis|Виола Дэвис|Віола Девіс
+Vivica A. Fox|Вивика А. Фокс|Вівіка А. Фокс
+Wagner Moura|Вагнер Моура|Вагнер Моура
+Walton Goggins|Уолтон Гоггинс|Волтон Гоггінс
+Wentworth Miller|Уэнтуорт Миллер|Вентворт Міллер
+Wes Anderson|Уэс Андерсон|Вес Андерсон
+Wes Chatham|Уэс Чэтэм|Вес Чатем
+Whoopi Goldberg|Вупи Голдберг|Вупі Голдберг
+Wi Ha-jun|Ви Хаджун|Ві Хаджун
+Wil Wheaton|Уил Уитон|Віл Вітон
+Wilford Brimley|Уилфорд Бримли|Вілфорд Брімлі
+Will Arnett|Уилл Арнетт|Вілл Арнетт
+Will Ferrell|Уилл Феррелл|Вілл Феррелл
+Will Poulter|Уилл Поултер|Вілл Поултер
+Will Smith|Уилл Смит|Вілл Сміт
+Willem Dafoe|Уиллем Дефо|Віллем Дефо
+William Atherton|Уильям Атертон|Вільям Атертон
+William H. Macy|Уильям Х. Мэйси|Вільям Г. Мейсі
+William Hurt|Уильям Хёрт|Вільям Герт
+William J. MacDonald|Уильям Дж. Макдональд|Вільям Дж. Макдональд
+William Zabka|Уильям Забка|Вільям Забка
+Wilson Yip|Уилсон Ип|Вілсон Іп
+Winona Ryder|Вайнона Райдер|Вайнона Райдер
+Wolfgang Petersen|Вольфганг Петерсен|Вольфганг Петерсен
+Wong Kar-wai|Вонг Карвай|Вонг Карвай
+Woody Allen|Вуди Аллен|Вуді Аллен
+Woody Harrelson|Вуди Харрельсон|Вуді Гаррельсон
+Wrenn Schmidt|Ренн Шмидт|Ренн Шмідт
+Xolo Maridueña|Шоло Маридуэнья|Шоло Марідуенья
+Yahya Abdul-Mateen II|Яхья Абдул-Матин II|Ях’я Абдул-Матін II
+Yeon Sang-ho|Ён Сан Хо|Йон Сан Хо
+Yoo Ji-tae|Ю Джитхэ|Ю Джітхе
+Yordanos Shiferaw|Йорданос Шиферау|Йорданос Шиферау
+Yorgos Lanthimos|Йоргос Лантимос|Йоргос Лантімос
+Yoshihiro Togashi|Ёсихиро Тогаси|Йошіхіро Тогаші
+Yui Ishikawa|Юи Исикава|Юї Ішікава
+Yukana|Юкана|Юкана
+Yuki Kaji|Юки Кадзи|Юкі Каджі
+Yuriko Ishida|Юрико Исида|Юріко Ішіда
+Yusuke Murata|Юсукэ Мурата|Юсуке Мурата
+Yuto Uemura|Юто Уэмура|Юто Уемура
+Yvonne Strahovski|Ивонн Страховски|Івонн Страховскі
+Yōji Matsuda|Ёдзи Мацуда|Йоджі Мацуда
+Yūko Tanaka|Юко Танака|Юко Танака
+Zach Braff|Зак Брафф|Зак Брафф
+Zach Galifianakis|Зак Галифианакис|Зак Галіфіанакіс
+Zach Tyler Eisen|Зак Тайлер Айзен|Зак Тайлер Айзен
+Zachary Levi|Закари Ливай|Закарі Лівай
+Zachary Quinto|Закари Куинто|Закарі Квінто
+Zack Snyder|Зак Снайдер|Зак Снайдер
+Zain Al Rafeea|Зейн Аль-Рафиа|Зейн Аль-Рафіа
+Zazie Beetz|Зази Битц|Зазі Бітц
+Zendaya|Зендея|Зендея
+Zhang Yimou|Чжан Имоу|Чжан Їмоу
+Zhang Ziyi|Чжан Цзыи|Чжан Цзиї
+Zoe Perry|Зои Перри|Зої Перрі
+Zoe Saldana|Зои Салдана|Зої Салдана
+Zooey Deschanel|Зоуи Дешанель|Зої Дешанель
+Álex Pina|Алекс Пина|Алекс Піна
+Álvaro Morte|Альваро Морте|Альваро Морте
+Éric Toledano|Эрик Толедано|Ерік Толедано
+Úrsula Corberó|Урсула Корберо|Урсула Корберо
+Ірина Мак|Ирина Мак|Ірина Мак
+Віктор Жданов|Виктор Жданов|Віктор Жданов
+Наталка Ворожбит|Наталка Ворожбит|Наталка Ворожбит
+Тарас Цимбалюк|Тарас Цымбалюк|Тарас Цимбалюк`.split('\n').map(q=>{const[o,r,u]=q.split('|');return[o,{ru:r,uk:u}]}));
+const nml=x=>x.split(', ').map(n=>NM.get(n)?.[L]||n).join(', ');
 const ALL=[...FM,...SM];let kind='f',F=FM;
 // ссылки для друзей ведут на ru.html и uk.html: там превью на нужном языке, дальше они сами открывают сайт
 const SITE='https://barsukr.github.io/filmy/',lnk=()=>SITE+(L==='ru'?'kino-ru':'kino');
@@ -1552,7 +3058,7 @@ const TF={
 uk:{rol:['режисер','актор','сценарист','автор'],gfind:'Знайти в Google',ctr:'Країна',ctr2:'Країни',adv:'Порадити другу',advs:'Порадити',askb:'Запитати друга, чи бачив',ansh:'Відповісти другу',adh:'Порадити другу',ash:'Запитати друга',mr:'Моя оцінка',lkq:k=>k==='s'?'Чим сподобався серіал':'Чим сподобався фільм',opt:"необов'язково",vdq:'Вам сподобалося?',vd:{g:'Так',m:'Так собі',b:'Ні'},vdt:{g:'сподобався',m:'так собі',b:'не сподобався'},pre:'Друг побачить:',kd:{f:'фільм',s:'серіал'},
 mrec:(k,t)=>`Раджу ${k} ${t}.`,mask:(k,t)=>`Хочу подивитися ${k} ${t}. Знаєш його? Сподобався?`,mans:(k,t,v)=>`Відповідаю про ${k} ${t}: ${v}.`,brec:(k,t)=>`Вам радять ${k} ${t}.`,bans:(k,t,v)=>`Відповідь друга про ${k} ${t}: ${v}.`,mrt:x=>`Оцінка: ${x} із 10.`,mlk:x=>`Сподобалося: ${x}.`,cpl:'Копіювати текст і посилання',cpd:'Скопійовано',etc:' та інше',
 mbw:(k,t)=>`Друг хоче подивитися ${k} ${t}.`,bask:'Ви бачили? Сподобалося? Нижче опис, щоб пригадати.',yes:'Так, відповісти',not:'Ще ні',big:'Постер на весь екран',
-lk:{a:'несподіваний фінал',b:'продуманий сюжет',c:'гра акторів',d:'живі герої',e:'тримає в напрузі',f:'гарна картинка',g:'музика',h:'гумор',i:'зворушує до сліз',j:'атмосфера',k:'змушує замислитися',l:'видовищність',m:'хочеться передивитися',n:'важко зупинитися'},films:'Фільми',shows:'Серіали',status:'Стан серіалу',whole:'Цілком',about:h=>`приблизно ${h} год`,tvm:'Дані й постери серіалів:',now:'Виходить зараз',ns1:n=>`Чекаємо ${n}-й сезон`,nsd:(n,d)=>`${n}-й сезон: ${d}`,nsp:(n,d)=>`${n}-й сезон виходить з ${d}`,since:'з',sez:['сезон','сезони','сезонів'],ser:['серія','серії','серій'],by:'по',sfx:'серіал',tmdb:'Постери надано TMDB.',sim:'Схожі зі списку',back:'Назад',onimdb:'Відкрити на IMDb',nd:'Увімкніть хоча б одне десятиліття.',how:'Як читати список',shs:'Поділитися',mvs:'Перенести',mv2:' позначки',filters:'Фільтри',reset:'Скинути',undo:'Скасувати',up:'Наверх',gone:(t,a)=>`«${t}»: змінено позначку «${a}»`,level:'Рівень',anyl:'Усі рівні',lv:{L:['Легенди','Легенда','Змінили кіно, їх знають усі, хочеться передивлятися'],M:["Обов'язково","Обов'язково",'Сильні фільми, які варто побачити хоча б раз'],G:['Чудові','Чудовий','Дуже хороші, але на любителя жанру'],E:['Хороші','Хороший','Легкі й захопливі: подивився і задоволений']},title:'Кіно на вечір',intro:"400 фільмів з 1980 року, які варто подивитися хоча б раз. Спочатку легенди, далі за рівнями. Число ліворуч — місце у списку, воно суб'єктивне. Число праворуч — оцінка глядачів на IMDb із 10, вона веде на сторінку фільму там. Натисніть на картку, щоб побачити подробиці.",share:'Поділитися «Хочу»',move:'Перенести позначки',search:'Назва, режисер, актор',genre:'Жанр',mood:'Настрій',years:'Роки',length:'Тривалість',sort:'Сортування',random:'Що подивитися сьогодні',addall:'Додати все в «Хочу»',closesel:'Закрити добірку',
+lk:{a:'несподіваний фінал',b:'продуманий сюжет',c:'гра акторів',d:'живі герої',e:'тримає в напрузі',f:'гарна картинка',g:'музика',h:'гумор',i:'зворушує до сліз',j:'атмосфера',k:'змушує замислитися',l:'видовищність',m:'хочеться передивитися',n:'важко зупинитися'},films:'Фільми',shows:'Серіали',status:'Стан серіалу',whole:'Цілком',about:h=>`приблизно ${h} год`,tvm:'Дані й постери серіалів:',now:'Виходить зараз',ns1:n=>`Чекаємо ${n}-й сезон`,nsd:(n,d)=>`${n}-й сезон: ${d}`,nsp:(n,d)=>`${n}-й сезон виходить з ${d}`,since:'з',sez:['сезон','сезони','сезонів'],ser:['серія','серії','серій'],by:'по',sfx:'серіал',tmdb:'Постери надано TMDB.',sim:'Схожі зі списку',back:'Назад',onimdb:'Відкрити на IMDb',nd:'Увімкніть хоча б одне десятиліття.',how:'Як читати',shs:'Поділитися',mvs:'Перенести',mv2:' позначки',filters:'Фільтри',reset:'Скинути',undo:'Скасувати',up:'Наверх',gone:(t,a)=>`«${t}»: змінено позначку «${a}»`,level:'Рівень',anyl:'Усі рівні',lv:{L:['Легенди','Легенда','Змінили кіно, їх знають усі, хочеться передивлятися'],M:["Обов'язково","Обов'язково",'Сильні фільми, які варто побачити хоча б раз'],G:['Чудові','Чудовий','Дуже хороші, але на любителя жанру'],E:['Хороші','Хороший','Легкі й захопливі: подивився і задоволений']},title:'Кіно на вечір',intro:"400 фільмів з 1980 року, які варто подивитися хоча б раз. Спочатку легенди, далі за рівнями. Число ліворуч — місце у списку, воно суб'єктивне. Число праворуч — оцінка глядачів на IMDb із 10, вона веде на сторінку фільму там. Натисніть на картку, щоб побачити подробиці.",share:'Поділитися «Хочу»',move:'Перенести позначки',search:'Назва, режисер, актор',genre:'Жанр',mood:'Настрій',years:'Роки',length:'Тривалість',sort:'Сортування',random:'Що подивитися сьогодні',addall:'Додати все в «Хочу»',closesel:'Закрити добірку',
 foot:"Порядок, рівні й настрій суб'єктивні. Рейтинги IMDb вказано на 30 грудня 2026 року. Українські назви звірено з Вікіпедією. Тривалість указано для основної версії фільму.",
 all:'Усі',left:'Лишилися',want:'Хочу',seen:'Бачив',friend:'Від друга',anyg:'Усі жанри',anym:'Настрій',anyy:'Усі роки',anyt:'Тривалість',t100:'До 1 год 40 хв',t120:'До 2 годин',t150:'До 2,5 години',long:'Понад 2,5 години',
 sn:'За місцем',sr:'За рейтингом IMDb',su:'За моєю оцінкою',sy:'Спочатку нові',sd:'Спочатку короткі',st:'За назвою',table:'Таблиця',cards:'Картки',my:'Моя оцінка',of:'із 10',trailer:'Трейлер',where:'Де дивитися',online:'дивитися онлайн',again:'Інший фільм',close:'Закрити',
@@ -1565,7 +3071,7 @@ moods:{l:'легке',d:'для двох',s:'для всієї родини',v:'
 ru:{rol:['режиссёр','актёр','сценарист','автор'],gfind:'Найти в Google',ctr:'Страна',ctr2:'Страны',adv:'Порекомендовать другу',advs:'Посоветовать',askb:'Спросить друга, смотрел ли',ansh:'Ответить другу',adh:'Порекомендовать другу',ash:'Спросить друга',mr:'Моя оценка',lkq:k=>k==='s'?'Чем понравился сериал':'Чем понравился фильм',opt:'по желанию',vdq:'Вам понравилось?',vd:{g:'Да',m:'Так себе',b:'Нет'},vdt:{g:'понравился',m:'так себе',b:'не понравился'},pre:'Друг увидит:',kd:{f:'фильм',s:'сериал'},
 mrec:(k,t)=>`Рекомендую ${k} ${t}.`,mask:(k,t)=>`Хочу посмотреть ${k} ${t}. Знаешь его? Понравился?`,mans:(k,t,v)=>`Отвечаю про ${k} ${t}: ${v}.`,brec:(k,t)=>`Вам рекомендуют ${k} ${t}.`,bans:(k,t,v)=>`Ответ друга про ${k} ${t}: ${v}.`,mrt:x=>`Оценка: ${x} из 10.`,mlk:x=>`Понравилось: ${x}.`,cpl:'Копировать текст и ссылку',cpd:'Скопировано',etc:' и другое',
 mbw:(k,t)=>`Друг хочет посмотреть ${k} ${t}.`,bask:'Вы смотрели? Понравилось? Ниже описание, чтобы вспомнить.',yes:'Да, ответить',not:'Ещё нет',big:'Постер на весь экран',
-lk:{a:'неожиданная концовка',b:'продуманный сюжет',c:'игра актёров',d:'живые герои',e:'держит в напряжении',f:'красивая картинка',g:'музыка',h:'юмор',i:'трогает до слёз',j:'атмосфера',k:'заставляет задуматься',l:'зрелищность',m:'хочется пересмотреть',n:'трудно остановиться'},films:'Фильмы',shows:'Сериалы',status:'Состояние сериала',whole:'Целиком',about:h=>`примерно ${h} ч`,tvm:'Данные и постеры сериалов:',now:'Выходит сейчас',ns1:n=>`Ждём ${n}-й сезон`,nsd:(n,d)=>`${n}-й сезон: ${d}`,nsp:(n,d)=>`${n}-й сезон выходит с ${d}`,since:'с',sez:['сезон','сезона','сезонов'],ser:['серия','серии','серий'],by:'по',sfx:'сериал',tmdb:'Постеры предоставлены TMDB.',sim:'Похожие из списка',back:'Назад',onimdb:'Открыть на IMDb',nd:'Включите хотя бы одно десятилетие.',how:'Как читать список',shs:'Поделиться',mvs:'Перенести',mv2:' отметки',filters:'Фильтры',reset:'Сбросить',undo:'Отменить',up:'Наверх',gone:(t,a)=>`«${t}»: изменена отметка «${a}»`,level:'Уровень',anyl:'Все уровни',lv:{L:['Легенды','Легенда','Изменили кино, их знают все, хочется пересматривать'],M:['Обязательно','Обязательно','Сильные фильмы, которые стоит увидеть хотя бы раз'],G:['Отличные','Отличный','Очень хорошие, но на любителя жанра'],E:['Хорошие','Хороший','Лёгкие и увлекательные: посмотрел и доволен']},title:'Кино на вечер',intro:'400 фильмов с 1980 года, которые стоит посмотреть хотя бы раз. Сначала легенды, дальше по уровням. Число слева — место в списке, оно субъективное. Число справа — оценка зрителей на IMDb из 10, она ведёт на страницу фильма там. Нажмите на карточку, чтобы увидеть подробности.',share:'Поделиться «Хочу»',move:'Перенести отметки',search:'Название, режиссёр, актёр',genre:'Жанр',mood:'Настроение',years:'Годы',length:'Длительность',sort:'Сортировка',random:'Что посмотреть сегодня',addall:'Добавить всё в «Хочу»',closesel:'Закрыть подборку',
+lk:{a:'неожиданная концовка',b:'продуманный сюжет',c:'игра актёров',d:'живые герои',e:'держит в напряжении',f:'красивая картинка',g:'музыка',h:'юмор',i:'трогает до слёз',j:'атмосфера',k:'заставляет задуматься',l:'зрелищность',m:'хочется пересмотреть',n:'трудно остановиться'},films:'Фильмы',shows:'Сериалы',status:'Состояние сериала',whole:'Целиком',about:h=>`примерно ${h} ч`,tvm:'Данные и постеры сериалов:',now:'Выходит сейчас',ns1:n=>`Ждём ${n}-й сезон`,nsd:(n,d)=>`${n}-й сезон: ${d}`,nsp:(n,d)=>`${n}-й сезон выходит с ${d}`,since:'с',sez:['сезон','сезона','сезонов'],ser:['серия','серии','серий'],by:'по',sfx:'сериал',tmdb:'Постеры предоставлены TMDB.',sim:'Похожие из списка',back:'Назад',onimdb:'Открыть на IMDb',nd:'Включите хотя бы одно десятилетие.',how:'Как читать',shs:'Поделиться',mvs:'Перенести',mv2:' отметки',filters:'Фильтры',reset:'Сбросить',undo:'Отменить',up:'Наверх',gone:(t,a)=>`«${t}»: изменена отметка «${a}»`,level:'Уровень',anyl:'Все уровни',lv:{L:['Легенды','Легенда','Изменили кино, их знают все, хочется пересматривать'],M:['Обязательно','Обязательно','Сильные фильмы, которые стоит увидеть хотя бы раз'],G:['Отличные','Отличный','Очень хорошие, но на любителя жанра'],E:['Хорошие','Хороший','Лёгкие и увлекательные: посмотрел и доволен']},title:'Кино на вечер',intro:'400 фильмов с 1980 года, которые стоит посмотреть хотя бы раз. Сначала легенды, дальше по уровням. Число слева — место в списке, оно субъективное. Число справа — оценка зрителей на IMDb из 10, она ведёт на страницу фильма там. Нажмите на карточку, чтобы увидеть подробности.',share:'Поделиться «Хочу»',move:'Перенести отметки',search:'Название, режиссёр, актёр',genre:'Жанр',mood:'Настроение',years:'Годы',length:'Длительность',sort:'Сортировка',random:'Что посмотреть сегодня',addall:'Добавить всё в «Хочу»',closesel:'Закрыть подборку',
 foot:'Порядок, уровни и настроения субъективные. Рейтинги IMDb указаны на 30 декабря 2026 года. Украинские названия сверены с Википедией. Длительность указана для основной версии фильма.',
 all:'Все',left:'Остались',want:'Хочу',seen:'Видел',friend:'От друга',anyg:'Все жанры',anym:'Настроение',anyy:'Все годы',anyt:'Длительность',t100:'До 1 ч 40 мин',t120:'До 2 часов',t150:'До 2,5 часа',long:'Больше 2,5 часа',
 sn:'По месту',sr:'По рейтингу IMDb',su:'По моей оценке',sy:'Сначала новые',sd:'Сначала короткие',st:'По названию',table:'Таблица',cards:'Карточки',my:'Моя оценка',of:'из 10',trailer:'Трейлер',where:'Где смотреть',online:'смотреть онлайн',again:'Другой фильм',close:'Закрыть',
@@ -1597,9 +3103,10 @@ const tr=s=>s.replace(/дж/g,'j').replace(/дз/g,'z').replace(/у(?=[иіое�
 const sk=s=>s.replace(/sch|sh/g,'5').replace(/ch/g,'4').replace(/ph/g,'f').replace(/ck|[cq]/g,'k').replace(/x/g,'ks').replace(/w/g,'v').replace(/z/g,'s').replace(/[^a-z45]|[aeiouyh]/g,'').replace(/(.)\1+/g,'$1');
 const who=(f,q)=>{if(!/[а-яіїєґ]/.test(q))return false;const t=tr(q),k=sk(t);return t.length>3&&f.p.some(p=>p.includes(t))||k.length>2&&f.p.some(p=>{const w=p.split(/[ -]+/);return w.some((_,i)=>sk(w.slice(i).join('')).startsWith(k)&&sk(w.slice(i).join('')).length-k.length<(k.length>3?2:1))})};
 for(const f of ALL)f.p=norm(f.di+', '+f.ca).split(', ');
-for(const f of ALL)f.f=norm([f.ru.t,f.uk.t,f.ru.d,f.uk.d,f.en,f.o,f.di,f.ca,...f.c.flatMap(c=>CN[c])].join(' '));
+for(const f of ALL)f.f=norm([f.ru.t,f.uk.t,f.ru.d,f.uk.d,f.en,f.o,f.di,f.ca,...(f.di+', '+f.ca).split(', ').flatMap(n=>NM.get(n)?Object.values(NM.get(n)):[]),...f.c.flatMap(c=>CN[c])].join(' '));
 const old=load('films100-seen',[]);
 let S=load('films100-v2',null),P=new Set(load('films100-wait',[])),L=load('films-lang',null),mode=load('films-mode','cards'),view='all',rev=false,dirty=false,shown=new Set(),last=null,tm=0,cur=null,rnd=false,friend=null,col=null,busy=false,stat='local';
+{const l=new URLSearchParams(location.search).get('l');if(T[l]){L=l;history.replaceState(null,'',location.pathname+location.hash)}}
 if(!T[L])L=/^ru/i.test(navigator.language||'')?'ru':'uk';
 if(!S){S={};for(const f of FM)if(old.includes(f.k))S[f.id]={seen:true,want:false,rate:0}}
 let ssf=new Set(load('films-status',[...ST]).filter(x=>ST.includes(x)));if(!ssf.size)ssf=new Set(ST);
@@ -1625,7 +3132,7 @@ const tog=(f,a,txt=true)=>`<button class="k" type="button" id="${a[0]}${f.n}" da
 const ttl=f=>`<button class="tt" type="button" id="t${f.n}" data-n="${f.n}" data-a="open">${f[L].t}</button>`;
 const bad=f=>`<span class="lv ${f.l}">${T[L].lv[f.l][1]}</span>`;
 const card=f=>{const x=st(f);return`<li class="${x.seen?'v':''}">${pic(f,185,76,114,'pi')}<span class="n">${f.pl}</span><h2>${ttl(f)}</h2>${rt(f,1)}<div class="c"><p class="m">${yrs(f)} · ${lnd(f,2)} · ${gen(f)} · ${vol(f)}</p>${f.kind==='s'?`<p>${stb(f)}</p>`:''}<p class="d">${f[L].d}</p><p class="m">${bad(f)} ${mds(f)}</p><div class="a">${tog(f,'seen')}${x.seen?rate(f,'r'):tog(f,'want')}${x.seen?`<button class="y" type="button" id="v${f.n}" data-n="${f.n}" data-a="rec">${T[L].advs}</button>`:`<a class="y" href="${yt(f)}" target="_blank" rel="noopener">${T[L].trailer}</a><a class="y" href="${gg(f)}" target="_blank" rel="noopener">${T[L].where}</a>`}${x.want?`<button class="y w1" type="button" id="v${f.n}" data-n="${f.n}" data-a="ask">${T[L].askb}</button>`:''}</div></div></li>`};
-const row=f=>{const x=st(f);return`<tr class="${x.seen?'v':''}"><td><span class="n">${f.pl}</span></td><td>${ttl(f)}<small>${f.en}</small></td><td>${bad(f)}</td><td>${yrs(f)}</td><td class="gn">${gen(f)}</td><td class="di">${f.kind==='s'?stb(f):f.di}</td><td>${vol(f)}</td><td>${rt(f,0)}</td><td>${tog(f,'seen',false)}</td><td>${x.seen?'':tog(f,'want',false)}</td><td>${x.seen?rate(f,'r'):''}</td><td class="tl">${x.seen?'':`<a class="y" href="${yt(f)}" target="_blank" rel="noopener">${T[L].trailer}</a>`}</td><td>${x.seen?`<button class="y" type="button" id="v${f.n}" data-n="${f.n}" data-a="rec">${T[L].advs}</button>`:`<a class="y" href="${gg(f)}" target="_blank" rel="noopener">${T[L].where}</a>`}</td></tr>`};
+const row=f=>{const x=st(f);return`<tr class="${x.seen?'v':''}"><td><span class="n">${f.pl}</span></td><td>${ttl(f)}<small>${f.en}</small></td><td>${bad(f)}</td><td>${yrs(f)}</td><td class="gn">${gen(f)}</td><td class="di">${f.kind==='s'?stb(f):nml(f.di)}</td><td>${vol(f)}</td><td>${rt(f,0)}</td><td>${tog(f,'seen',false)}</td><td>${x.seen?'':tog(f,'want',false)}</td><td>${x.seen?rate(f,'r'):''}</td><td class="tl">${x.seen?'':`<a class="y" href="${yt(f)}" target="_blank" rel="noopener">${T[L].trailer}</a>`}</td><td>${x.seen?`<button class="y" type="button" id="v${f.n}" data-n="${f.n}" data-a="rec">${T[L].advs}</button>`:`<a class="y" href="${gg(f)}" target="_blank" rel="noopener">${T[L].where}</a>`}</td></tr>`};
 const SORT={n:(a,b)=>a.pl-b.pl,r:(a,b)=>b.r-a.r,u:(a,b)=>st(b).rate-st(a).rate,y:(a,b)=>b.y-a.y,d:(a,b)=>a.mi-b.mi,t:(a,b)=>a[L].t.localeCompare(b[L].t,L)};
 const draw=()=>{
  dirty=false;
@@ -1706,7 +3213,7 @@ const big=f=>{const lo=f.img?`https://static.tvmaze.com/uploads/images/medium_po
  $('pv').innerHTML=`<img src="${lo}" alt="${esc(f[L].t)}"><button type="button" class="cx" aria-label="${T[L].close}">×</button>`;show($('pv'));const i=new Image();i.onload=()=>{const p=$('pv').querySelector('img');if(p&&p.src===lo)p.src=hi};i.src=hi};
 $('pv').addEventListener('click',()=>$('pv').close());$('pv').addEventListener('close',()=>{if(!$('pv').open)$('pv').innerHTML=''});
 // люди: поиск в Google на выбранном языке, роль уточняет запрос для однофамильцев
-const ppl=(x,w)=>x.split(', ').map(n=>`<a class="pp" href="https://www.google.com/search?hl=${L}&q=${encodeURIComponent(n+' '+w)}" target="_blank" rel="noopener" title="${T[L].gfind}">${n}</a>`).join('');
+const ppl=(x,w)=>x.split(', ').map(o=>[o,nml(o)]).map(([o,n])=>`<a class="pp" href="https://www.google.com/search?hl=${L}&q=${encodeURIComponent(n+' '+w)}" target="_blank" rel="noopener" title="${n===o?'':o+'. '}${T[L].gfind}">${n}</a>`).join('');
 let hist=[];
 const info=()=>{
  const f=cur,t=T[L];
