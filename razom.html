@@ -143,7 +143,7 @@ async function cvOpen(f){if(!f||cRun||!window.showSaveFilePicker)return;cv={f};c
   const vc=await vt.getCodec(),w=await vt.getDisplayWidth(),h=await vt.getDisplayHeight(),ps=await vt.getCodecParameterString().catch(()=>''),hdr=await vt.hasHighDynamicRange().catch(()=>false);
   const names=[];for(const a of at){const c=await a.getCodec(),l=await a.getLanguageCode().catch(()=>''),n=await a.getName().catch(()=>''),ch=await a.getNumberOfChannels().catch(()=>0);let ln='';try{if(l&&l!=='und')ln=new Intl.DisplayNames([L],{type:'language'}).of(l)}catch(e){ln=l}names.push({a,c,s:[ln||t.ctr(a.number),n,(c||String(await a.getInternalCodecId().catch(()=>'?'))).toUpperCase(),ch>2?ch-1+'.1':''].filter(Boolean).join(', ')})}
   const okV=vc==='vp9'||vc==='av1'||vc==='avc'&&!/^avc[13]\.(6e|7a|f4)/i.test(ps||''),copy=okV&&w<=1920;
-  Object.assign(cv,{M,input,vt,at:names,copy,w,h,vi:`${(vc||'?').toUpperCase()} ${w}×${h}${hdr?', HDR':''}`,ai:names.length>1?names.length:names[0]?.s});
+  Object.assign(cv,{M,input,vt,at:names,copy,w,h,hdr,vi:`${(vc||'?').toUpperCase()} ${w}×${h}${hdr?', HDR':''}`,ai:names.length>1?names.length:names[0]?.s});
   $('cva').replaceChildren(...names.map((x,i)=>{const o=document.createElement('option');o.value=i;o.textContent=`${i+1}. ${x.s}`;return o}));$('cva').value=Math.max(0,names.findIndex(x=>/укр|ukr/i.test(x.s)));if(L==='ru'&&!names.some(x=>/укр|ukr/i.test(x.s)))$('cva').value=Math.max(0,names.findIndex(x=>/рус|rus/i.test(x.s)));
   const good=x=>!x||['aac','mp3','opus','flac','vorbis'].includes(x.c);
   cM=!copy&&!await vt.canDecode()?'cbad':copy?(names.every(good)?'cok':'cfast'):'cslow'}catch(e){console.warn(e);if(cv?.f===f){cM='cbad'}}
@@ -155,7 +155,9 @@ async function cvRun(){const c=cv,M=c.M,a=c.at[+$('cva').value||0];let fh,out,do
   const keep=a&&['aac','mp3','opus'].includes(a.c),ac=await M.canEncodeAudio('aac',{numberOfChannels:2,sampleRate:48000}).catch(()=>false)?'aac':'opus';
   const ws=await fh.createWritable(),input=new M.Input({source:new M.BlobSource(c.f),formats:M.ALL_FORMATS});out=new M.Output({format:new M.Mp4OutputFormat({fastStart:false}),target:new M.StreamTarget(ws,{chunked:true})});
   const k=Math.min(1,1920/c.w),ev=x=>Math.round(x*k/2)*2;
-  const cj=await M.Conversion.init({input,output:out,showWarnings:false,tags:{},video:q=>q.id!==c.vt.id?{discard:true}:c.copy?{}:{codec:'avc',width:ev(c.w),height:ev(c.h),fit:'fill',forceTranscode:true,quality:new M.Quality({bitrate:9e6}),keyFrameInterval:4},audio:q=>q.id!==a?.a.id?{discard:true}:keep?{}:{codec:ac,numberOfChannels:2,sampleRate:48000,quality:new M.Quality({bitrate:192e3})}});
+  const pc=document.createElement('canvas');pc.width=ev(c.w);pc.height=ev(c.h);const px=pc.getContext('2d',{alpha:false});// HDR після перетворення темнуватий, підіймаємо яскравість
+  const lift=c.hdr?{processedWidth:pc.width,processedHeight:pc.height,process:q=>{px.filter='brightness(1.25)';q.draw(px,0,0,pc.width,pc.height);return pc}}:{};
+  const cj=await M.Conversion.init({input,output:out,showWarnings:false,tags:{},video:q=>q.id!==c.vt.id?{discard:true}:c.copy?{}:{codec:'avc',width:ev(c.w),height:ev(c.h),fit:'fill',forceTranscode:true,quality:new M.Quality({bitrate:9e6}),keyFrameInterval:4,...lift},audio:q=>q.id!==a?.a.id?{discard:true}:keep?{}:{codec:ac,numberOfChannels:2,sampleRate:48000,quality:new M.Quality({bitrate:192e3})}});
   if(!cj.isValid||!cj.utilizedTracks.some(q=>q.isVideoTrack())||a&&!cj.utilizedTracks.some(q=>q.isAudioTrack())){console.warn(cj.discardedTracks);await cj.cancel().catch(()=>{});await ws.abort?.().catch(()=>{});throw 0}
   cRun=cj;const t0=Date.now();cj.onProgress=p=>{$('cvb').value=p;const el=(Date.now()-t0)/1e3;cE=t.cgo(Math.floor(p*100),el>8&&p>.005?t.cm(Math.round(el*(1-p)/p/60)):'');$('cve').textContent=cE};
   await cj.execute();done=true;cv.out=await fh.getFile()}catch(e){if(e?.name!=='ConversionCanceledError')console.warn(e)}
