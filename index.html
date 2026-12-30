@@ -102,6 +102,9 @@ tbody tr:hover{background:var(--soft)}tr.v .tt{opacity:.6}td .k{gap:0;width:44px
 @media(min-width:900px){thead th{position:sticky;top:var(--nh,60px);background:var(--bg);z-index:1}}@media(max-width:1250px){.di{display:none}}@media(max-width:1050px){.tl,.gn{display:none}th,td{padding-inline:6px}}
 .a{margin-inline-start:-48px;gap:0 6px;justify-content:space-between}.k,.y{font-size:14px;gap:6px}.a .e{font-size:16px;max-width:130px}
 #no{padding-block:40px;text-align:center}
+.po li{grid-template-columns:76px minmax(0,1fr) auto;column-gap:12px}.po .pi{grid-column:1;grid-row:1/3}.po li .n{grid-column:1;grid-row:1;align-self:start;justify-self:start;z-index:1;min-width:26px;padding:3px 6px;text-align:center;font-size:17px;line-height:1.15;background:var(--bg);border-radius:6px 0 6px 0}.po li h2{grid-column:2;grid-row:1}.po li .r{grid-column:3;grid-row:1;margin-left:0}.po .a{margin-inline-start:-88px;padding-top:10px}.po .c{min-height:0}
+.po .sm button{grid-template-columns:44px minmax(0,1fr);column-gap:10px;padding:8px;grid-template-rows:auto 1fr}.ps{grid-row:1/3;height:66px}.po .sm b,.po .sm span{grid-column:2}
+#tm{display:none}.po #tm{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:12px}#tm img{height:16px;width:auto}#tm span{flex:1 1 260px}
 footer{color:var(--dim);font-size:14px;padding-block:24px 40px}footer p{max-width:90ch}
 </style>
 <main class="w"><div id="lg" role="group"></div><fieldset id="dc"></fieldset><div id="list"></div><p id="no" hidden></p></main>
@@ -110,7 +113,8 @@ dialog{width:min(560px,calc(100% - 32px));max-height:calc(100dvh - 32px);border:
 dialog::backdrop{background:#210d11cc}
 dialog h2{font-size:30px}dialog p{margin:8px 0 0}
 .dh{position:sticky;top:-24px;z-index:1;display:flex;justify-content:flex-end;height:0}.dh button{height:44px;border:0;background:var(--bg);color:var(--ink);border-radius:8px;flex:none}.cx{width:44px;font-size:30px;line-height:1;margin:-12px -14px 0 0}.bk{margin:-12px auto 0 -10px;padding:0 10px;color:var(--num)!important;font-weight:600}
-dialog .dh+h2{padding-right:38px}dialog .dh:has(.bk)+h2{padding:36px 0 0}#dt:focus{outline:0}dialog .m{font-size:15px}
+dialog .dh+.hd h2{padding-right:34px}dialog .dh:has(.bk)+.hd{padding-top:36px}dialog .dh:has(.bk)+.hd h2{padding-right:0}.hd h2{overflow-wrap:break-word}.po .hd{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px}.pd,.pi,.ps{object-fit:cover;background:var(--soft);border-radius:6px;display:block}.pd{border-radius:8px;height:165px}@media(max-width:480px){.po .hd{grid-template-columns:92px minmax(0,1fr);gap:14px}.po .pd{width:92px;height:138px}.po .hd h2{font-size:23px;hyphens:auto}dialog .dh+.hd h2{padding-right:0}.po .hd>div{padding-top:30px}.po .dh:has(.bk)+.hd>div{padding-top:0}}
+@media(max-width:340px){.po li{grid-template-columns:60px minmax(0,1fr) auto;column-gap:8px}.po .pi{width:60px;height:90px}.po .a{margin-inline-start:-68px}li h2{font-size:18px}.po .hd{grid-template-columns:72px minmax(0,1fr);gap:12px}.po .pd{width:72px;height:108px}.po .hd h2{font-size:20px}#lg{flex-wrap:wrap}}#dt:focus{outline:0}dialog .m{font-size:15px}
 .g2{display:grid!important;grid-template-columns:1fr 1fr}.g2 .p,.g2 .wd{grid-column:1/-1}h4{margin:20px 0 8px;font-size:17px}.sm{display:grid;gap:8px;grid-template-columns:1fr 1fr}.sm button{display:grid;gap:2px;align-content:start;text-align:start;padding:10px 12px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--field);color:var(--ink)}.sm span{font-size:14px;color:var(--dim)}.sm b{overflow-wrap:anywhere}.cx{border:1px solid var(--line)!important}@media(max-width:480px){.sm{grid-template-columns:1fr}.g2 a,.g2 button{padding-inline:6px!important}}
 dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:16px 0 0}dt{color:var(--dim)}dd{margin:0;overflow-wrap:anywhere}
 .b{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
@@ -127,7 +131,7 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:16p
 #un button{flex:none;min-height:44px;padding:0 12px;border:0;background:none;color:#ffb3bc;font-weight:600}
 </style>
 <button id="tp" type="button" hidden>↑</button><div id="un" role="status" hidden><span id="ut"></span><button id="ub" type="button"></button></div>
-<footer class="w"><p id="st" role="status"></p><p data-t="foot"></p></footer>
+<footer class="w"><p id="st" role="status"></p><p data-t="foot"></p><p id="tm"><a href="https://www.themoviedb.org/" target="_blank" rel="noopener"><img src="https://www.themoviedb.org/assets/v4/logos/v2/blue_long_2-9665a76b1ae401a510ec1e0ca40ddcb3b0cfe45f1d51b77a308fea0845885648.svg" alt="TMDB" height="16" loading="lazy"></a><span><span data-t="tmdb"></span> <span lang="en">This product uses the TMDB API but is not endorsed or certified by TMDB.</span></span></p></footer>
 <script>
 {
 // id фильма = номер строки: новые фильмы добавлять только в конец
@@ -934,11 +938,415 @@ const XT=`Банкира Энди приговаривают к пожизнен
 В мире, где мультяшки живут рядом с людьми, кролика обвиняют в убийстве. Помогает ему сыщик, который мультяшек терпеть не может. Весёлый детектив, рисованное и живое соединены безупречно.|У світі, де мультяшки живуть поруч із людьми, кролика звинувачують у вбивстві. Допомагає йому детектив, який мультяшок терпіти не може. Веселий детектив, мальоване й живе поєднано бездоганно.|379 179 267 400
 Полицейскому, который не дорожит жизнью, дают в напарники осторожного семьянина. Вместе они выходят на торговцев наркотиками. С них началась мода на напарников, упоминаются мысли о самоубийстве.|Поліціянтові, який не дорожить життям, дають у напарники обережного сім'янина. Разом вони виходять на торговців наркотиками. З них почалася мода на напарників, згадуються думки про самогубство.|355 340 267 269
 Молодая пара погибла и теперь не может выгнать из своего дома новых жильцов. На помощь зовут мерзкого и смешного духа. Дурашливая страшилка Тима Бёртона, хороша на Хэллоуин.|Молода пара загинула й тепер не може вигнати зі свого дому нових мешканців. На допомогу кличуть огидного й смішного духа. Дурнувата страшилка Тіма Бертона, гарна на Гелловін.|394 197 361 179`.split('\n').map(q=>{const[r,u,s]=q.split('|');return{ru:r,uk:u,s:s.split(' ')}});
+const PO=`9cqNxx0GxF0bflZmeSMuL5tnGzr 6BRshOK03BnxTedpAhZl2yZBLTY
+qJ2tW6WMUDux911r6m7haRef0WH hAf98uHIXMFzqNN5LX1vnouCShr
+sF1U4EUQS8YHUYjNl3pMGNIQyr0 hjYXZcPE3g9cJZJdFtDS5S4xVOr
+vQWk5YBFWF4bZaofAbv0tShwBvQ x0FC6y3q1yjeU5BCd04CCkeXrZE
+rCzpDGLbOoPwLjy3OAm5NUPOTrC 8FnpF30xw0MiLjOOal4m6SjOugB
+6oom5QYQ2yQTMJIbnvbkBL9cHo6 yrEZeHgn2Y3F3G4w6qeI22LrZzQ
+5VTN0pR8gcqV3EPUHHfMGnJYN9L o5JUfxkdqB6m23uv5tIqISKpwqQ
+Cw4hIUIAmSYfK9QfaUW5igp9La 4Bjwrfv3GRCY71pWZvqN1gqoyU2
+jSziioSwPVrOy9Yow3XhWIBDjq1 vvhT3iEJCgxNWoqTCOn2Q0jYb4T
+8VG8fDNiy50H4FedGwdSVUPoaJe v8IlsbxC1xL3f1jA2jBKWoaTgU8
+ljsZTbVsrQSqZgWeep2B1QiDKuh r84x4x93LbZ2gozISTBYVeq0gLZ
+dXNAPwY7VrqMAo51EKhhCJfaGb5 58748AndVH1DitlTbcbLpKHuSS2
+yQvGrMoipbRoddT0ZR8tPoR7NfX 9d1sCoMSGJZtghS2X9us1h9u8lW
+191nKfP0ehp3uIvWqgPbFmI4lv9 1KXP5L2l5IQW3jK86s4rM5Ps4K2
+uS9m8OBk1A8eM9I042bx8XXpqAq dcftGZ4stJnYwxB8lkbQYI2beqw
+bxB2q91nKYp8JNzqE7t7TWBVupB bHQQkJJ87lK3j7lRXBJQNUFkdIr
+jUo8cNmU400WtZiJss45HNXlQ2e m8qLMkpEwfgUdi2o1S96N1dIbkJ
+74hLDKjD5aGYOotO6esUVaeISa2 A0smHhsyzl6O9VJG0hOooWOrvKc
+uqx37cS8cpHg8U35f9U5IBlrCV3 gXETy3ODAl215eUncjLN9SZ2wyY
+jFTVD4XoWQTcg7wdyJKa8PEds5q vStYRf0vGiYMP19XxkXQ5hcCRCY
+aDb548BOkFfI4nFm0kx8A3Ezh7H 2vM590h5Vr5UhOWwp32XQklSlKJ
+2hFvxCCWrTmCYwfy7yum0GKRi3Y gWECmbY7sK47dIfUC0eKDLz9uWI
+7IiTTgloJzvGI1TAYymCfbfl3vT t1fq5IHNBUhtHRFp7MD8TsTBm33
+Ag2B2KHKQPukjH7WutmgnnSNurZ liXMrSpyCoTzVFweAXYzc0I4nwx
+aqfeqtqnuCk2zCG7QxVkvm7kf1O wYniJeiReHHkH47LE76Op3sMnCH
+7fn624j5lj3xTme2SgiLCeuedmO cIhozjHwPDJ1ZRlTExiLJaQqUKM
+1QU7HKgsQbGpzsJbJK4pAVQV9F5 zH6pl2chTsiO8MXRSLrYySUNSGD
+nzlv62aC0octS5AklAiWpXLX9Z0 j0W26SOwnorl6Kga9A90wCypjcr
+7oWY8VDWW7thTzWh3OKYRkWUlD5 effwvCvNGs23voTkvsDVfhkNJea
+k7eYdWvhYQyRQoU2TB2A2Xu2TfD 3DNtUPfDitujCRrZUrhwN0l7Xpp
+99X2SgyFunJFXGAYnDv3sb9pnUD fIPtsre9YoTQszz29IOXYYTh8FY
+z2FnLKpFi1HPO7BEJxdkv6hpJSU fIYhBjbRZNOIWSXzHDPKEqXeBxQ
+rEIg5yJdNOt9fmX4P8gU9LeNoTQ d1v29UAMmyni1PB7y0TkuEQ3uB5
+or1gBugydmjToAEq7OZY0owwFk gKcsYiQqqnisecvueIDGi1TxrLL
+aupnPtagH9JVBuMrGEanf4iqXEQ jnlBzh7kqmdL7nnzCGILYfQ8MXe
+vOyfUXNFSnaTk7Vk5AjpsKTUWsu 8d65O8IMHTYZkcgfmew5zEQVzAK
+nrmXQ0zcZUL8jFLrakWc90IR8z9 gsVhMXWqIRoDHLLnuoaYfTcxT4I
+vuza0WqY239yBXOadKlGwJsZJFE vRUwG5kS4F0LkmXPBBNrz0uApAd
+6d5XOczc226jECq0LIX0siKtgHR sIk1wFa5mrW1x2m1BPZPB3r0Eyd
+fa0RDkAlCec0STeMNAhPaF89q6U 64EbG4EST8sDDwNHYWe14dS4cqT
+pWDtjs568ZfOTMbURQBYuT4Qxka Ad8hMidKBKTJXNaWUIwMw6vNcts
+5MwkWH9tYHv3mV9OdYTMR5qreIz aGH2YhGAcA5VAlz4LsmKDAkjAfz
+3bv6WAp6BSxxYvB5ozKFUYuRA8C 6iWIzlEWWaskbQZcuVzPvR5C9KX
+kJZoAHq1SLDdWjeNGtlHAnGpmFV 2rCLVdeQbORpT3t5nBd8OhpxujK
+6pJB2t3MbQUy9m5pFIBHXLqnqNd hOU3gRCL5mvl69r1jBzIEzAR9Fo
+xi8Iu6qyTfyZVDVy60raIOYJJmk lKbGyqGhqkcbqDvTUQ5hKjWLNS6
+umSVjVdbVwtx5ryCA2QXL44Durm qT3rcAX7dV457IpBXHzUBFeOExe
+sKCr78MXSLixwmZ8DyJLrpMsd15 3BF1CYHaMhdnzSBjExxyy2gr2XW
+hbhFnRzzg6ZDmm8YAmxBnQpQIPh c9oeK5PpfgKo4W99SJy8O84v90p
+ulcAi4dKpAjHwYGS08vNyx9H6I9 dQEWWw2EkhV49NENQB7pzkfD0Eb
+8Gxv8gSFCU0XGDykEGv7zR1n2ua iAv3HAlrrIgjcf2yCFvedJzekXT
+v1tRXZ4JtD2Iv6fjkPvT4GiwslV 9BfGggdaTOgdKJ7MdiBVjGKy3IE
+6izwz7rsy95ARzTR3poZ8H6c5pp nYTnWYIZEtNImDs7N8gsq5xTYMx
+gajva2L0rPYkEWjzgFlBXCAVBE5 cv35jzBlQzCOHXXBoH4ZanfsG79
+pEzNVQfdzYDzVK0XqxERIw2x2se uohuA6u1wPJVcxVaWh7KyiQ5EAf
+oU7Oq2kFAAlGqbU4VoAE36g4hoI 6LmnVcHTlBSvavs275sIfM6jL25
+9xjZS2rlVxm8SFx8kPC3aIGCOYQ 2XmEN166CfFcJIU62PYmVTxSm4p
+kW9LmvYHAaS9iA0tHmZVq8hQYoq 3rvi403CzrVqrvU4GaUhkjQiHqw
+ctjEj2xM32OvBXCq8zAdK3ZrsAj oKeTfARthDwqNXCW1P3tQIznK8n
+jcXX9mGKavVRNSSByVTZbTo9JYR yKkgRIRPTQQ1sLmglxLPnpD5gZ2
+7BsvSuDQuoqhWmU2fL7W2GOcZHU u9y5ggnkXlhF6lovwbh6Cb0fWhm
+udDclJoHjfjb8Ekgsd4FDteOkCU dtbvsFYC4rnaEexDtAXoHKyr0Uf
+ts996lKsxvjkO2yiYG0ht4qAicO tLWCwg5qXo30XaGoqjeIz4Xk7Pa
+uhviyknTT5cEQXbn6vWIqfM4vGm ncwiEsj1t5N5P9KKdFbYL1uMvci
+a1BrBoErndBAYEZZEJaotIJ6CE1 n7z8TppmHRwE1Hs1VA5xIrgdDcM
+nSxDa3M9aMvGVLoItzWTepQ5h5d s9KPp95L1YJhmXYth5JRaRsQoqP
+cMYCDADoLKLbB83g4WnJegaZimC qV7hUwc307vPMRkS3LWiqlFzxNR
+gCgt1WARPZaXnq523ySQEUKinCs 4jayAIQoVsvPcuRp70IM3mfBHuO
+x2drgoXYZ8484lqyDj7L1CEVR4T fr8LmzCJWwIAHbBKMeskCftaUsc
+7WsyChQLEftFiDOVTGkv3hFpyyt uUAD59mJPtbqRZa3eFRPsqFdYhM
+jtDv3lCnST0fZRvdYFwR5CVwK2x 6gWhqrYEOBqqzXPKP7c0m4bIvTX
+sPX89Td70IDDjVr85jdSBb4rWGr gDpMT5nrgsuSAgX3NfRg2ZOsr0d
+hr0L2aueqlP2BYUblTTjmtn0hw4 ht5Jqka646AW8P3IsdrUPf8W8La
+v7TaX8kXMXs5yFFGR41guUDNcnB x7bteuVXQkZ5NCmuJUtChDOot0q
+1avD1JeaRiJX5M4ahPdZPypGoGN e1zw6y9atExajiOjdUjgDBGdvcj
+zeGvf99lr63RcvFXa6Woyq3iPs1 ha9byYscX4IH75iua1Dgyk12jIw
+yqR7mzBKCv1ih6F2cXa0I8vFh3v eTAbaJaZuSUShYMy7P15sSOay9Z
+dR1Ju50iudrOh3YgfwkAU1g2HZe s775ZuocCICjxUUQcPM8fDsxO0j
+5BHuvQ6p9kfc091Z8RiFNhCwL4b 5fwji26AKmxN3VexaYsXlFHwOak
+fnOMP6mjmOmZwmlC1n0K7ivrzt1 8mYSAEymWKubpgRUyzN2BeiIoUo
+iZf0KyrE25z1sage4SYFLCCrMi9 J4SD9XDUnCmxBDHh2kSvXcXNtW
+poHwCZeWzJCShH7tOjg8RIoyjcw x6mj1ceKTf8J6ryhXxSWwinS1Np
+gKY6q7SjCkAU6FqvqWybDYgUKIF uaRusyPlXRD4w3XPbfDDbO4jXST
+6Ryitt95xrO8KXuqRGm1fUuNwqF eQqi1KtE5arIwyzYdBluKozIj9t
+mFvoEwSfLqbcWwFsDjQebn9bzFe upfeSJwHkn5eBiWJCtMfDy4JCQG
+uXDfjJbdP4ijW5hWSBrPrlKpxab algsPMfhmXsJRu1CeDfHneuJS2r
+iiZZdoQBEYBv6id8su7ImL0oCbD lKG7LEVxSSKUJp1zdsPnZV6X1oB
+13kOl2v0nD2OLbVSHnHk8GUFEhO 4OwFjnPLftLhPeVLRBBzAKwl3dh
+vfJFJPepRKapMd5G2ro7klIRysq kO09SimHVZ1VgbyT7Xd3nbxG1Xw
+eWdyYQreja6JGCzqHWXpWHDrrPo u0bKng2BVQe7IOaJqoHwxnDx679
+pThyQovXQrw2m0s9x82twj48Jq4 6zIRVYhGPPjdQTETiZVCkFAfz0C
+ji3ecJphATlVgWNY0B0RVXZizdf fqUB3XoSDc5HNn3YLUi5HUtGHTd
+n0ybibhJtQ5icDqTp8eRytcIHJx z0KZlwSTUuaDgjs3VDjg4p7Ja4D
+lBYOKAMcxIvuk9s9hMuecB9dPBV 6NExTydAGWbtv6Gyt2cNfcmjhby
+jcfEqKdWF1zeyvECPqp3mkWLct2 yPkydEQe4FiYZ35nvPrLBA4XOPm
+lsy3aEsEfYIHdLRk4dontZ4s85h hwl3QgtvqvdmXRzpiWQBZf9i2gx
+4UOa079915QjiTA2u5hT2yKVgUu 9rnRskH531sDI8Lvtd6zqsKJfgA
+ea5iv7TWMh18fOKoRGgmtcg85Gx ffkUKIsw1XopLjOTl3EAdi3RRtE
+nBM9MMa2WCwvMG4IJ3eiGUdbPe6 wJwEVvrQpd9yM3pJlPAsjSAgeNZ
+n0YuM4f5lvGAP6MAW2kBIzugXnc eYZrF3xCQaMYVD5VZa6YQGqWWzw
+cVUDMnskSc01rdbyH0tLATTJUdP kgU9H67ivwHjKhw7Z9nA6il4EWB
+wby9315QzVKdW9BonAefg8jGTTb ysS3NC2cvNXOwAHLYrEuZpDHgY5
+66A9MqXOyVFCssoloscw79z8Tew bztG9z6GBL4qt6yoHTNwm2XTus4
+mFnfTVADj8yOxwzprYOmTPselk8 dQWfLmt9aU6Xe6yNPmEZJoLOPxX
+yH6DAQVgbyj72S66gN4WWVoTjuf c1CvPhjfZa4CsqSA1NNuq8xg2K0
+jkixsXzRh28q3PCqFoWcf7unghT 8DstpfTmhdK8Pfn1mVkEcz6zXDl
+xQadpnoLokxzN3hRpCPbBGpxsiz y1DCbVNso6AiZl1z14QhltFR9rY
+54roTwbX9fltg85zjsmrooXAs12 nNwrTi235soFmQHH7ACaoowaeEy
+7jqrauDn3HabyvKfeKTBjzKNeom u944QveAcKOTzsqzTCaFeAivFEJ
+gziIkUSnYuj9ChCi8qOu2ZunpSC 9NY0G1Bq2w4Ld7Nlnu6WDbWUBZa
+cP1ElGjBhbZAAqmueXjHDKlSwiP wPx4P4hhEicJfeSiiYOvnjty3G1
+khBQ6nN5FLfg9XgPXIZDkABJjqo 8SBJbJ6Rt6ujkuvcrJY46tqsTSt
+1jUC02qsqS2NxBMFarbIhcQtazV Ah25WOuyTyZrZMCSvA2jEcGrBUI
+rt7cpEr1uP6RTZykBFhBTcRaKvG leN7CUtf3fD71vD6KrjxSCmH21Q
+jcgUjx1QcupGzjntTVlnQ15lHqy tOtl2WTmkTarqP2Vp14HLtLElPq
+n1HEAsJApBlnP6fkHjwFs7yT2vf eopMZsQHJFxqLazcVZJHXapockQ
+8BgGbbWiLNhPtkMkN0gGTnbtvBv r2fYVKSlK3DKtdMbVxvIHHTfS2L
+bRYLt8fV82tdVoDppSFTZIcJiLN qqhK1Siq3K5UdC23JZJWNvpM3M2
+vmeCDuWJ6B2cqi9f3QFyIwRKqFV wFr8LAncZMcMy9ModDmUqF8yb0Q
+kf1Jb1c2JAOqjuzA3H4oDM263uB f4xmVNPvTth4sGsllrVOkM3V09Q
+gycdE1ARByGQcK4fYR2mgpU6OO loxy1kDsgDrFaTh5SZDLZqlwY4A
+j2AtZFsflxiluaNtajMTI0Avm8C av6r7EFZcPbc3sEV22zymMquc1B
+gt3iyguaCIw8DpQZI1LIN5TohM2 iQDQy9v9IxgM2991OO8lYQhrF1h
+fPtlCO1yQtnoLHOwKtWz7db6RGU y30mICVaZquegYznH0RKc5dn9v5
+cByFo9vMktkRsZ6ji6FvOZggBWv kWnSZrCFlacVn1AZumw7hpFVESE
+39lXk6ud6KiJgGbbWI2PUKS7y2 d8mhzifyDlW6lKG046l2nztHY45
+x7A59t6ySylr1L7aubOQEA480vM 7P6E4EYHLimuh8gsbiXyCrIc97w
+tpfC325Jk6S38VTe5dDWjWtoyxr 2amuYAryWfJM4n80Benizx4gkjG
+6WWLh04qBKbHE1e0MVYuJbnDy7q iTtn4nqpVk6IkPpaUZmwnon4AYn
+lraVawavIXh5geMlVjpzCw9TGwR mrC0GTdE91J4s70lTGNQ7acvxoS
+eCOtqtfvn7mxGl6nfmq4b1exJRc 4p90kgtMKdpRZ0uUqCmjMH0anJQ
+k9IAS4TehZFcKi4HVByxZNPfqex niCDVXnHdnaV8QYTd6Wpr2uqgIi
+tjK063yCgaBAluVU72rZ6PKPH2l nGKLJDoMarVTb3nEr9LrLq2NxMB
+a8jmJPs5eZBARmnuEEvZwbjwyz4 nuiu8C5MIjSQnkZZkBOvhZCWGzm
+7lLJgKnAicAcR5UEuo8xhSMj18w h5TiNQlsVZkAiLpt58jdZ1BUTpB
+cRY25Q32kDNPFDkFkxAs6bgCq3L iQIKCqdNPcoEro5BxcQjlSX2kRB
+zUybYvxWdAJy5hhYovsXtHSWI1l rrGcWVLVONUpnklIpl0M5D24Ma4
+xdANQijuNrJaw1HA61rDccME4Tm 5DAOihVtS2uzkSTJpFFcpPT0TFR
+p3pHw85UMZPegfMZBA6dZ06yarm ytaJHeTX8lv5ysOM2IYQGQE04kI
+5HaQacOMOjA2wX1XnwnDd2VaXCf oWodVNasAzlnFApzyGMSmOUlroX
+2hHDMeYyZjbGWn0BeNH1cTMxuM7 qA4eBjk8yq6zyMWnXTxu5eJ1eig
+8DPGG400FgaFWaqcv11n8mRd2NG 1A6aXluZN1fF09QzSZTtX1iLUJV
+pr3bEQ517uMb5loLvjFQi8uLAsp 1mPGwVwyIDCLYXjhyeSDoVWGQiI
+hCHVDbo6XJGj3r2i4hVjKhE0GKF 831RNVCNZUObHm6eI6zgY2x2enr
+OHdz4GxlkcdLubyo7bSoIBkibu xfj00KPFXNyH6qZFW31GvYoPDIK
+6YmeO4pB7XTh8P8F960O1uA14JO 3UTYBW6ibbNZlxRLO1zX8jr6DI
+bUeiwBQdupBLQthMCHKV7zv56uv rYeK3RPsJAfUFwmaIcmUk4EuP30
+j9HrX8f7GbZQm1BrBiR40uFQZSb tSjCQV9CADqHTeG99QG8Ndamz6d
+602vevIURmpDfzbnv5Ubi6wIkQm yhVVGcVGXFlLDpuauSNb5dUhSQ9
+9uGHEgsiUXjCNq8wdq4r49YL8A1 raeL1MoL2NzhOtZlra1jFDP1EXy
+diAYqR4xdF9Hnj7qun6DEQhRrT2 9yIijxgqMKDX41elnIu01EX5JUR
+5ZzBGpxy55OQzHxKVY11IpY6a0o wm9vlN6aBhgmllJnIzyevHy5m4o
+p8g1vlTvpM6nr2hMMiZ1fUlKF0D qpLLCoQe0c6HnkfHsVPrT78zjKv
+4da0TS3iQ1IzuyhDS8elgkmOfrN 4nibNlrzmCwFruOpaL5gH2tOztM
+AeRpUynJKDpJveklBJipOYrVxCS AgczIAqcGkqgMTPvUEakAFPwHLN
+tFXcEccSQMf3lfhfXKSU9iRBpa3 yo5rwI3ujdbBmoJ1hamVcV3DYug
+1WnuPsOam27hTy8xsV748NqmoAA yGBQxmmP7F1MNltk84D7BYdFzAc
+jIywvdPjia2t3eKYbjVTcwBQlG8 dQDlVDiVYHlAzTqtniZGUJkgnnT
+eSKr5Fl1MEC7zpAXaLWBWSBjgJq vjLvLbea1tHaVwvasw8fDmBUfJB
+tuGlQkqLxnodDSk6mp5c2wvxUEd iw98NLH2LIf7AhSm4Dcot6oX9o2
+V086R82gNgWrotaXZFO4JhdgB1 V086R82gNgWrotaXZFO4JhdgB1
+u68AjlvlutfEIcpmbYpKcdi09ut cCHzdPueHrDUc58cAf5p9tmf0IM
+sV3kIAmvJ9tPz4Lq5fuf9LLMxte rS6KeQsByFRR8I7DOibfAQ7sF9m
+tisNLcMkxryU2zxhi0PiyDFqhm0 cakeFViIbyV7iazUYARTTkXwiwD
+rMMB3v6jYHjsvXRNJYESacoTD7j m4b6ryJAAO5um1Qu07tQGnD1qn9
+69Xzn8UdPbVnmqSChKz2RTpoNfB A07Lx2dmlXcmzqnT4RSJJRGznuJ
+eBcoxveWzzXQrCrwWMGAROcqgpP 5woWTztH7UjLwx43HaodFncmf0H
+h7Lcio0c9ohxPhSZg42eTlKIVVY bIvopeQxygOy3q5yVaMCv7vkGZZ
+aP8swke3gmowbkfZ6lmNidu0y9p 3N7Kh6I9CwRpgbMQQ8jo7hTP7Zb
+lMrxYKKhd4lqRzwUHAy5gcx9PSO vEZT7z473Lqm6PffiNPvvjXo6Od
+wXqWR7dHncNRbxoEGybEy7QTe9h cNRQL3GdRmbD9b8MqAbBUZO5B81
+78lPtwv72eTNqFW9COBYI0dWDJa e196fIvszLpgaUItX3Yl3seyUTl
+r7vmZjiyZw9rpJMQJdXpjgiCOk9 esaQNJKjE8IDk5G0tmEOJL7AaEP
+fnbjcRDYn6YviCcePDnGdyAkYsB 7trbXqNCRQ1sfYN8FT16EKbdApp
+hQQCdZrsHtZyR6NbKH2YyCqd2fR vcHDpmkpFvgXlyMT7u8MUBf0cMn
+tVeKscCm2fY1xDXZk8PgnZ87h9S zco4XX9YuX6OZmL8NBSJCns6TOw
+wuMc08IPKEatf9rnMNXvIDxqP4W e6GHBWj2NIuVxl0eETgoRTIVRUF
+bdHG5Mo83VPobeZZdlSz0Y7HQHB 1eW27UunpNGpa4BlAocbyyHNMPA
+jPC2eYub74zwf2tPGVtzSlBW6Oy v0mptZw5Zxf0KfF96JsZEBxBtzZ
+4LdpBXiCyGKkR8FGHgjKlphrfUc tVrO4leqq1ZabdwZA1d0TUhbQJj
+A0uS9rHR56FeBtpjVki16M5xxSW 7WPZU5NUWZEOjuhprywbpo7VTPy
+dgXPhzNJH8HFTBjXPB177yNx6RI j73ZSpwvv9a7Juu74JRFngGmRsZ
+7QPeVsr9rcFU9Gl90yg0gTOTpVv 64ax8zNppSPFA7GopOf8yMfjrwL
+rNzQyW4f8B8cQeg7Dgj3n6eT5k9 wHdLTswrKANuo0ccZqRueMn6mNA
+uDO8zWDhfWwoFdKS4fzkUJt0Rf0 ndgNQkMySM9Cct34a8I99eOeriG
+ebmsM382m9IClLUzKYY2U5biFwM zTtFGeLe551o129Ogy2NgC7US98
+zscUsmzDJFZjUY8f8BQqMSWlmNQ 9kS5YlcWA7eTxkQlWvcNzA4NWfB
+eHuGQ10FUzK1mdOY69wF5pGgEf5 4RygOfzxMkFJCYlSZB4Q99yMv3r
+wFSpyMsp7H0ttERbxY7Trlv8xry nqQk2v7jwjmETfues4Jjcsh2cht
+2LqaLgk4Z226KkgPJuiOQ58wvrm lgXmT0EPB5OqWevmqzn3l4xhNnx
+t3vaWRPSf6WjDSamIkKDs1iQWna eaL5EqoYyicttxwEkzx3Ohpp0Un
+2H1TmgdfNtsKlU9jKdeNyYL5y8T hvUF8ZHkM61HQekCBS52TUrNuDl
+AbbXspMOwdvwWZgVN0nabZq03Ec 7k7jmjmQ399yvJuACs3ndpegJ0k
+5MfK01Jpx6at2Q0bIxtwE6Cigmh 2egCz6FcCG8hWmXOvXcxoGkyWAo
+gLhHHZUzeseRXShoDyC4VqLgsNv keAWDpizAa2Se0Lb3x0bScfQZnU
+k1Cv5CHJvqGWK1xJDUJz8DojFEy 96gc1N9uriJqdl6oMKiPZ2dDBYi
+oQffRNjK8e19rF7xVYEN8ew0j7b 4oCXjocqR482uhKhSJd5hOtyyZ0
+q125RHUDgR4gjwh1QkfYuJLYkL fKnilr2m8Rx7J18Yislz5v6Oc7H
+wTnV3PCVW5O92JMrFvvrRcV39RU 2e2S5mAxx3zBJgy6762sDPHkv7K
+b0h6oQPbfGIE4xohgl0Y4mAoYVk xfeHFxr32PVA1BFvDOlfeCJ7Jyt
+zSqJ1qFq8NXFfi7JeIYMlzyR0dx 6xLF3lQgbBrvy61E6BcJMJlN6IY
+jtrhTYB7xSrJxR1vusu99nvnZ1g hvrQVkJCHELoilLHDWjwNBc09I9
+vNVFt6dtcqnI7hqa6LFBUibuFiw wSO3B5BPFgXtViYDjWs30ZbQk7W
+qNkIONc4Rgmzo23ph7qWp9QfVnW zuZFFLvO36NG3QRVkt7QAT51wZy
+yQuovle5Ov6q69XSdTNdH52eANc hiXHvv81FBURsmS7z2Fgt8XqyVU
+aWxwnYoe8p2d2fcxOqtvAtJ72Rw wE6ErROyLJQzPSq3ZqAYbp54E1T
+c54HpQmuwXjHq2C9wmoACjxoom3 wZIebvz2ko8ndhUO07YC1w2D1eR
+tFe5Yoo5zT495okA49bq1vPPkiV rHnMRwK1i8ABT1i58YzH51BmQHx
+hUJ0UvQ5tgE2Z9WpfuduVSdiCiU 4GLigfhh31IDoBhPf35izjIacGu
+eLFfl7vS8dkeG1hKp5mwbm37V83 zVtoXd6I2ULp4Tx09EhgORHsQyh
+niNdhTpPHSgw22tK0PLjQMV640v qgxHp2E7Yqq4s33gwtvzT4Wa8V
+qXAuQ9hF30sQRsXf40OfRVl0MJZ A8zZR8TC244FWL6KIKMrcGHBnXb
+aKCvdFFF5n80P2VdS7d8YBwbCjh vzu5dxM8AiUlSOZldj7q2gp8KOu
+3jCLmYDIIiSMPujbwygNpqdpM8N 50UUVKv2abXG7GeNIe7jdjcOeD3
+g6D7mjQtndu768cusGmoEQY9fTB uWQt3sztaakNyEHhH3dVJccHAZG
+26wEWZYt6yJkwRVkjcbwJEFh9IS 3DVEmWrhPwGfQaHgDALMYuvSBS
+15rMz5MRXFp7CP4VxhjYw4y0FUn aR4jDnbZPbC94YgVDltAFmJBA5T
+AkJQpZp9WoNdj7pLYSj1L0RcMMN yT8FvvjYQexysQxdeGloLZyquVD
+d0IVecFQvsGdSbnMAHqiYsNYaJT hRoPyoL5jFZHhKbh9HuopKRY1Rf
+3E53WEZJqP6aM84D8CckXx4pIHw uNgSXu6iveo9WQABOhFb72QH0qr
+tYfijzolzgoMOtegh1Y7j2Enorg w40n25fEIABSINUhehCDWsRCvpI
+tVFRpFw3xTedgPGqxW0AOI8Qhh0 3iZ1MPaDXFxThk2xkaFNoyZXFsk
+RYMX2wcKCBAr24UyPD7xwmjaTn ltTLJvfn8PIx1d6niwS4A9IJ3yM
+rzRwTcFvttcN1ZpX2xv4j3tSdJu e7qkflB7xu4svAaP0viZBsL0i7p
+hlK0e0wAQ3VLuJcsfIYPvb4JVud i74Df1OCy9IeJBu8NDlTp2y1n7P
+2mxS4wUimwlLmI1xp6QW6NSU361 2xlY56rkpkZQvrDHS9Bdcr7UCLc
+m5MDZOIFEFlxGiLuAzWzFSsWcye 3jxU9JPQsyOJUlvqiqp7Wxrh7lx
+ym7Kst6a4uodryxqbGOxmewF235 npewafIUs36lXv0vO2XVLc1dvpP
+hm58Jw4Lw8OIeECIq5qyPYhAeRJ nPHeauU0udKIpFH208cxhnvmHFB
+zWoIgZ7mgmPkaZjG0102BSKFIqQ 90kdQ1a9T43QFrNsM6fMbOtPvXM
+wWt4JYXTg5Wr3xBW2phBrMKgp3x ruqgv96eGHRd7RYI6WgO3WS0ltz
+b1BT309QWjtFUlJPLmXmrcHOWEL o4YpZFPVfDY9DhusH3Oeay885Un
+bOVr292mwn3jxr1e0NmUPM1rcjo kduzG33eOgzXyG8WB2jEGVZsYh4
+4jeFXQYytChdZYE9JYO7Un87IlW ySD4ngJf55JK4lLpZdbB6RXRoxh
+tuFaWiqX0TXoWu7DGNcmX3UW7sT nfXwfcU9srlohAY5uQoqXVPPTJ4
+la6QA9tk4Foq8OBH2Dyh5dTcw6H kiSPqUIue8ZjW7m5wwcG0nBvnPX
+pVNKXVQFukBaCz6ML7GH3kiPlQP tQuBMdsr1ITxReUggzTvFWuM62E
+5leCCi7ZF0CawAfM5Qo2ECKPprc hmBlsgbOEtimncgOtgb0iGq0nfm
+m5gPWFZFIp4UJFABgWyLkbXv8GX tHMtnEaGrOn85VV0UOL7HWpesnZ
+7Fdh7gUq3plvQqxRbNYhWvDABXA rxJY4yTcy1RNks2Z8IDQ9rlrztG
+3kmfoWWEc9Vtyuaf9v5VipRgdjx w45S9FlEbiE9kNB6HB1LylJIz9l
+7QH5p5BF582k6qHufCKjftfkqWH juK8arhvSoYPX7pehMTcveBnvrm
+wkeOjIcpuqLMW4GnVowlM9VI0JE qSL3AzseBFMpIuGu4IJkALqeBCP
+4yIQq1e6iOcaZ5rLDG3lZBP3j7a cP0NONwG57wEsAigznPUiRJDGcz
+8Td0kkocW6sD3uRpzwfMfkqMWhx 4L5UpoqW4tlUfFdrofZfWyzTEpR
+iBGRbLvg6kVc7wbS8wDdVHq6otm 5I2qNMU2zLadu64xvDdIZN8BWWQ
+9lfz2W2uGjyow3am00rsPJ8iOyq 2NmHaeRVY9G8DNWWbfOwIvN9qkj
+sONh3LYGFcVDTy8pm1tbSOB13Li bB78Pwxxcgv7373XImCcRosV5UO
+7kwcLFNt887saoQAL7EY0XnW7VI tbCszsGlgVu4o5o3xmuqqwP2YZ
+rHUg2AuIuLSIYMYFgavVwqt1jtc 8om7pVOurYPutfrSpamLJkWIWDB
+2BvtvDUyxiMJ4dmKfiQf4qdOHQN 4iVHd706yRkJTc7CPskJGsWA0ul
+o9VXYOuaJxCEKOxbA86xqtwmqYn g3aBdOE2ZxG5b7Bph9JRA18bgvD
+2JRyCKaRKyJAVpsIHeLvPw5nHmw hZU95VffUahAM1gcP5ButSvNRUy
+1mqL7VG4Ix8wmxwypmCA1HTHBky zpNCDu7U2qI6HwoB73F9N21TKiq
+aDcIt4NHURLKnAEu7gow51Yd00Q aSzksA99NjwACscJDEbqUrcZ4X9
+8j58iEBw9pOXFD2L0nt0ZXeHviB oxvyeGbThCzkTFFAHLqFiaGFQcL
+7fU5dSqKRL4XHeEUz62rCKBfYok qWZA2v9kya5KKm4yyS4KnUP4PMD
+tnLxPpajkbVdbQl5B9CuD7sSpz9 AdfVA7kXRQtJTnCeSNkN04tSCEJ
+3MGQD4yXokufNlW1AyRXdiy7ytP EzXKORJQnHDxpuIsTSr6vcYphh
+sX9idXDqRUxE5ffww3n3RV5gL55 8zZyMSOX9xMWwdZpoA4LNIPrRIE
+vz3Vd6nfq9YZrVvyYx5RHFaYKV3 2fgtXvJu3k6YGqInZuneKRlMxmG
+85zUipgVy2QbvAJ6djZXYaGckMv jCboqVwsIfulihBlLSML7HTtNON
+2C8QCXdMlojTxZjfBlINr4FWcb6 w8MRs258qhjQPdzesUhcPwiMDCy
+jnLnLYP5pGDfri04gxtAqAvkHMw cXzXS7BMUgItTnFpbHqBRNOtW0z
+lHu1wtNaczFPGFDTrjCSzeLPTKN dZiKJJGA0STshD9OL79754l57SE
+dUkAmAyPVqubSBNRjRqCgHggZcK u9rFLTC62CrXWPxvBgos1ofeas0
+clq4So9spa9cXk3MZy2iMdqkxP2 ofUWSpDkpM2ysOwzReY4qmGw5TR
+tYzFuYXmT8LOYASlFCkaPiAFAl0 rqnFK6y1tGpieezm52LdM1GWd6b
+zPib4ukTSdXvHP9pxGkFCe34f3y vB9q4ZQ1rxeMbnzij4BSiWH3K8o
+x21s3p5wPww534nYj1cWakTcqz4 njRCsVGgRgTp5wOvsRwKAu5W9oN
+ffMUgkDZICNiyaws1Jkv8qG8uFW c9OS9GI6G9XyI2LTpf7oDttzGhj
+1O9jUvqkHaGBMVRyOJz1AlkmALW k4T9Xcemh1zwv3hBbvoBjeYknWJ
+nTr0lvAzeQmUjgSgDEHTJpnrxTz 8QlvZbGQ0Vhs8FzRYKusLMjycs
+sNjL6SqErDBE8OUZlrDLkexfsCj 3svXyzdGVerYfSqHT631ZqllMNM
+35IU0Mq0zFsN1mYwDGts5mKc77n vREEMPrkxsyXzXydBOHEuIyYYo8
+dmJW8IAKHKxFNiUnoDR7JfsK7Rp lBHtoPQArApyG6JOqe97xdarOaC
+qJf2TzE8nRTFbFMPJNW6c8mI0KU ntQ0odcz5dCw7Fwqwxr3Fqv5ovi
+8bokS83zGdhaXgN9tjidUKmAftW tM33oOnh9gmA4QwHD85UELKkSnO
+38Xr1JnV1ZcLQ55zmdSp6n475cZ 1RSEhYD9hsistHmX8cYdHHdwvfM
+wVYREutTvI2tmxr6ujrHT704wGF t2A4ReaTlH5ND9IQ5deB1TM69jY
+momkKuWburNTqKBF6ez7rvhYVhE 70LvwkcyicWUn14MaNElZ7aozWr
+ognkaUSNgJe1a2pjB4UNdzEo5jT uxCVLGgkBPI9bUUgLj3DYuRMhbg
+grCGLCcTHv9TChibzOwzUpykcjB ibMWQlfplnxozByo6aTBgxah2JA
+r6q9wZK5a2K51KFj4LWVID6Ja1r nv7jj3B0iX6hdxWRyFl0ieHvs95
+tWsNYbrqy1p1w6K9zRk0mSchztT A8bWnBcCLPOudlQ9OpqZxznWfB4
+fhbiz5BsGUVEZmzPP72SoPlbMz0 eZFiArFmfn0cnay5HkElicoxqHA
+r8anWUCVK7MZEolcfPrM9eFkRO4 dXOV5hIaYPCbldfQfKaCeEsjqkK
+iLgRu4hhSr6V1uManX6ukDriiSc ap5bC3zZGohZ3Wg1MEpeXjOOj3h
+iAo1hlzsPV9XpYcLQp6Ud065tGO pNgx4WzFnE35w8jkZulmtr1W6dM
+4wBG5kbfagTQclETblPRRGihk0I ppNa0dwks9nvreRkmzZqkZnQmAL
+ls6zswrOZVhCXQBh96DlbnLBajM vECPYkDPSoPiG0D2wg1Swrde1Go
+fhHB1uvfFKKFbj6bTKE8xdtsjKi oZkwUIPJXtTqrYEnDblD2BmqrQE
+9bUIrDKnesNbBL1nAl1nt7gtocE tEkKHhx7uMrrw3w9B0rD2SBYKCK
+lz8vNyXeidqqOdJW9ZjnDAMb5Vr q1Bro06Jyx6rOzFfeZA1XdTqUaW
+fptnZJbLzKUHeNlYrAynbyoL5YJ tYiGhG5ThSIXzezSy1HNkYhnB6j
+hUl7gSvkGygyk9wt3zy5NqpC5bb 2ei1T33JPSmn7lTjI0xJxvvtOHS
+4adI7IaveWb7EidYXfLb3MK3CgO a4oqKxq2FvmuPZiqVUbo1tR3pVD
+3wknM629Vryofb1HNo2YnLQnQyn 1dSuyZmDDFpMENZEh6zDvTCKcOw
+b3rEtLKyOnF89mcK75GXDXdmOEf mkpFBainOIfW7kp3uyvfbLsqSww
+scVEaJEwP8zUix8vgmMoJJ9Nq0w qosdhFaDxrJymc68PUN7h1ZFDeN
+2yhg0mZQMhDyvUQ4rG1IZ4oIA8L 6EaCZ9B0xaWc18q6MCPWoLNxCBk
+b4Oe15CGLL61Ped0RAS9JpqdmCt 53qrLADLqLsGoLVGaAkpe6The0K
+kZ2nZw8D681aphje8NJi8EfbL1U l4Kqc2QtRPCuAlqNRrL4IXAB2fo
+aByfQOQBNa4CMFwIgq3QrqY2ZHh c3Xm5HMr9ozhkBO3uSD0edkc6nR
+o8UhmEbWPHmTUxP0lMuCoqNkbB3 b2gB5Wm6IlJ5kY0edhDr0fMRyE3
+hMRIyBjPzxaSXWM06se3OcNjIQa nid49SAoogqpgl1zMBauh9z1nwM
+8FxWgsfDNosewo7H65oE4QkOb7g 8FxWgsfDNosewo7H65oE4QkOb7g
+xXxuJPNUDZ0vjsAXca0O5p3leVB zyTQsIv4rcpiqS8NAgUdiETZVxL
+rLOk4z9zL1tTukIYV56P94aZXKk 54zmtFeSZkuywEICITYzmvtt1uA
+puHRt6Raovm5ujGCdwLWvRv4NHU 78b8zhZxAKWTxbaimQ2DrVzg8xs
+cJRPOLEexI7qp2DKtFfCh7YaaUG o5sfBByAMOxtMdUujCocJiUXvy3
+5rhTDKUhPYvpdQIijFIs5VoWsON zgquGem3SzaeXFtaHxEhVTZSUnJ
+kWZ7RkvFqxjgmSzveIF4NwOG9qW Diwwr8A7xdZq1gVytOFMvh4aTa
+4rbcp3ng8n1MKHjpeqW0L7Fnpzz ireebMninrA84fCm7dnnQbks8Vb
+mYtqgWCJiXpDeZwjVcC3OQGD8IR 6pQUE2pXkLmO0ILzIUMIzSdhDXN
+r0VWVTYlqdRCK5ZoOdNnHdqM2gt 1jGlzJ18VzDLT1mhAs75GOqDsbH
+1lX74fPZsBoOyyE5fWL5xT7k9sV i2AG3k1FhbE31pmPYZnvadZXNWN
+z2x2Y4tncefsIU7h82gmUM5vnBJ i9V1uuUzJFPjdXOg6knfHci8Mha
+qtgFcnwh9dAFLocsDk2ySDVS8UF kmDbDd5KYXkku9orr7lpPIqFpwE
+sQckQRt17VaWbo39GIu0TMOiszq 8AT6uyU9xlYEkEBG7a4bEqDwmoo
+xtKLvpOfARi1XVm8u2FTdhY5Piq akGc89RksTJBrAxJR0yRdQDX7Tt
+1NBtOH3KPU9UUp1vzVHJ8qzdW88 n8V74XsupbyTqFcqEtdV7XoAGJW
+iNDVBFNz4XyYzM9Lwip6atSTFqf sLhNWflXzGpR65ThTZDtZYByJK0
+cHRAbVdsCWFaQrswRsBP7Bn255W cHRAbVdsCWFaQrswRsBP7Bn255W
+9gC88zYUBARRSThcG93MvW14sqx pPdP0aI4jQmxr1aPJT34BDJZcg6
+kCGlIMHnOm8JPXq3rXM6c5wMxcT tuUtAUuVMe6u4bwcQoZXtqbIfNd
+VHSzNBTwxV8vh7wylo7O9CLdac tEOv8xzRs5vK4q0y7Xf3FeifBCj
+xfsFerGhO1h6rLk8vwLgMyQ8WVJ 9Pl8Mrs9NiYujaowRa777XlWV12
+kZokxQtzMPURvijWYFuvh1fAvnv 1t7T1QuPmJMGSasSbkL0LcrwWwC
+wnE24UPCPQsQnbBOu4zVE2qaDNm 6Tg2nfY8HxWDcbEugfdwsE92KBz
+31FGQu3OnwdmS4COquENe0vMZc0 1Kol9WME8Ly1DtuW8smwSHArdue
+tCrB8pcjadZjsDk7rleGJaIv78k xvY1vxxyHC3OogbmHnjCBst1Ei
+voMB69AsLnPNmtfbrBl0lbeFKDH hWBm0DbW5VLpcgWYPMwVlKQzadZ
+6WTiOCfDPP8XV4jqfloiVWf7KHq oYIgH1agTtlALFvxXOUdQArdyKn
+43I9DcNoCzpyzK8JCkJYpHqHqGG sFSg5QQt3YDLiZi4woxXaiiRato
+gix9thDBXfjJ8M7rYbihqbQGBcP fwFxJEyVR1XPxHSInRM9wtQvkuu
+dLlH4aNHdnmf62umnInL8xPlPzw gxRFfdvVgaK6uR85nQiOUgU3tIP
+loSpBeirRfTPJ3cMIqpQArstGhh fpcRRoGsi37Whvwudwua9joknt3
+yHA9Fc37VmpUA5UncTxxo3rTGVA wAwhsSU052X0narrImSFbU6FMe3
+buqmCdFQEWwEpL3agGgg2GVjN2d 1CflqL2Nst6TXPfsFgdHOTa4ZUw
+lV5OpzAss1z06YNagOVap1I35mH 4EuaTSAtry843qrr6XNfuAt8W1O
+uLOmOF5IzWoyrgIF5MfUnh5pa1X iVVZo61NYltTH8iWZSXhmTMDeVe
+jAbexAtB0aSfP5Ay4TpWHARyVnG shMwRJ2M1JysUqtG4frxBz1LHsd
+iHMbrTHJwocsNvo5murCBw0CwTo h8G79rtm1zFBoWBv562zFPAAozb
+1g0dhYtq4irTY1GPXvft6k4YLjm 6dBqIUrUXgOSApmbEedSqhUqAlW
+hNEokmUke0dazoBhttFN0o3L7Xv xNzz8C1OIV0ZPZ0dENKzd6F2fJf
+fECBtHlr0RB3foNHDiCBXeg9Bv9 FsRzFBlybk2EdviTG3d4GUrm7S
+lbctonEnewCYZ4FYoTZhs8cidAl 3eeCxYYH6sHbSzy6YSz4H3mqq7o
+le1gPiqeWrCj5FkjBtcF9clFmdX 3jfVcI7Y7YWJjni8KfIYXnICENg
+p4RafgAPk558muOjnBMHhMArjS2 rczhMyMpbONy2WL1AEVmUZQFw0m
+9OkCLM73MIU2CrKZbqiT8Ln1wY2 o4bIaSSfu6JVmzJYDmVVQCJeD5b
+onTSipZ8R3bliBdKfPtsDuHTdlL ir4i6jQfMQlUU5kWu8ktn7Ino2d
+vN5B5WgYscRGcQpVhHl6p9DDTP0 qWykrk2hAMOsJ20zlCfC1pbOo1P
+qvktm0BHcnmDpul4Hz01GIazWPr raa9BIxugs5nchxxyLCPzyBM1kI
+7Bjd8kfmDSOzpmhySpEhkUyK2oH dvWgzrTEwA2DGIozUdIN3E66Jbm
+uAR0AWqhQL1hQa69UDEbb2rE5Wx wDr9Ar2IYGqsYaaVVscUCKNiAOJ
+iQ5ztdjvteGeboxtmRdXEChJOHh 8gQH8yWyC3Rir1YfhsYaRsnoUYL
+ceG9VzoRAVGwivFU403Wc3AHRys agyt42Ue42ekpTBfUEBbPdPBRff
+nNAeTmF4CtdSgMDplXTDPOpYzsX wPbW6JJqL71VxJjZYXEgTx92Xzc
+an0nD6uq6byfxXCfk6lQBzdL2J1 eWNyIYmAqaaFx66omQWV4CjuTLw
+e0FqKFvGPdQNWG8tF9cZBtev9Em eJfdF1cpDqhuBuQ3WUe8tsQDyJ1
+hw0ZEHAaTqTxSXGVwUFX7uvanSA nzqX6pBjBC8fkzM0dM5IEvOP5g6
+9gztZXuHLG6AJ0fgqGd7Q43cWRI oRrjbEiOUYquoWUwxWISe4npxg4
+klPO5oh1LOxiPpdDXZo1ADgpKcw qrgHPjDgKKMsgbbZwGmi4mxk2iG
+r1x5JGpyqZU8PYhbs4UcrO1Xb6x 5SVwDvxuRAxBt56KBE9j19fJxgx
+63N9uy8nd9j7Eog2axPQ8lbr3Wj ll9Gd8PQ6IMTVx5i9kQspLQrWVw
+ob1NaOSYDC4iBaFkTgIUecaMFGT uEBHW7DacW3lB4GAtBN4y4FjEh6
+i0enkzsL5dPeneWnjl1fCWm6L7k q5wYYVKFE188YEerwmzNlCWfCEW
+iTNHwO896WKkaoPtpMMS74d8VNi wpz5w8a8wSEgXEJjmUe0XQ6fmAB
+erzbMlcNHOdx24AXOcn2ZKA7R1q 71YIw64QsuofK4Q0oGFN6yxYKyD
+kMKyx1k8hWWscYFnPbnxxN4Eqo4 w2Ywkv5ZRvMB2OpRda7ZtrEH75X
+k9tv1rXZbOhH7eiCk378x61kNQ1 lQItgaM6jpK2suvgry4xHYoFzrr
+qNbMsKVzigERgJUbwf8pKyZogpb gbeKeU9hhJqDB3TkvlEsxCR7HvD
+sizg1AU8f8JDZX4QIgE4pjUMBvx o9LqHNU8M80FCgAZ25BImKEgHDk
+aRgPnx4aPS96f7CnhJH7IG5dN1A 3570CCMasQ09DkOk9ZmlClWQa28
+hNfAYNCMRthp9iruF5Q6S1z4bVA 8xiGwts7VfiJFTOsxHy6ez92Izi
+1WV7WlTS8LI1L5NkCgjWT9GSW3O vNNI5QK9RY49Cu3DPJHVZzpo4Ar
+vz0w9BSehcqjDcJOjRaCk7fgJe7 9Yr8hU6nSJjhvrvlSqoGefVJXBc
+hQq8xZe5uLjFzSBt4LanNP7SQjl ztqh4SsGpVkdoaOYGWdzXPIrMv4
+gQRfiyfGvr1az0quaYyMram3Aqt f4DLMSdam1oe63epYF8ZCHVyPRf
+mbFUr8hTOzrBCgAekAVRiXYgj2H 72l5RtRzoD7wEp1t76noBsY3s4c
+wVbeL6fkbTKSmNfalj4VoAUUqJv dM4VZR6fbtfdCzQIyB5RPPjvIZg
+m3mmFkPQKvPZq5exmh0bDuXlD9T uSoeUWs9ejbpUfeOYwO3iac4FEs
+neZ0ykEsPqxamsX6o5QNUFILQrz 8bkGuKLu65NfaTjXskjULBe9Sr2
+u0wpPYjuSt8DIe1Y3Vapnh8jcKE 5ra5LFSNVudkNziPHoPFwezNBIS
+tcrkfB8SRPQCgwI88hQScua6nxh yfN5EdaSwPQDEc4KXJeA9F03a7G
+2w09J0KUnVtJvqPYu8N63XjAyCR jWTZnC9xzYD2cU7ZmkCYigWtkwF
+tPq0R4jTO4Ey8ZspFaWK9wGA4Ls h3VpGwrFapVzNpAa6xD1brVNCil
+6v1zYh2FKOYVddY5pCQhd4PO9uX 4TAF4tOv0ovR5r8BLERX1tACls3
+fY8MAv403bTIfFPP4ePdHGHUKrp fY8MAv403bTIfFPP4ePdHGHUKrp
+oVKX1Pt1q7jXTkTk51mu2S0sAB0 2wtNGijWJqPTcAPZZRy5jLE4ClC
+w9RaPHov8oM5cnzeE27isnFMsvS eXNy1qc8dhy9ZHooaOy9MuKqMyd
+k3mW4qfJo6SKqe6laRyNGnbB9n5 wPvxgucNz0AX7kdFsNrCcOqNbyi
+7E8nLijS9AwwUEPu2oFYOVKhdFA tPDeEf62MCaH2jQPKV13Uh2R1jb
+rtGDOeG9LzoerkDGZF9dnVeLppL m0yS5wGtZkIX0chMarijkQsUKC2
+9Jw6jys7q9gjzVX5zm1z0gC8gY9 sdT851HGAgPMpZY53ZaMv6Faoc6
+a9sa6ERZCpplbPEO7OMWE763CLD 3hvTbMw2jIgYFNvNn48ULB7lnls
+lYfRc57Kx9VgLZ48iulu0HKnM15 uq42ZMNOAju7ceT0dxgUa7F3iF0
+6gt44oqb4nE8vflPElffeGwsHVl fEZC5neFw2eIvaFIsq2usfta9RD
+nnl6OWkyPpuMm595hmAxNW3rZFn xYNbbJ1jBImgZp28cckcs0jEiuV`.split('\n').map(q=>q.split(' '));
+// в Claude внешние картинки запрещены, там страница остаётся без постеров
+const po=!/claude|anthropic/.test(location.hostname);document.body.classList.toggle('po',po);
+const pic=(f,w,W,H,c)=>po?`<img class="${c}" src="https://image.tmdb.org/t/p/w${w}/${PO[f.n-1][L==='uk'?1:0]}.jpg" width="${W}" height="${H}" alt="" loading="lazy">`:'';
+const IC=new Map();
 const IM='0111161 0468569 0108052 0110912 0167260 0120737 0167261 0109830 0137523 0120689 1375666 0133093 0816692 0114369 0102926 0110413 0245429 0118799 0120815 0103064 0172495 0253474 6751668 0482571 0407887 2582802 1675434 0209144 1853728 0317248 0114814 0119217 0268978 0112573 0361748 0167404 1130884 0120382 0477348 0469494 0364569 0338013 0118715 0208092 0120735 0105236 0113277 0110357 0910970 1392190 15398776 1160419 15239678 1856101 2543164 0107290 0120338 0993846 0264464 0119472 6966692 7286456 2267998 1392214 0180093 0211915 0119698 0107048 0120586 4154756 4154796 0372784 1345836 0266697 0434409 1291584 1979320 1950186 3659388 2119532 8579674 0325980 0499549 2380307 1049413 0114709 4633694 0347149 5311514 2278388 8946378 1663202 1285016 0454921 0405159 1028532 0119174 0289879 1631867 1745960 0405094 0169547 1187043 8267604 1255953 2106476 1832382 0105695 0119488 0112641 0363163 0457430 0117951 0116282 0353969 1305806 0118694 5027774 3011894 0112471 0381681 0246578 0114746 0119116 0401792 0108399 0166924 0175880 0947798 0276919 1798709 0206634 0319061 0325710 0162222 0472043 1205489 2024544 0395169 0107207 3170832 1895587 10272386 0327056 0113247 0443706 0139654 2872718 0780504 0144084 0361862 0118971 0230600 0387564 0298130 5052448 1139797 3460252 0119177 1136608 0756683 6710474 0116367 0120669 0109506 0119094 0117500 0416449 0258463 0381061 2911666 0371746 2015381 3315342 0240772 0112384 0241527 0113497 0110475 0109686 1119646 0365748 0314331 0332280 3783958 0978762 0126029 0266543 0198781 0317705 0382932 2096673 0435761 0892769 0268380 0129167 0107688 4729430 29623480 9362722 2084970 8367814 5700672 0485947 0238380 0304141 1201607 0107818 0101414 0103639 0449059 1022603 1659337 0335266 0106519 0421715 0440963 4912910 1074638 1431045 1877832 1843866 0848228 3501632 2948356 2245084 3521164 0398286 2948372 1772341 0441773 1323594 0432283 0327597 5323662 4302938 1504320 1010048 1024648 0790636 1454029 1125849 0352248 1210166 1535109 3741834 4846340 2543472 2980516 2562232 1065073 4034228 7653254 2584384 10288566 7131622 0265086 0450259 0399295 0765429 0780536 0814314 0914798 0758758 1727824 1156398 3799694 3890160 0425112 0425210 0454848 0443543 0945513 1276104 1182345 0470752 0117381 1568346 2397535 1457767 0988045 0936501 0328107 2802144 1670345 0480249 1219289 0454876 0359950 1605783 2194499 1045658 1220719 3397884 4857264 0372824 0105323 4901306 0106977 1596363 0378194 5013056 1454468 0388795 0414387 0783233 0108550 0119822 0104257 0986264 5074352 33764258 12042730 0120363 0249462 0102138 0245712 2338151 0181689 0289043 0119008 0299977 0190332 0215750 0113568 14230458 14849194 0964517 0498380 0118749 0120601 1403865 0381849 0156887 0109424 0338564 4016934 0257044 0903624 0112864 0796366 0119654 0120762 1250777 10872600 1270798 0330373 1490017 0486655 1570728 0099685 0099785 0088763 0088247 0095016 0081505 0086250 0082971 0080684 0083866 0099487 0099348 0099077 0100157 0090605 0083658 0084787 0087843 0095953 0097165 0093058 0095327 0091251 0097576 0095765 0082096 0081398 0092005 0096874 0086879 0100150 0100802 0091763 0094625 0080678 0087544 0088846 0094226 0090756 0091605 0100405 0099653 0093773 0087332 0096283 0092890 0083944 0096438 0093409 0094721'.split(' ');
 const SITE='https://barsukr.github.io/filmy/';
 const GU={'драма':'драма','криминал':'кримінал','боевик':'бойовик','история':'історія','чёрная комедия':'чорна комедія','комедия':'комедія','фэнтези':'фентезі','мелодрама':'мелодрама','триллер':'трилер','фантастика':'фантастика','детектив':'детектив','аниме':'аніме','военный':'воєнний','исторический боевик':'історичний бойовик','музыка':'музика','вестерн':'вестерн','биография':'біографія','мистика':'містика','мультфильм':'мультфільм','приключения':'пригоди','катастрофа':'катастрофа','спорт':'спорт','ужасы':'жахи','мюзикл':'мюзикл'};
 const T={
-uk:{sim:'Схожі зі списку',back:'Назад',onimdb:'Відкрити на IMDb',nd:'Увімкніть хоча б одне десятиліття.',how:'Як читати список',shs:'Поділитися',mvs:'Перенести',mv2:' позначки',filters:'Фільтри',reset:'Скинути',undo:'Скасувати',up:'Наверх',gone:(t,a)=>`«${t}»: змінено позначку «${a}»`,level:'Рівень',anyl:'Усі рівні',lv:{L:['Легенди','Легенда','Змінили кіно, їх знають усі, хочеться передивлятися'],M:["Обов'язково","Обов'язково",'Сильні фільми, які варто побачити хоча б раз'],G:['Чудові','Чудовий','Дуже хороші, але на любителя жанру'],E:['На вечір','На вечір','Легкі й захопливі: подивився і задоволений']},title:'400 найкращих фільмів',intro:"Фільми з 1980 року, які варто подивитися хоча б раз. Спочатку легенди, далі за рівнями. Число ліворуч — місце у списку, воно суб'єктивне. Число праворуч — оцінка глядачів на IMDb із 10, вона веде на сторінку фільму там. Натисніть на картку, щоб побачити подробиці.",share:'Поділитися «Хочу»',move:'Перенести позначки',search:'Назва, режисер, актор',genre:'Жанр',mood:'Настрій',years:'Роки',length:'Тривалість',sort:'Сортування',random:'Що подивитися сьогодні',addall:'Додати все в «Хочу»',closesel:'Закрити добірку',
+uk:{tmdb:'Постери надано TMDB.',sim:'Схожі зі списку',back:'Назад',onimdb:'Відкрити на IMDb',nd:'Увімкніть хоча б одне десятиліття.',how:'Як читати список',shs:'Поділитися',mvs:'Перенести',mv2:' позначки',filters:'Фільтри',reset:'Скинути',undo:'Скасувати',up:'Наверх',gone:(t,a)=>`«${t}»: змінено позначку «${a}»`,level:'Рівень',anyl:'Усі рівні',lv:{L:['Легенди','Легенда','Змінили кіно, їх знають усі, хочеться передивлятися'],M:["Обов'язково","Обов'язково",'Сильні фільми, які варто побачити хоча б раз'],G:['Чудові','Чудовий','Дуже хороші, але на любителя жанру'],E:['На вечір','На вечір','Легкі й захопливі: подивився і задоволений']},title:'400 найкращих фільмів',intro:"Фільми з 1980 року, які варто подивитися хоча б раз. Спочатку легенди, далі за рівнями. Число ліворуч — місце у списку, воно суб'єктивне. Число праворуч — оцінка глядачів на IMDb із 10, вона веде на сторінку фільму там. Натисніть на картку, щоб побачити подробиці.",share:'Поділитися «Хочу»',move:'Перенести позначки',search:'Назва, режисер, актор',genre:'Жанр',mood:'Настрій',years:'Роки',length:'Тривалість',sort:'Сортування',random:'Що подивитися сьогодні',addall:'Додати все в «Хочу»',closesel:'Закрити добірку',
 foot:"Порядок, рівні й настрій суб'єктивні. Рейтинги IMDb приблизно для 360 фільмів звірено 30 грудня 2026 року за списками цього року, решті може бути кілька років. Українські назви звірено з Вікіпедією. Тривалість указано для основної версії фільму.",
 all:'Усі',left:'Лишилися',want:'Хочу',seen:'Бачив',friend:'Від друга',anyg:'Усі жанри',anym:'Настрій',anyy:'Усі роки',anyt:'Тривалість',t100:'До 1 год 40 хв',t120:'До 2 годин',t150:'До 2,5 години',long:'Понад 2,5 години',
 sn:'За місцем',sr:'За рейтингом IMDb',su:'За моєю оцінкою',sy:'Спочатку нові',sd:'Спочатку короткі',st:'За назвою',table:'Таблиця',cards:'Картки',my:'Моя оцінка',of:'із 10',trailer:'Трейлер',where:'Де дивитися',online:'дивитися онлайн',again:'Інший фільм',close:'Закрити',
@@ -948,7 +1356,7 @@ fr:n=>`Добірка друга: ${n}`,shp:n=>`У добірці фільмів
 imt:'Додати позначки?',imp:n=>`Посилання містить позначки з іншого пристрою: ${n}. Для цих фільмів вони замінять поточні.`,imy:'Додати',cancel:'Скасувати',
 local:'Позначки зберігаються лише в цьому браузері.',conn:'Підключаю спільне сховище позначок…',sync:'Позначки збережено, вони видимі на всіх ваших пристроях.',fail:'Не вдалося зберегти у спільне сховище. Позначки лишилися в цьому браузері.',late:'Спільне сховище поки не відповідає. Позначки зберігаються в цьому браузері.',
 moods:{l:'легке',d:'для двох',s:'для всієї родини',v:'надихає',n:'напружене',x:"неочікувана розв'язка",e:'епічне',t:'важке'}},
-ru:{sim:'Похожие из списка',back:'Назад',onimdb:'Открыть на IMDb',nd:'Включите хотя бы одно десятилетие.',how:'Как читать список',shs:'Поделиться',mvs:'Перенести',mv2:' отметки',filters:'Фильтры',reset:'Сбросить',undo:'Отменить',up:'Наверх',gone:(t,a)=>`«${t}»: изменена отметка «${a}»`,level:'Уровень',anyl:'Все уровни',lv:{L:['Легенды','Легенда','Изменили кино, их знают все, хочется пересматривать'],M:['Обязательно','Обязательно','Сильные фильмы, которые стоит увидеть хотя бы раз'],G:['Отличные','Отличный','Очень хорошие, но на любителя жанра'],E:['На вечер','На вечер','Лёгкие и увлекательные: посмотрел и доволен']},title:'400 лучших фильмов',intro:'Фильмы с 1980 года, которые стоит посмотреть хотя бы раз. Сначала легенды, дальше по уровням. Число слева — место в списке, оно субъективное. Число справа — оценка зрителей на IMDb из 10, она ведёт на страницу фильма там. Нажмите на карточку, чтобы увидеть подробности.',share:'Поделиться «Хочу»',move:'Перенести отметки',search:'Название, режиссёр, актёр',genre:'Жанр',mood:'Настроение',years:'Годы',length:'Длительность',sort:'Сортировка',random:'Что посмотреть сегодня',addall:'Добавить всё в «Хочу»',closesel:'Закрыть подборку',
+ru:{tmdb:'Постеры предоставлены TMDB.',sim:'Похожие из списка',back:'Назад',onimdb:'Открыть на IMDb',nd:'Включите хотя бы одно десятилетие.',how:'Как читать список',shs:'Поделиться',mvs:'Перенести',mv2:' отметки',filters:'Фильтры',reset:'Сбросить',undo:'Отменить',up:'Наверх',gone:(t,a)=>`«${t}»: изменена отметка «${a}»`,level:'Уровень',anyl:'Все уровни',lv:{L:['Легенды','Легенда','Изменили кино, их знают все, хочется пересматривать'],M:['Обязательно','Обязательно','Сильные фильмы, которые стоит увидеть хотя бы раз'],G:['Отличные','Отличный','Очень хорошие, но на любителя жанра'],E:['На вечер','На вечер','Лёгкие и увлекательные: посмотрел и доволен']},title:'400 лучших фильмов',intro:'Фильмы с 1980 года, которые стоит посмотреть хотя бы раз. Сначала легенды, дальше по уровням. Число слева — место в списке, оно субъективное. Число справа — оценка зрителей на IMDb из 10, она ведёт на страницу фильма там. Нажмите на карточку, чтобы увидеть подробности.',share:'Поделиться «Хочу»',move:'Перенести отметки',search:'Название, режиссёр, актёр',genre:'Жанр',mood:'Настроение',years:'Годы',length:'Длительность',sort:'Сортировка',random:'Что посмотреть сегодня',addall:'Добавить всё в «Хочу»',closesel:'Закрыть подборку',
 foot:'Порядок, уровни и настроения субъективные. Рейтинги IMDb примерно для 360 фильмов сверены 30 декабря 2026 года по спискам этого года, остальным может быть несколько лет. Украинские названия сверены с Википедией. Длительность указана для основной версии фильма.',
 all:'Все',left:'Остались',want:'Хочу',seen:'Видел',friend:'От друга',anyg:'Все жанры',anym:'Настроение',anyy:'Все годы',anyt:'Длительность',t100:'До 1 ч 40 мин',t120:'До 2 часов',t150:'До 2,5 часа',long:'Больше 2,5 часа',
 sn:'По месту',sr:'По рейтингу IMDb',su:'По моей оценке',sy:'Сначала новые',sd:'Сначала короткие',st:'По названию',table:'Таблица',cards:'Карточки',my:'Моя оценка',of:'из 10',trailer:'Трейлер',where:'Где смотреть',online:'смотреть онлайн',again:'Другой фильм',close:'Закрыть',
@@ -987,7 +1395,7 @@ const rate=(f,p)=>`<select class="e" id="${p}${f.n}" data-n="${f.n}" aria-label=
 const tog=(f,a,txt=true)=>`<button class="k" type="button" id="${a[0]}${f.n}" data-n="${f.n}" data-a="${a}" aria-pressed="${st(f)[a]}" aria-label="${T[L][a]}: ${f[L].t}">${txt?T[L][a]:''}</button>`;
 const ttl=f=>`<button class="tt" type="button" id="t${f.n}" data-n="${f.n}" data-a="open">${f[L].t}</button>`;
 const bad=f=>`<span class="lv ${f.l}">${T[L].lv[f.l][1]}</span>`;
-const card=f=>{const x=st(f);return`<li class="${x.seen?'v':''}"><span class="n">${f.pl}</span><h2>${ttl(f)}</h2>${rt(f,1)}<div class="c"><p class="m">${f.y} · ${gen(f)} · ${dur(f.mi)}</p><p class="d">${f[L].d}</p><p class="m">${bad(f)} ${mds(f)}</p><div class="a">${tog(f,'seen')}${x.seen?rate(f,'r'):tog(f,'want')}<a class="y" href="${yt(f)}" target="_blank" rel="noopener">${T[L].trailer}</a><a class="y" href="${gg(f)}" target="_blank" rel="noopener">${T[L].where}</a></div></div></li>`};
+const card=f=>{const x=st(f);return`<li class="${x.seen?'v':''}">${pic(f,185,76,114,'pi')}<span class="n">${f.pl}</span><h2>${ttl(f)}</h2>${rt(f,1)}<div class="c"><p class="m">${f.y} · ${gen(f)} · ${dur(f.mi)}</p><p class="d">${f[L].d}</p><p class="m">${bad(f)} ${mds(f)}</p><div class="a">${tog(f,'seen')}${x.seen?rate(f,'r'):tog(f,'want')}<a class="y" href="${yt(f)}" target="_blank" rel="noopener">${T[L].trailer}</a><a class="y" href="${gg(f)}" target="_blank" rel="noopener">${T[L].where}</a></div></div></li>`};
 const row=f=>{const x=st(f);return`<tr class="${x.seen?'v':''}"><td><span class="n">${f.pl}</span></td><td>${ttl(f)}<small>${f.en}</small></td><td>${bad(f)}</td><td>${f.y}</td><td class="gn">${gen(f)}</td><td class="di">${f.di}</td><td>${dur(f.mi)}</td><td>${rt(f,0)}</td><td>${tog(f,'seen',false)}</td><td>${x.seen?'':tog(f,'want',false)}</td><td>${x.seen?rate(f,'r'):''}</td><td class="tl"><a class="y" href="${yt(f)}" target="_blank" rel="noopener">${T[L].trailer}</a></td><td><a class="y" href="${gg(f)}" target="_blank" rel="noopener">${T[L].where}</a></td></tr>`};
 const SORT={n:(a,b)=>a.pl-b.pl,r:(a,b)=>b.r-a.r,u:(a,b)=>st(b).rate-st(a).rate,y:(a,b)=>b.y-a.y,d:(a,b)=>a.mi-b.mi,t:(a,b)=>a[L].t.localeCompare(b[L].t,L)};
 const draw=()=>{
@@ -996,6 +1404,7 @@ const draw=()=>{
  const a=match().filter(f=>view==='all'||(view==='left'?!st(f).seen:view==='friend'?friend?.has(f.n):st(f)[view])).sort((x,y)=>k*SORT[s](x,y)||x.pl-y.pl);
  const th=(c,t)=>`<th aria-sort="${s===c?((c==='n'||c==='t'||c==='d')!==rev?'ascending':'descending'):'none'}"><button type="button" id="h-${c}" data-s="${c}">${t}${s===c?((c==='n'||c==='t'||c==='d')!==rev?' ↑':' ↓'):''}</button></th>`;
  $('list').innerHTML=!a.length?'':tb?`<table><thead><tr>${th('n','№')}${th('t',T[L].name)}<th>${T[L].level}</th>${th('y',T[L].year)}<th class="gn">${T[L].genre}</th><th class="di">${T[L].dir}</th>${th('d',T[L].time)}${th('r','IMDb')}<th>${T[L].seen}</th><th>${T[L].want}</th>${th('u',T[L].my)}<th class="tl"></th><th></th></tr></thead><tbody>${a.map(row).join('')}</tbody></table>`:s==='n'&&!rev?[...LV].map(l=>[l,a.filter(f=>f.l===l)]).filter(x=>x[1].length).map(([l,b])=>`<h3><span class="lv ${l}">${T[L].lv[l][0]}</span>${T[L].lv[l][2]}</h3><ol>${b.map(card).join('')}</ol>`).join(''):`<ol>${a.map(card).join('')}</ol>`;
+ for(const i of $('list').querySelectorAll('img')){const o=IC.get(i.src);if(o)i.replaceWith(o);else IC.set(i.src,i)}
  for(const b of $('lg').children)b.setAttribute('aria-pressed',b.dataset.v===$('l').value);
  if(/^([srwt]\d+|h-.)$/.test(fo))$(fo)?.focus({preventScroll:true});
  $('no').hidden=a.length>0;$('no').textContent=!dec.size&&view!=='friend'?T[L].nd:view==='want'?T[L].nw:view==='seen'?T[L].ns:T[L].no;
@@ -1038,10 +1447,10 @@ const info=()=>{
  const f=cur,t=T[L];
  if(!f){$('dlg').innerHTML=`<h2 id="dt">${t.nr}</h2><div class="b"><button type="button" data-a="close">${t.close}</button></div>`;return}
  const x=st(f),o=f.o||f.en,e=XT[f.n-1];
- $('dlg').innerHTML=`<div class="dh">${hist.length?`<button type="button" class="bk" data-a="back">← ${t.back}</button>`:''}<button type="button" class="cx" data-a="close" aria-label="${t.close}" title="${t.close}">×</button></div><h2 id="dt" tabindex="-1">${f[L].t}</h2><p class="m">${f.y} · ${gen(f)} · ${dur(f.mi)}</p><p>${e[L]}</p><p>${bad(f)} <span class="m">${mds(f)}</span></p>
+ $('dlg').innerHTML=`<div class="dh">${hist.length?`<button type="button" class="bk" data-a="back">← ${t.back}</button>`:''}<button type="button" class="cx" data-a="close" aria-label="${t.close}" title="${t.close}">×</button></div><div class="hd">${pic(f,342,110,165,'pd')}<div><h2 id="dt" tabindex="-1">${f[L].t}</h2><p class="m">${f.y} · ${gen(f)} · ${dur(f.mi)}</p><p>${bad(f)} <span class="m">${mds(f)}</span></p></div></div><p>${e[L]}</p>
 <div class="b g2">${rnd&&!hist.length?`<button class="p" type="button" id="xa" data-a="again">${t.again}</button>`:''}<a href="${yt(f)}" target="_blank" rel="noopener">${t.trailer}</a><a href="${gg(f)}" target="_blank" rel="noopener">${t.where}</a><button type="button" id="xs" data-a="seen" aria-pressed="${x.seen}">${x.seen?'✓ ':''}${t.seen}</button>${x.seen?rate(f,'x'):`<button type="button" id="xw" data-a="want" aria-pressed="${x.want}">${x.want?'✓ ':''}${t.want}</button>`}<a class="wd" href="${im(f)}" target="_blank" rel="noopener" title="${t.onimdb}">IMDb ${num(f.r)}</a></div>
 <dl><dt>${t.orig}</dt><dd>${o}</dd>${f.o&&f.o!==f.en?`<dt>${t.eng}</dt><dd>${f.en}</dd>`:''}<dt>${t.dir}</dt><dd>${f.di}</dd><dt>${t.cast}</dt><dd>${f.ca}</dd><dt>${t.place}</dt><dd>${f.pl}</dd></dl>
-<h4>${t.sim}</h4><div class="sm">${e.s.map(n=>{const g=F[n-1];return`<button type="button" data-a="go" data-n="${n}"><b>${st(g).seen?'✓ ':''}${g[L].t}</b><span>${g.y} · IMDb ${num(g.r)}</span></button>`}).join('')}</div>`;
+<h4>${t.sim}</h4><div class="sm">${e.s.map(n=>{const g=F[n-1];return`<button type="button" data-a="go" data-n="${n}">${pic(g,154,44,66,'ps')}<b>${st(g).seen?'✓ ':''}${g[L].t}</b><span>${g.y} · IMDb ${num(g.r)}</span></button>`}).join('')}</div>`;
 };
 const roll=()=>{let a=match().filter(f=>!st(f).seen&&(view!=='friend'||friend?.has(f.n))&&(view!=='want'||st(f).want));if(a.length>1)a=a.filter(f=>f!==cur);cur=a[Math.floor(Math.random()*a.length)]||null;info()};
 for(const[i,e]of[['q','input'],['l','change'],['g','change'],['m','change'],['t','change'],['s','change']])$(i).addEventListener(e,()=>{if(i==='s')rev=false;draw();if(i!=='q'||wide.matches)top()});
