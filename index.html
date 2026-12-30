@@ -7,16 +7,15 @@
 <meta property="og:title" content="Кіно на вечір">
 <meta property="og:description" content="400 фільмів і 150 серіалів, які варто подивитися хоча б раз. Жанри, настрій, трейлери та випадковий вибір.">
 <meta property="og:url" content="https://barsukr.github.io/filmy/">
-<meta property="og:image" content="https://barsukr.github.io/filmy/kino.png">
+<meta property="og:image" content="https://barsukr.github.io/filmy/neon-uk.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#b01027">
+<meta name="theme-color" content="#1b1018">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b01027'/%3E%3Cpath d='M12 9l12 7-12 7z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23140c14'/%3E%3Crect x='3' y='3' width='26' height='26' rx='6' fill='none' stroke='%2319d8e6' stroke-width='2'/%3E%3Cpath d='M12 9.5l10.5 6.5L12 22.5z' fill='%23ff2a6d' stroke='%23ffc2d5' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Golos+Text:wght@400;500;600&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#190b0e);--ink:light-dark(#210d11,#f8ecec);--dim:light-dark(#6d5358,#c0a4a8);--line:light-dark(#ecdcdc,#3b2025);--red:#b01027;--num:light-dark(#b01027,#ff8390);--field:light-dark(#fff,#2a1419);--soft:light-dark(#fbf1f1,#241216)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root,:root[data-theme]{color-scheme:dark;--bg:#110d14;--ink:#f3f1f8;--dim:#b0aabd;--line:#ffffff1c;--red:#d11350;--num:#7deff5;--field:#211823;--soft:#1b141e;--pk:#ff2a6d;--cy:#19d8e6}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Golos Text",system-ui,sans-serif;overflow-x:clip}
 h1,h2,.n,.r{font-family:Oswald,"Arial Narrow",sans-serif;font-weight:600;line-height:1.1;margin:0}
@@ -147,6 +146,30 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:16p
 #tp{position:fixed;right:16px;bottom:16px;z-index:4;width:48px;height:48px;border:0;border-radius:50%;background:var(--red);color:#fff;font-size:22px;box-shadow:0 2px 10px #0006}
 #un{position:fixed;left:16px;bottom:16px;z-index:5;max-width:min(440px,calc(100% - 92px));display:flex;align-items:center;gap:12px;padding:6px 8px 6px 16px;border-radius:10px;background:#210d11;color:#fff;box-shadow:0 2px 14px #0008;font-size:15px}
 #un button{flex:none;min-height:44px;padding:0 12px;border:0;background:none;color:#ffb3bc;font-weight:600}
+</style>
+<style>
+/* неон на кирпичной стене */
+header{background:radial-gradient(60% 90% at 25% 45%,#ff2a6d55,#0000),radial-gradient(40% 80% at 85% 30%,#19d8e633,#0000),linear-gradient(#0000 55%,#110d14),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='48'%3E%3Crect width='96' height='48' fill='%230e0a10'/%3E%3Crect x='1' y='1' width='45' height='21' rx='1.5' fill='%232b1a22'/%3E%3Crect x='49' y='1' width='45' height='21' rx='1.5' fill='%23261720'/%3E%3Crect x='-23' y='25' width='45' height='21' rx='1.5' fill='%2328181f'/%3E%3Crect x='25' y='25' width='45' height='21' rx='1.5' fill='%232f1c25'/%3E%3Crect x='73' y='25' width='45' height='21' rx='1.5' fill='%2328181f'/%3E%3C/svg%3E")}
+nav{background:var(--bg);padding-top:10px}
+h1{width:fit-content;margin:6px 0 16px;padding:.2em .55em .28em;border:3px solid #c4fbff;border-radius:14px;background:#0c080fd9;color:#fff;letter-spacing:.03em;text-shadow:0 0 3px #ff9dbb,0 0 12px var(--pk),0 0 28px var(--pk),0 0 60px var(--pk);box-shadow:0 0 12px var(--cy),0 0 34px #19d8e688,inset 0 0 14px #19d8e688;animation:on 1.3s linear both}
+@keyframes on{0%,6%{color:#6b4553;text-shadow:none;border-color:#35555a;box-shadow:none}8%,13%{color:#fff}15%,30%{color:#6b4553;text-shadow:none;border-color:#35555a;box-shadow:none}33%,42%{color:#fff}45%,52%{color:#8d5a6c;text-shadow:none}56%{color:#fff}}
+#kd button{background:#110d14cc;border-color:#ffffff66}#kd [aria-pressed=true]{background:#110d14cc;color:#fff;border-color:var(--cy);box-shadow:0 0 14px #19d8e699,inset 0 0 12px #19d8e655;text-shadow:0 0 8px var(--cy)}
+.top button{background:#110d14cc;border-color:#ffffff55}.top button[aria-pressed=true]{background:#110d14cc;color:#fff;border-color:var(--cy);box-shadow:0 0 10px #19d8e677}
+.bar{background:#ffffff1f}.bar i{background:var(--cy);box-shadow:0 0 10px var(--cy)}
+#tabs button[aria-pressed=true]{border-color:var(--pk);box-shadow:0 10px 14px -9px var(--pk)}
+.f #go{background:#ff2a6d22;border:2px solid #ff9dbb;color:#fff;box-shadow:0 0 14px #ff2a6d88,inset 0 0 10px #ff2a6d44}.f #fl{border-color:#ffffff66}
+h3{border-bottom-color:var(--num);box-shadow:0 9px 9px -9px var(--cy)}
+.pi,.pd,.ps{box-shadow:0 0 0 1px #19d8e666,0 0 14px #19d8e640}
+.k[aria-pressed=true]::before{box-shadow:0 0 10px #ff2a6daa}
+.p{box-shadow:0 0 14px #ff2a6d77;border-color:#ff9dbb!important}
+:is(.rt,.vd) [aria-pressed=true]{border-color:#ff9dbb;box-shadow:0 0 10px #ff2a6d88}
+dialog{border:2px solid #aef6fb;box-shadow:0 0 14px var(--cy),0 0 46px #19d8e666}#pv{border:0;box-shadow:none}
+dialog::backdrop{background:#08050bd9}
+dialog h2{text-shadow:0 0 14px #ff2a6daa,0 0 32px #ff2a6d88}
+.msg{border-color:#ff9dbb;box-shadow:0 0 14px #ff2a6d66}
+#tp{background:#110d14e6;border:2px solid #ff9dbb;box-shadow:0 0 14px #ff2a6d99}
+#un{background:#1f1420;border:1px solid var(--cy);box-shadow:0 0 16px #19d8e666}#un button{color:var(--num)}
+@media(max-width:899px){h1{width:100%;text-align:center}}
 </style>
 <button id="tp" type="button" hidden>↑</button><div id="un" role="status" hidden><span id="ut"></span><button id="ub" type="button"></button></div>
 <footer class="w"><p id="st" role="status"></p><p data-t="foot"></p><p id="tm"><a href="https://www.themoviedb.org/" target="_blank" rel="noopener"><img src="https://www.themoviedb.org/assets/v4/logos/v2/blue_long_2-9665a76b1ae401a510ec1e0ca40ddcb3b0cfe45f1d51b77a308fea0845885648.svg" alt="TMDB" height="16" loading="lazy"></a><span><span data-t="tmdb"></span> <span lang="en">This product uses the TMDB API but is not endorsed or certified by TMDB.</span></span></p><p id="tv" hidden><span data-t="tvm"></span> <a href="https://www.tvmaze.com/" target="_blank" rel="noopener">TVmaze</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</p><p id="im" lang="en">Information courtesy of <a href="https://www.imdb.com/" target="_blank" rel="noopener">IMDb</a>. Used with permission.</p></footer>
@@ -1523,7 +1546,7 @@ const CN={US:['США','США'],GB:['Великобритания','Велик�
 const lnd=(f,n=9)=>f.c.slice(0,n).map(c=>CN[c][L==='ru'?0:1].replace(/ /g,'\u00a0')).join(', ');
 const ALL=[...FM,...SM];let kind='f',F=FM;
 // ссылки для друзей ведут на ru.html и uk.html: там превью на нужном языке, дальше они сами открывают сайт
-const SITE='https://barsukr.github.io/filmy/',lnk=()=>SITE+(L==='ru'?'ru':'uk');
+const SITE='https://barsukr.github.io/filmy/',lnk=()=>SITE+(L==='ru'?'kino-ru':'kino');
 const GU={'драма':'драма','криминал':'кримінал','боевик':'бойовик','история':'історія','чёрная комедия':'чорна комедія','комедия':'комедія','фэнтези':'фентезі','мелодрама':'мелодрама','триллер':'трилер','фантастика':'фантастика','детектив':'детектив','аниме':'аніме','военный':'воєнний','исторический боевик':'історичний бойовик','музыка':'музика','вестерн':'вестерн','биография':'біографія','мистика':'містика','мультфильм':'мультфільм','приключения':'пригоди','катастрофа':'катастрофа','спорт':'спорт','ужасы':'жахи','мюзикл':'мюзикл'};
 const TF={
 uk:{rol:['режисер','актор','сценарист','автор'],gfind:'Знайти в Google',ctr:'Країна',ctr2:'Країни',adv:'Порадити другу',advs:'Порадити',askb:'Запитати друга, чи бачив',ansh:'Відповісти другу',adh:'Порадити другу',ash:'Запитати друга',mr:'Моя оцінка',lkq:k=>k==='s'?'Чим сподобався серіал':'Чим сподобався фільм',opt:"необов'язково",vdq:'Вам сподобалося?',vd:{g:'Так',m:'Так собі',b:'Ні'},vdt:{g:'сподобався',m:'так собі',b:'не сподобався'},pre:'Друг побачить:',kd:{f:'фільм',s:'серіал'},
