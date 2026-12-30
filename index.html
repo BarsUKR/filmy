@@ -1679,7 +1679,7 @@ $('rc').addEventListener('click',async e=>{if(e.target===$('rc'))return $('rc').
 $('rc').addEventListener('close',()=>{draw();if($('dlg').open)info()});
 const big=f=>{const lo=f.img?`https://static.tvmaze.com/uploads/images/medium_portrait/${f.img}.jpg`:`https://image.tmdb.org/t/p/w342/${f.po[L==='uk'?1:0]}.jpg`,hi=f.img?`https://static.tvmaze.com/uploads/images/original_untouched/${f.img}.jpg`:`https://image.tmdb.org/t/p/w780/${f.po[L==='uk'?1:0]}.jpg`;
  $('pv').innerHTML=`<img src="${lo}" alt="${esc(f[L].t)}"><button type="button" class="cx" aria-label="${T[L].close}">×</button>`;show($('pv'));const i=new Image();i.onload=()=>{const p=$('pv').querySelector('img');if(p&&p.src===lo)p.src=hi};i.src=hi};
-$('pv').addEventListener('click',()=>$('pv').close());$('pv').addEventListener('close',()=>{$('pv').innerHTML=''});
+$('pv').addEventListener('click',()=>$('pv').close());$('pv').addEventListener('close',()=>{if(!$('pv').open)$('pv').innerHTML=''});
 let hist=[];
 const info=()=>{
  const f=cur,t=T[L];
@@ -1710,7 +1710,7 @@ $('list').addEventListener('change',e=>{if(e.target.matches('select'))put(F[e.ta
 $('list').addEventListener('focusout',()=>{if(dirty)setTimeout(draw)});
 $('go').addEventListener('click',()=>{rnd=true;hist=[];roll();($('dlg').showModal(),$('dlg').scrollTop=0)});
 $('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))return $('dlg').close();const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;if(a==='close')return $('dlg').close();if(a==='pv')return big(cur);if(a==='rec'||a==='ask')return talk(cur,a);if(a==='yes'){put(cur,{seen:true,want:false});info();return talk(cur,'ans')}if(a==='no'){msg=null;return info()}if(a==='go'||a==='back'){if(a==='go'){hist.push(cur);cur=F[b.dataset.n-1]}else cur=hist.pop();info();$('dlg').scrollTop=0;return $('dt').focus()}if(a==='again'){roll();return $('xa')?.focus()}flip(cur,a);info();draw();$(b.id)?.focus()});
-$('dlg').addEventListener('close',()=>{if(msg){msg=null;clear()}});
+$('dlg').addEventListener('close',()=>{if(msg&&!$('dlg').open){msg=null;clear()}});
 $('dlg').addEventListener('change',e=>{put(cur,{rate:+e.target.value});draw()});
 // ссылки: #want=1-5-9 подборка для друга, #marks=1v9-2w отметки для своего второго устройства
 let act=null;
