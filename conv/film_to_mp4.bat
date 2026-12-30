@@ -48,7 +48,7 @@ $vf += ',format=yuv420p'
 
 $out = Join-Path ([IO.Path]::GetDirectoryName($film)) ([IO.Path]::GetFileNameWithoutExtension($film) + ' 1080p.mp4')
 $common = @('-hide_banner','-loglevel','warning','-stats','-y','-i',$film,'-map',"0:$($video.index)")
-if ($audio.Count) { $common += @('-map',"0:$($audio[$pick].index)",'-c:a','aac','-b:a','256k','-ac','2') }
+if ($audio.Count) { $common += @('-map',"0:$($audio[$pick].index)",'-c:a','aac','-b:a','256k','-ac','2','-af','aresample=ocl=stereo:rematrix_maxval=1,volume=1.4,alimiter=limit=0.84:attack=10:release=200:level=disabled') }
 $common += @('-sn','-dn','-map_chapters','-1')
 $gpu = @('-vf',$vf,'-c:v','h264_nvenc','-preset','p5','-rc','vbr','-cq','21','-b:v','0','-maxrate','14M','-bufsize','28M','-profile:v','high')
 $cpu = @('-vf',$vf,'-c:v','libx264','-preset','veryfast','-crf','20','-maxrate','14M','-bufsize','28M')
