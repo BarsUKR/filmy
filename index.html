@@ -1522,7 +1522,8 @@ for(const[A,q]of[[FM,'US US,GB US US NZ,US NZ,US NZ,US US US,DE US US,GB US,AU U
 const CN={US:['США','США'],GB:['Великобритания','Велика Британія'],NZ:['Новая Зеландия','Нова Зеландія'],DE:['Германия','Німеччина'],WG:['ФРГ','ФРН'],AU:['Австралия','Австралія'],FR:['Франция','Франція'],JP:['Япония','Японія'],IT:['Италия','Італія'],PL:['Польша','Польща'],BR:['Бразилия','Бразилія'],KR:['Южная Корея','Південна Корея'],HK:['Гонконг','Гонконг'],SU:['СССР','СРСР'],CA:['Канада','Канада'],IN:['Индия','Індія'],LB:['Ливан','Ліван'],DK:['Дания','Данія'],SE:['Швеция','Швеція'],IR:['Иран','Іран'],AT:['Австрия','Австрія'],ES:['Испания','Іспанія'],MX:['Мексика','Мексика'],AR:['Аргентина','Аргентина'],IE:['Ирландия','Ірландія'],CZ:['Чехия','Чехія'],CH:['Швейцария','Швейцарія'],ZA:['ЮАР','ПАР'],BE:['Бельгия','Бельгія'],NL:['Нидерланды','Нідерланди'],CN:['Китай','Китай'],TW:['Тайвань','Тайвань'],UA:['Украина','Україна']};
 const lnd=(f,n=9)=>f.c.slice(0,n).map(c=>CN[c][L==='ru'?0:1].replace(/ /g,'\u00a0')).join(', ');
 const ALL=[...FM,...SM];let kind='f',F=FM;
-const SITE='https://barsukr.github.io/filmy/';
+// ссылки для друзей ведут на ru.html и uk.html: там превью на нужном языке, дальше они сами открывают сайт
+const SITE='https://barsukr.github.io/filmy/',lnk=()=>SITE+(L==='ru'?'ru':'uk');
 const GU={'драма':'драма','криминал':'кримінал','боевик':'бойовик','история':'історія','чёрная комедия':'чорна комедія','комедия':'комедія','фэнтези':'фентезі','мелодрама':'мелодрама','триллер':'трилер','фантастика':'фантастика','детектив':'детектив','аниме':'аніме','военный':'воєнний','исторический боевик':'історичний бойовик','музыка':'музика','вестерн':'вестерн','биография':'біографія','мистика':'містика','мультфильм':'мультфільм','приключения':'пригоди','катастрофа':'катастрофа','спорт':'спорт','ужасы':'жахи','мюзикл':'мюзикл'};
 const TF={
 uk:{rol:['режисер','актор','сценарист','автор'],gfind:'Знайти в Google',ctr:'Країна',ctr2:'Країни',adv:'Порадити другу',advs:'Порадити',askb:'Запитати друга, чи бачив',ansh:'Відповісти другу',adh:'Порадити другу',ash:'Запитати друга',mr:'Моя оцінка',lkq:k=>k==='s'?'Чим сподобався серіал':'Чим сподобався фільм',opt:"необов'язково",vdq:'Вам сподобалося?',vd:{g:'Так',m:'Так собі',b:'Ні'},vdt:{g:'сподобався',m:'так собі',b:'не сподобався'},pre:'Друг побачить:',kd:{f:'фільм',s:'серіал'},
@@ -1662,7 +1663,7 @@ const show=d=>{if(!d.open)d.showModal();d.scrollTop=0};
 let R=null,RL='',RT='';
 const upd=()=>{const t=T[L],{f,m}=R,k=t.kd[f.kind||'f'],q=`«${f[L].t}» (${f.y})`,id=(f.kind==='s'?'s':'f')+f.n,z=[...R.lk].sort().join(''),l=lks(f.kind,z);
  const a=m==='ask'?t.mask(k,q):m==='ans'?t.mans(k,q,t.vdt[R.v]):t.mrec(k,q),e=m==='ask'?'':(R.r?' '+t.mrt(R.r):'')+(l.length?' '+t.mlk(l.join(', ')):'');
- RT=a+e;RL=SITE+(m==='ask'?`#ask=${id}`:m==='ans'?`#ans=${id}.${R.r}.${z||0}.${R.v}`:`#rec=${id}.${R.r}.${z||0}`);
+ RT=a+e;RL=lnk()+(m==='ask'?`#ask=${id}`:m==='ans'?`#ans=${id}.${R.r}.${z||0}.${R.v}`:`#rec=${id}.${R.r}.${z||0}`);
  // Viber принимает до 200 знаков, поэтому длинный текст сокращаем: подробности всё равно в ссылке
  const vb=[RT,...l.map((_,i)=>a+(R.r?' '+t.mrt(R.r):'')+' '+t.mlk(l.slice(0,l.length-1-i).join(', ')+t.etc)).slice(0,-1),a+(R.r&&m!=='ask'?' '+t.mrt(R.r):''),a,q].find(x=>(x+'\n'+RL).length<=200)||q;
  $('rp').textContent=RT;$('rg').href='https://t.me/share/url?url='+encodeURIComponent(RL)+'&text='+encodeURIComponent(RT);$('rv').href='viber://forward?text='+encodeURIComponent(vb+'\n'+RL);$('rk').textContent=t.cpl;
@@ -1721,8 +1722,8 @@ const box=(h,p,link,b,x,fn)=>{$('it').textContent=h;$('ip').textContent=p;$('il'
 const copy=async()=>{try{await navigator.clipboard.writeText($('il').value);$('ic').textContent=T[L].copied}catch(e){$('il').focus();$('il').select();$('ic').textContent=T[L].sel}};
 $('ic').addEventListener('click',()=>act?.());$('ix').addEventListener('click',()=>$('io').close());
 $('io').addEventListener('click',e=>{if(e.target===$('io'))$('io').close()});
-$('sh').addEventListener('click',()=>{const w=F.filter(f=>st(f).want).map(f=>(kind==='s'?'s':'')+f.n),t=T[L];w.length?box(t.share,t.shp(w.length),SITE+'#want='+w.join('-'),t.copy,t.close,copy):box(t.share,t.sh0,'','',t.close)});
-$('mv').addEventListener('click',()=>{const w=ALL.filter(f=>st(f).want||st(f).seen).map(f=>(f.kind==='s'?'s':'')+f.n+(st(f).seen?'v'+(st(f).rate||''):'w')),t=T[L];w.length?box(t.move,t.mvp,SITE+'#marks='+w.join('-'),t.copy,t.close,copy):box(t.move,t.mv0,'','',t.close)});
+$('sh').addEventListener('click',()=>{const w=F.filter(f=>st(f).want).map(f=>(kind==='s'?'s':'')+f.n),t=T[L];w.length?box(t.share,t.shp(w.length),lnk()+'#want='+w.join('-'),t.copy,t.close,copy):box(t.share,t.sh0,'','',t.close)});
+$('mv').addEventListener('click',()=>{const w=ALL.filter(f=>st(f).want||st(f).seen).map(f=>(f.kind==='s'?'s':'')+f.n+(st(f).seen?'v'+(st(f).rate||''):'w')),t=T[L];w.length?box(t.move,t.mvp,lnk()+'#marks='+w.join('-'),t.copy,t.close,copy):box(t.move,t.mv0,'','',t.close)});
 const clear=()=>{try{history.replaceState(null,'',location.pathname+location.search+(kind==='s'?'#series':''))}catch(e){}};
 $('frx').addEventListener('click',()=>{friend=null;view='all';clear();tabs();draw()});
 $('fra').addEventListener('click',()=>{for(const n of friend){const f=F[n-1];if(!st(f).seen&&!st(f).want)put(f,{want:true})}friend=null;view='want';clear();tabs();draw();top()});
