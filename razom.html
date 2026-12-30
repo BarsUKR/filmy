@@ -276,7 +276,7 @@ function host(){$('host').hidden=false;
    const s=cap.call(v);for(let i=0;i<20&&!s.getVideoTracks().length;i++)await new Promise(r=>setTimeout(r,100));if(src===cur)begin(s,'f')}};
  v.onplay=v.onpause=e=>{if(mode!=='f')return;all(state());if(!v.ended&&!v.seeking&&v.currentTime>1)cast({t:'nt',k:e.type==='pause'?'pa':'pp',p:pn(who)});who=null};
  v.onended=()=>{if(mode==='f'){all({t:'end'});seenEnd()}};
- $('bt').onclick=async()=>{let s;try{s=await navigator.mediaDevices.getDisplayMedia({video:{width:{ideal:1920},height:{ideal:1080},frameRate:{ideal:30,max:60}},audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false},selfBrowserSurface:'exclude',systemAudio:'include',surfaceSwitching:'include'})}catch(e){return}
+ $('bt').onclick=async()=>{let s;try{s=await navigator.mediaDevices.getDisplayMedia({video:{width:{ideal:1920},height:{ideal:1080},frameRate:{ideal:60,max:60}},audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false},selfBrowserSurface:'exclude',systemAudio:'include',surfaceSwitching:'include'})}catch(e){return}
   stop();v.onerror=v.onloadeddata=null;v.controls=false;v.muted=true;v.srcObject=s;v.play().catch(()=>{});begin(s,'t')};
  $('sp').onclick=()=>stop();$('q').onchange=()=>{for(const g of G.values())tune(g)};
  $('cp').onclick=async()=>{try{await navigator.clipboard.writeText(txt()+'\n'+url());$('cp').textContent=t.cpd;setTimeout(()=>$('cp').textContent=t.cp,2000)}catch(e){getSelection().selectAllChildren($('lk'))}};
