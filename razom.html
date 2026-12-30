@@ -17,6 +17,8 @@ button:disabled{opacity:.45;cursor:default}:focus-visible{outline:3px solid var(
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin:18px 0}.two>div,.box{border:1px solid var(--line);border-radius:14px;padding:16px;background:#17111b}.two button{width:100%;margin-bottom:10px}.two p{margin:0}
 .box{margin:0 0 14px}#lk{display:block;overflow-wrap:anywhere;margin-bottom:12px;color:var(--num)}
 #vb{position:relative;background:#000;border-radius:14px;overflow:hidden;margin:0 0 14px;box-shadow:0 0 0 2px #aef6fb,0 0 14px var(--cy),0 0 40px #19d8e644}video{display:block;width:100%;aspect-ratio:16/9;max-height:78vh;background:#000}
+video[controlslist]::-webkit-media-controls-fullscreen-button{display:none}
+#fb{position:absolute;right:10px;top:10px;display:flex;gap:8px;transition:opacity .25s}#fb button{background:#110d14d9;border-color:#ffffff55;min-width:48px;padding:8px 12px}#vb.q #fb{opacity:0;pointer-events:none}#vb.q #fb:focus-within{opacity:1;pointer-events:auto}#vb.q{cursor:none}#vb:fullscreen{margin:0;border-radius:0;box-shadow:none}#vb:fullscreen video{width:100vw;height:100vh;max-height:none;aspect-ratio:auto;object-fit:contain}
 #ov{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;padding:16px;background:#0b0710d9}#ov p{margin:0}#ov .p{font-size:20px;min-height:58px;padding:0 34px}
 #st{min-height:24px;font-weight:600}.err{border-color:#ff9dbb;box-shadow:0 0 12px #ff2a6d55}ul{margin:0;padding:0;list-style:none}li{padding:7px 0;border-top:1px solid #ffffff14}li:first-child{border:0}li small{color:var(--dim);display:block;font-size:14px;font-variant-numeric:tabular-nums}
 label{display:flex;flex-wrap:wrap;align-items:center;gap:8px}details{margin-top:16px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:4px}details li{list-style:none}
@@ -29,7 +31,7 @@ label{display:flex;flex-wrap:wrap;align-items:center;gap:8px}details{margin-top:
 <div class="box" id="lb" hidden><h2 id="lt"></h2><a id="lk" target="_blank" rel="noopener"></a><div class="row" style="margin:0"><button type="button" class="p" id="cp"></button><a class="b" id="tg" target="_blank" rel="noopener">Telegram</a><a class="b" id="vi">Viber</a></div></div>
 <div class="two"><div><button type="button" class="p" id="bf"></button><input type="file" id="fi" accept="video/*,.mkv" hidden><p class="dim" id="hf"></p></div><div id="tabbox"><button type="button" id="bt"></button><p class="dim" id="ht"></p></div></div>
 </section>
-<div id="vb" hidden><video id="v" playsinline></video><div id="ov" hidden><p id="ot"></p><button type="button" class="p" id="go"></button></div></div>
+<div id="vb" hidden><video id="v" playsinline controlslist="nofullscreen"></video><div id="fb"><button type="button" id="p2" hidden></button><button type="button" id="f2"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path id="fp"/></svg></button></div><div id="ov" hidden><p id="ot"></p><button type="button" class="p" id="go"></button></div></div>
 <div class="row" id="gc" hidden><button type="button" id="pz"></button><button type="button" id="fs"></button></div>
 <section id="hc" hidden><div class="row"><label><span id="ql"></span><select id="q"><option value="1080">1080p</option><option value="720">720p</option><option value="480">480p</option></select></label><button type="button" id="sp"></button></div>
 <div class="box"><h2 id="gt"></h2><ul id="gl"></ul><p class="dim" id="g0" style="margin:0"></p></div></section>
@@ -44,7 +46,7 @@ const X={uk:{back:'← До списку фільмів',h:'Дивимось р�
 hf:'Фільм із вашого комп’ютера. Найкраща якість. Файл нікуди не завантажується, відео йде напряму до друзів. Надійніше за все MP4.',ht:'Відео з іншої вкладки браузера. Увімкніть «Також поділитися звуком вкладки». Захищені сервіси, як-от Netflix, покажуть чорний екран.',
 notab:'Показ вкладки працює лише на комп’ютері, у Chrome або Edge.',ql:'Якість',sp:'Зупинити показ',gt:n=>`Глядачі: ${n}`,g0:'Поки нікого. Надішліть посилання друзям.',go:'Дивитися',ready:'Вас запросили на спільний перегляд',
 s0:'Створюю кімнату…',s1:'Кімната готова. Оберіть, що показувати.',s2:'Показ іде. Не закривайте й не згортайте цю вкладку.',s2t:'Показ іде. Не закривайте цю вкладку.',c0:'З’єднуюсь…',c1:'Ви в кімнаті. Чекаємо, поки ввімкнуть фільм.',c2:'Ви дивитеся разом із друзями',c3:'Зв’язок перервався, з’єднуюсь знову…',
-end:'Показ зупинено. Чекаємо на наступний.',gone:'Кімната закрита або посилання застаріло. Попросіть нове і відкрийте його.',full:'У кімнаті вже 10 глядачів, більше комп’ютер не витягне.',pz:'Пауза для всіх',pl:'Продовжити для всіх',ask:'Попросити паузу',asked:n=>`${n} просить паузу`,fs:'На весь екран',guest:n=>`Глядач ${n}`,wait:'з’єднується…',
+end:'Показ зупинено. Чекаємо на наступний.',gone:'Кімната закрита або посилання застаріло. Попросіть нове і відкрийте його.',full:'У кімнаті вже 10 глядачів, більше комп’ютер не витягне.',pz:'Пауза для всіх',pl:'Продовжити для всіх',ask:'Попросити паузу',asked:n=>`${n} просить паузу`,fs:'На весь екран',fx:'Вийти з повного екрана',guest:n=>`Глядач ${n}`,wait:'з’єднується…',
 dir:'напряму',rel:'через проміжний сервер',cpu:'комп’ютер не встигає, спробуйте 720p',bw:'не вистачає швидкості інтернету',fps:'к/с',mb:'Мбіт/с',
 nov:'Браузер не відкрив цей файл. Спробуйте MP4 (H.264, звук AAC).',noa:'У показі немає звуку. Для файла: звук у форматі, якого браузер не знає (часто AC3 або DTS). Для вкладки: увімкніть «Також поділитися звуком вкладки» і почніть знову.',net:'Не вдалося під’єднатися до сервісу кімнат. Перевірте інтернет і оновіть сторінку.',p2p:'Пряме з’єднання не встановилося. Таке буває в мобільному інтернеті, спробуйте Wi-Fi.',old:'Цей браузер не вміє показувати відео з файла. Відкрийте сторінку в Chrome або Edge.',
 nt:'Поради',nl:['Показуйте з комп’ютера, дивитися можна й з телефона.','На кожного глядача потрібно до 8 Мбіт/с вихідної швидкості.','Якщо картинка смикається, оберіть 720p.','Пауза діє на всіх: зупинили ви, зупинилось у кожного.','Посилання працює, поки відкрита вкладка того, хто показує. Діліться ним лише зі своїми.'],txt:'Дивимось кіно разом! Відкрий посилання й натисни «Дивитися»:'},
@@ -52,7 +54,7 @@ ru:{back:'← К списку фильмов',h:'Смотрим вместе',lt
 hf:'Фильм с вашего компьютера. Лучшее качество. Файл никуда не загружается, видео идёт напрямую к друзьям. Надёжнее всего MP4.',ht:'Видео из другой вкладки браузера. Включите «Также предоставить доступ к аудио на вкладке». Защищённые сервисы, например Netflix, покажут чёрный экран.',
 notab:'Показ вкладки работает только на компьютере, в Chrome или Edge.',ql:'Качество',sp:'Остановить показ',gt:n=>`Зрители: ${n}`,g0:'Пока никого. Отправьте ссылку друзьям.',go:'Смотреть',ready:'Вас пригласили на совместный просмотр',
 s0:'Создаю комнату…',s1:'Комната готова. Выберите, что показывать.',s2:'Показ идёт. Не закрывайте и не сворачивайте эту вкладку.',s2t:'Показ идёт. Не закрывайте эту вкладку.',c0:'Соединяюсь…',c1:'Вы в комнате. Ждём, пока включат фильм.',c2:'Вы смотрите вместе с друзьями',c3:'Связь прервалась, соединяюсь снова…',
-end:'Показ остановлен. Ждём следующий.',gone:'Комната закрыта или ссылка устарела. Попросите новую и откройте её.',full:'В комнате уже 10 зрителей, больше компьютер не вытянет.',pz:'Пауза для всех',pl:'Продолжить для всех',ask:'Попросить паузу',asked:n=>`${n} просит паузу`,fs:'На весь экран',guest:n=>`Зритель ${n}`,wait:'соединяется…',
+end:'Показ остановлен. Ждём следующий.',gone:'Комната закрыта или ссылка устарела. Попросите новую и откройте её.',full:'В комнате уже 10 зрителей, больше компьютер не вытянет.',pz:'Пауза для всех',pl:'Продолжить для всех',ask:'Попросить паузу',asked:n=>`${n} просит паузу`,fs:'На весь экран',fx:'Выйти из полного экрана',guest:n=>`Зритель ${n}`,wait:'соединяется…',
 dir:'напрямую',rel:'через промежуточный сервер',cpu:'компьютер не успевает, попробуйте 720p',bw:'не хватает скорости интернета',fps:'к/с',mb:'Мбит/с',
 nov:'Браузер не открыл этот файл. Попробуйте MP4 (H.264, звук AAC).',noa:'В показе нет звука. Для файла: звук в формате, которого браузер не знает (часто AC3 или DTS). Для вкладки: включите доступ к аудио на вкладке и начните снова.',net:'Не удалось подключиться к сервису комнат. Проверьте интернет и обновите страницу.',p2p:'Прямое соединение не установилось. Такое бывает в мобильном интернете, попробуйте Wi-Fi.',old:'Этот браузер не умеет показывать видео из файла. Откройте страницу в Chrome или Edge.',
 nt:'Советы',nl:['Показывайте с компьютера, смотреть можно и с телефона.','На каждого зрителя нужно до 8 Мбит/с исходящей скорости.','Если картинка дёргается, выберите 720p.','Пауза действует на всех: остановили вы, остановилось у каждого.','Ссылка работает, пока открыта вкладка того, кто показывает. Делитесь ей только со своими.'],txt:'Смотрим кино вместе! Открой ссылку и нажми «Смотреть»:'}};
@@ -60,10 +62,19 @@ let L=new URLSearchParams(location.search).get('l');
 try{L=X[L]?L:JSON.parse(localStorage.getItem('films-lang'))}catch(e){}
 if(!X[L])L=/^ru/i.test(navigator.language||'')?'ru':'uk';
 const room=(location.hash.match(/^#k=(kino-[a-z0-9]{16})$/)||[])[1],v=$('v');
-let t=X[L],S='',E='',peer,src=null,stream=null,mode='',id='',N=0,paused=false,wl=null,tm=0;const G=new Map();
+let hs,t=X[L],S='',E='',peer,src=null,stream=null,mode='',id='',N=0,paused=false,wl=null,tm=0;const G=new Map();
 const say=k=>{S=k;$('st').textContent=typeof k==='function'?k():t[k]||''},err=k=>{E=k;$('er').hidden=!k;$('er').textContent=k?t[k]:''};
 const url=()=>`${location.origin}${location.pathname}?l=${L}#k=${id}`;
-function draw(){t=X[L];document.documentElement.lang=L;document.title=`${t.h} · ${L==='ru'?'Кино на вечер':'Кіно на вечір'}`;
+// повний екран: розгортаємо блок, щоб спільна пауза лишалася під рукою; на iPhone лише саме відео
+const full=async()=>{const b=$('vb');if(document.fullscreenElement)return document.exitFullscreen();if(b.requestFullscreen){try{await b.requestFullscreen({navigationUI:'hide'});await screen.orientation?.lock?.('landscape')}catch(e){}}else v.webkitEnterFullscreen?.()};
+const fsb=()=>{const on=!!document.fullscreenElement,x=on?t.fx:t.fs;$('f2').title=x;$('f2').setAttribute('aria-label',x);$('fp').setAttribute('d',on?'M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5':'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5');$('p2').hidden=!room||!on};
+let ht=0;const wake=()=>{$('vb').classList.remove('q');clearTimeout(ht);ht=setTimeout(()=>$('vb').classList.add('q'),3000)};
+for(const e of['pointermove','pointerdown','focusin'])$('vb').addEventListener(e,wake);
+$('fs').onclick=$('f2').onclick=full;v.addEventListener('dblclick',e=>{e.preventDefault();full()});
+document.addEventListener('fullscreenchange',()=>{fsb();wake()});
+document.addEventListener('keydown',e=>{if(e.code==='KeyF'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!$('vb').hidden&&$('ov').hidden&&!/SELECT|INPUT/.test(e.target.tagName))full()});
+if(!$('vb').requestFullscreen){$('f2').hidden=true;v.removeAttribute('controlslist');if(!v.webkitEnterFullscreen)$('fs').hidden=true}
+function draw(){t=X[L];fsb();document.documentElement.lang=L;document.title=`${t.h} · ${L==='ru'?'Кино на вечер':'Кіно на вечір'}`;
  for(const k of['back','h','lt','cp','bf','bt','hf','ql','sp','g0','go','fs','nt'])$(k).textContent=t[k];$('back').href='./?l='+L;
  const can=!!navigator.mediaDevices?.getDisplayMedia;$('bt').disabled=!can;$('ht').textContent=can?t.ht:t.notab;
  $('nl').replaceChildren(...t.nl.map(x=>{const e=document.createElement('li');e.textContent=x;return e}));
@@ -93,8 +104,8 @@ function ring(g){g.call?.close();g.call=null;g.s='';g.o={at:Date.now()};if(!stre
  const pc=pcOf(c);pc?.addEventListener('connectionstatechange',()=>{if(pc.connectionState==='connected'){tune(g);setTimeout(()=>tune(g),1500)}if(pc.connectionState==='failed'&&g.call===c&&g.r<3){g.r++;ring(g)}})}
 const drop=c=>{const g=G.get(c.connectionId);if(g){G.delete(c.connectionId);g.call?.close();c.close();guests()}};
 function begin(s,m){stop(true);stream=s;mode=m;const vt=s.getVideoTracks()[0];if(vt){vt.contentHint='motion';vt.addEventListener('ended',()=>{if(stream===s&&m==='t')stop()})}
- err(s.getAudioTracks().length?'':'noa');$('vb').hidden=$('hc').hidden=false;$('sp').hidden=false;say(m==='f'?'s2':'s2t');for(const g of G.values()){g.r=0;ring(g)}all(state());awake();guests()}
-function stop(q){if(!stream)return;for(const x of stream.getTracks())x.stop();stream=null;for(const g of G.values()){g.call?.close();g.call=null;g.s=''}all(state());if(!q){v.pause();v.srcObject=null;v.removeAttribute('src');v.load();if(src)URL.revokeObjectURL(src);src=null;mode='';$('vb').hidden=true;$('sp').hidden=true;err('');say('s1');guests()}}
+ err(s.getAudioTracks().length?'':'noa');$('vb').hidden=$('hc').hidden=$('gc').hidden=false;$('pz').hidden=true;$('sp').hidden=false;say(m==='f'?'s2':'s2t');for(const g of G.values()){g.r=0;ring(g)}all(state());awake();guests()}
+function stop(q){if(!stream)return;for(const x of stream.getTracks())x.stop();stream=null;for(const g of G.values()){g.call?.close();g.call=null;g.s=''}all(state());if(!q){v.pause();v.srcObject=null;v.removeAttribute('src');v.load();if(src)URL.revokeObjectURL(src);src=null;mode='';if(document.fullscreenElement)document.exitFullscreen();$('vb').hidden=$('gc').hidden=true;$('sp').hidden=true;err('');say('s1');guests()}}
 function host(){$('host').hidden=false;
  const mk=()=>{const a='abcdefghijklmnopqrstuvwxyz0123456789';return'kino-'+[...crypto.getRandomValues(new Uint8Array(16))].map(x=>a[x%36]).join('')};
  let my,tries=0;try{my=sessionStorage.getItem('razom')}catch(e){}if(!/^kino-[a-z0-9]{16}$/.test(my||''))my=mk();
@@ -123,8 +134,8 @@ function host(){$('host').hidden=false;
  setInterval(async()=>{if(!stream)return;for(const g of G.values()){const s=await stats(g.call,true,g.o).catch(()=>null);if(s)g.s=s}guests()},2000)}
 
 /* ---------- глядач ---------- */
-let hs={on:false,file:false,p:false};
-const btn=()=>{$('pz').textContent=!hs.file?t.ask:hs.p?t.pl:t.pz;$('pz').disabled=!hs.on};
+hs={on:false,file:false,p:false};
+const btn=()=>{for(const b of[$('pz'),$('p2')]){b.textContent=!hs.file?t.ask:hs.p?t.pl:t.pz;b.disabled=!hs.on}};
 function guest(){$('vb').hidden=$('ov').hidden=false;let conn,call,o={},alive=false,fail=0,dead=false,rt=0,last=0;
  const again=()=>{if(dead)return;clearTimeout(rt);if(++fail>8){dead=true;v.srcObject=null;say('');err('gone');return}say('c3');rt=setTimeout(link,Math.min(1000*fail,5000))};
  const link=()=>{if(peer.destroyed)return;if(peer.disconnected){peer.reconnect();rt=setTimeout(link,2000);return}conn?.removeAllListeners?.();conn?.close();const c=conn=peer.connect(room,{reliable:true});if(!c)return again();alive=false;
@@ -139,9 +150,7 @@ function guest(){$('vb').hidden=$('ov').hidden=false;let conn,call,o={},alive=fa
   peer.on('error',e=>{if(e.type==='peer-unavailable')again();else if(['network','server-error','socket-error'].includes(e.type)&&first)err('net')})};
  addEventListener('pagehide',()=>{if(conn?.open)conn.send({t:'bye'});peer?.destroy()});addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
  setInterval(()=>{if(!alive)return;if(conn?.open)conn.send({t:'hi'});if(Date.now()-last>25e3){alive=false;again()}},5000);
- $('pz').onclick=()=>{if(conn?.open)conn.send({t:'pp'})};
- $('fs').onclick=()=>v.requestFullscreen?v.requestFullscreen().catch(()=>{}):v.webkitEnterFullscreen?.();
- if(!v.requestFullscreen&&!v.webkitEnterFullscreen)$('fs').hidden=true;
+ $('pz').onclick=$('p2').onclick=()=>{if(conn?.open)conn.send({t:'pp'})};
  setInterval(async()=>{const s=call&&v.srcObject?await stats(call,false,o).catch(()=>null):null;$('sx').textContent=s||''},2000)}
 addEventListener('hashchange',()=>location.reload());
 draw();room?guest():host();
