@@ -148,6 +148,16 @@ async function cvOpen(f){if(!f||cRun||!window.showSaveFilePicker)return;cv={f};c
   const good=x=>!x||['aac','mp3','opus','flac','vorbis'].includes(x.c);
   cM=!copy&&!await vt.canDecode()?'cbad':copy?(names.every(good)?'cok':'cfast'):'cslow'}catch(e){console.warn(e);if(cv?.f===f){cM='cbad'}}
  cvDraw()}
+// 5.1/7.1 -> стерео з запасом і обмежувачем: гучні сцени не перевантажуються й не тріщать (затримка ~10 мс)
+function mixer(M){const B=256,T=.89;let q=[],cur=new Float32Array(B*2),n=0,pk=0,g=1,out=[],pend=null;
+ const block=(d,req)=>{if(pend){const e=Math.min(pend.r,req,g*1.03+.001),o=new Float32Array(B*2),x=pend.d;for(let i=0;i<B;i++){const k=g+(e-g)*i/B;o[2*i]=x[2*i]*k;o[2*i+1]=x[2*i+1]*k}g=e;out.push(o)}else out.push(new Float32Array(B*2));pend={d,r:req}};
+ let left=new Float32Array(B*2);const spare=[left];
+ return a=>{const c=a.numberOfChannels,f=a.numberOfFrames,x=new Float32Array(f*c);a.copyTo(x,{planeIndex:0,format:'f32'});const r=new Float32Array(f*2);
+  for(let i=0;i<f;i++){const o=i*c;let l,p;if(c===1)l=p=x[o];else if(c<5){l=x[o];p=x[o+1];if(c>2){l=.7*l+.65*x[o+2];p=.7*p+.65*x[o+2]}}else{const w=c>5?4:3,m=.65*x[o+2];l=.7*x[o]+m;p=.7*x[o+1]+m;for(let k=w;k+1<c;k+=2){l+=.4*x[o+k];p+=.4*x[o+k+1]}}
+   cur[2*n]=l;cur[2*n+1]=p;pk=Math.max(pk,Math.abs(l),Math.abs(p));if(++n===B){block(cur,Math.min(1,T/Math.max(pk,1e-9)));cur=new Float32Array(B*2);n=0;pk=0}}
+  // віддаємо рівно стільки ж кадрів, скільки отримали
+  for(const z of out)spare.push(z);out=[];let w=0;while(w<r.length){const z=spare[0],t0=Math.min(z.length,r.length-w);r.set(z.subarray(0,t0),w);w+=t0;if(t0===z.length)spare.shift();else spare[0]=z.subarray(t0)}
+  return new M.AudioSample({data:r,format:'f32',numberOfChannels:2,sampleRate:a.sampleRate,timestamp:a.timestamp})}}
 async function cvRun(){const c=cv,M=c.M,a=c.at[+$('cva').value||0];let fh,out,done=false;
  try{fh=await showSaveFilePicker({suggestedName:c.f.name.replace(/\.[^.]+$/,'').slice(0,150)+' 1080p.mp4',types:[{description:'MP4',accept:{'video/mp4':['.mp4']}}]})}catch(e){return}
  cRun={};cM='';cE=t.cgo(0,'');$('cvb').value=0;cvDraw();awake();
@@ -157,7 +167,7 @@ async function cvRun(){const c=cv,M=c.M,a=c.at[+$('cva').value||0];let fh,out,do
   const k=Math.min(1,1920/c.w),ev=x=>Math.round(x*k/2)*2;
   const pc=document.createElement('canvas');pc.width=ev(c.w);pc.height=ev(c.h);const px=pc.getContext('2d',{alpha:false});// HDR після перетворення темнуватий, підіймаємо яскравість
   const lift=c.hdr?{processedWidth:pc.width,processedHeight:pc.height,process:q=>{px.filter='brightness(1.25)';q.draw(px,0,0,pc.width,pc.height);return pc}}:{};
-  const cj=await M.Conversion.init({input,output:out,showWarnings:false,tags:{},video:q=>q.id!==c.vt.id?{discard:true}:c.copy?{}:{codec:'avc',width:ev(c.w),height:ev(c.h),fit:'fill',forceTranscode:true,quality:new M.Quality({bitrate:9e6}),keyFrameInterval:4,...lift},audio:q=>q.id!==a?.a.id?{discard:true}:keep?{}:{codec:ac,numberOfChannels:2,sampleRate:48000,quality:new M.Quality({bitrate:192e3})}});
+  const cj=await M.Conversion.init({input,output:out,showWarnings:false,tags:{},video:q=>q.id!==c.vt.id?{discard:true}:c.copy?{}:{codec:'avc',width:ev(c.w),height:ev(c.h),fit:'fill',forceTranscode:true,quality:new M.Quality({bitrate:9e6}),keyFrameInterval:4,...lift},audio:q=>q.id!==a?.a.id?{discard:true}:keep?{}:{codec:ac,sampleRate:48000,processedNumberOfChannels:2,process:mixer(M),quality:new M.Quality({bitrate:192e3})}});
   if(!cj.isValid||!cj.utilizedTracks.some(q=>q.isVideoTrack())||a&&!cj.utilizedTracks.some(q=>q.isAudioTrack())){console.warn(cj.discardedTracks);await cj.cancel().catch(()=>{});await ws.abort?.().catch(()=>{});throw 0}
   cRun=cj;const t0=Date.now();cj.onProgress=p=>{$('cvb').value=p;const el=(Date.now()-t0)/1e3;cE=t.cgo(Math.floor(p*100),el>8&&p>.005?t.cm(Math.round(el*(1-p)/p/60)):'');$('cve').textContent=cE};
   await cj.execute();done=true;cv.out=await fh.getFile()}catch(e){if(e?.name!=='ConversionCanceledError')console.warn(e)}
